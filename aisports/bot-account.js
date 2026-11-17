@@ -38,6 +38,20 @@
       return (n / 1000000n).toString() + (f ? "." + f : "");
     } catch (_) { return "—"; }
   }
+  // v186 (владелец 17.11: «неправильно отображается кошелёк» — 116.007138 USD): суммы карточки счёта показываются с двумя знаками
+  // (округление до цента по половине вверх, целочисленно, без плавающей точки); точное значение остаётся во всплывающей подсказке.
+  function formatMoney2(value, lang) {
+    if (value == null) return "—";
+    try {
+      const cents = (integer(value) + 5000n) / 10000n;
+      const s = (cents / 100n).toString() + "." + (cents % 100n).toString().padStart(2, "0");
+      return lang === "ru" ? s.replace(".", ",") : s;
+    } catch (_) { return "—"; }
+  }
+  function signedMoney2(value, lang) {
+    if (typeof value !== "string" || !/^-?(0|[1-9][0-9]*)$/.test(value)) return "—";
+    return (value[0] === "-" ? "−" : "") + formatMoney2(value.replace(/^-/, ""), lang);
+  }
   function signedUnits(value) {
     if (typeof value !== "string" || !/^-?(0|[1-9][0-9]*)$/.test(value)) return "—";
     return (value[0] === "-" ? "−" : "") + formatUnits(value.replace(/^-/, ""));
@@ -907,15 +921,16 @@
     function balanceCard(a,grew) {
       const bal=a.balance||{}, box=el("div",null,"ba-balance");
       const amount=el("div",null,"ba-amount"+(grew?" up":""));
-      amount.append(doc.createTextNode(formatUnits(bal.available_units)), el("span"," USD"));
+      amount.append(doc.createTextNode(formatMoney2(bal.available_units,lang)), el("span"," USD"));
+      if(formatUnits(bal.available_units)!=="—")amount.title=formatUnits(bal.available_units)+" USD";
       box.append(amount, el("div",tr("available"),"ba-cap"));
       const meta=el("div",null,"ba-balance-meta");
-      const add=(short,full,value,tone)=>{const chip=el("div",null,"ba-balance-chip");chip.title=full;
+      const add=(short,full,value,tone,exact)=>{const chip=el("div",null,"ba-balance-chip");chip.title=exact&&exact!=="—"?full+": "+exact+" USD":full;
         chip.append(el("span",short,"l"),el("strong",value,"r"+(tone?" "+tone:"")));meta.append(chip);};
-      add(tr("reserveShort"),tr("reserved"),formatUnits(bal.reserved_units)+" USD");
-      if(bal.position_value_units!=null&&formatUnits(bal.position_value_units)!=="—")add(tr("positionsShort"),tr("positions"),formatUnits(bal.position_value_units)+" USD");
-      const pnl=signedUnits(bal.realized_pnl_units);
-      add(tr("pnlShort"),tr("pnl"),pnl+" USD",pnl.startsWith("−")?"neg":pnl.startsWith("+")?"pos":"");
+      add(tr("reserveShort"),tr("reserved"),formatMoney2(bal.reserved_units,lang)+" USD","",formatUnits(bal.reserved_units));
+      if(bal.position_value_units!=null&&formatUnits(bal.position_value_units)!=="—")add(tr("positionsShort"),tr("positions"),formatMoney2(bal.position_value_units,lang)+" USD","",formatUnits(bal.position_value_units));
+      const pnl=signedMoney2(bal.realized_pnl_units,lang);
+      add(tr("pnlShort"),tr("pnl"),pnl+" USD",pnl.startsWith("−")?"neg":pnl.startsWith("+")?"pos":"",signedUnits(bal.realized_pnl_units));
       if(bal.checked_at)meta.title=tr("checked")+": "+new Date(bal.checked_at).toLocaleString(lang);
       box.append(meta); return box;
     }
