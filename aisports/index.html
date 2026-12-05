@@ -1189,8 +1189,8 @@ button.pickline-row:active{transform:scale(.985)}
     <span data-i18n="navMe">Профиль</span></button>
 </nav>
 
-<script src="bot-account.js?v=v186"></script>
-<script src="wallet-connect.js?v=v186"></script>
+<script src="bot-account.js?v=v187"></script>
+<script src="wallet-connect.js?v=v187"></script>
 <script>
 // v167 (§9.3.9): недоступное хранилище (приватный режим, запрет сайтовых данных, песочница) не ломает приложение:
 // обращения идут через безопасную тень с памятью на сессию; RAM-кэш и сеть работают как обычно
@@ -1204,7 +1204,7 @@ const __safeStorage = (kind) => {
 };
 const localStorage = __safeStorage("localStorage");
 const sessionStorage = __safeStorage("sessionStorage");
-const BUILD = "v186";
+const BUILD = "v187";
 // профиль сборки: "main" — основной бот; "aisports" — отдельный бот на сервере
 // (владелец 07.09: бейсбол первым, остальные виды затемнены как теннис)
 const APP_PROFILE = "aisports";
@@ -1238,10 +1238,14 @@ function selectedPicks(feed){
   return all.filter(b => {
     if (!b || typeof b.entry_id !== "string" || !b.entry_id || seen.has(b.entry_id) || !b.sport || !b.match
         || Number(b.real_stake || 0) !== 0
-        || (OFFICIAL_PERSONAL_LISTS && b.sport !== "mlb" && b.sport !== "soccer")) return false;
+        || (OFFICIAL_PERSONAL_LISTS && !officialSport(b.sport))) return false;
     seen.add(b.entry_id); return true;
   });
 }
+// v187 (владелец 05.12: «добавь теннис в приложении везде и в статистике… так же, как футбол отображался»): виды основного
+// приложения перечислены в одном месте; раньше условие «mlb или soccer» было выписано в каждом фильтре отдельно.
+var OFFICIAL_SPORTS = ["mlb", "soccer", "tennis"];
+function officialSport(s){ return OFFICIAL_SPORTS.indexOf(s) >= 0; }
 function selectionEventId(b){
   // Канонический ID события = ID сигнала Auto: «ISO-старт|away@home» строчными. MLB — из «Away @ Home»;
   // v175 (аудит 18.10, Paris FC): футбол — из «Home vs Away» / «Home — Away» ленты, иначе ключ прогноза был пустым и покупка
@@ -1256,7 +1260,7 @@ function selectionEventId(b){
     if (!raw.includes("@")) return "";
     return iso + "|" + norm(raw).replace(/\s*@\s*/g, "@");
   }
-  if (b.sport === "soccer") {
+  if (b.sport === "soccer" || b.sport === "tennis") {
     if (raw.includes("@")) { const [a, h] = raw.split("@"); return iso + "|" + norm(a) + "@" + norm(h); }
     const parts = raw.split(/\s+vs\s+|\s+—\s+|\s+-\s+/i);
     if (parts.length !== 2 || !parts[0].trim() || !parts[1].trim()) return "";
@@ -1328,7 +1332,7 @@ const BOT_USERNAME = APP_PROFILE === "aisports" ? "aisports0bot" : "sportzhubot"
 // этапом с доказательством владения. До него состояние честное: «не подключён».
 const WALLET_BOUND = false;
 // дата сборки для подвала; подставляется в «сборка vN · дата» при загрузке
-const BUILD_DATE = "17.11.2026";
+const BUILD_DATE = "05.12.2026";
 // Перелив надписи AI Sports (CEO 04.09) — keyframes из JS, как сцена WIN100:
 // статический CSS-каркас v66 не расширяется; reduced-motion уважается.
 (() => {
@@ -1780,7 +1784,7 @@ const T = {
   selectedPicks: ["выбрано", "selected", "已选"],
   selectedNoTrade: ["Выбрано · реальной ставки нет", "Selected · no real bet", "已选 · 无真实投注"],
   selectionAnalysis: ["Прогнозы на сегодня", "Today's forecasts", "今日预测"],
-  selectionAnalysisScope: ["бейсбол и футбол", "baseball and soccer", "棒球与足球"],
+  selectionAnalysisScope: ["бейсбол, футбол и теннис", "baseball, soccer and tennis", "棒球、足球与网球"],
   autoBetPlaced: ["Автоставка поставлена", "Auto-bet placed", "自动投注已成交"],
   autoBetFailed: ["Автоставка не выполнена", "Auto-bet not executed", "自动投注未执行"],
   forecastsOne: ["прогноз", "forecast", "个预测"], forecastsFew: ["прогноза", "forecasts", "个预测"], forecastsMany: ["прогнозов", "forecasts", "个预测"],
@@ -2320,7 +2324,7 @@ async function main(){
     ? {khl: t("sandboxOnly"), nhl: t("sandboxOnly"), nfl: t("sandboxOnly")}
     : {tennis: t("dimVirtual")};
   // 21.09 (перенос футбола в official): футбол виден в статистике как прогнозы стратегии (PAPER) — строка затемнена с пометкой
-  const sortRows = Object.keys(bySport).filter(k => !OFFICIAL_PERSONAL_LISTS || k === "mlb" || k === "soccer");
+  const sortRows = Object.keys(bySport).filter(k => !OFFICIAL_PERSONAL_LISTS || officialSport(k));
   // 16.10 (владелец): компактные карточки по два в ряд — иконка, вид, заметный процент, «побед · поражений · рассчитано».
   // Процент — по завершённым исходам (победы + поражения), открытые не в знаменателе, возвраты отдельно; нет данных — «—».
   const sportRows = OFFICIAL_PERSONAL_LISTS ? sortRows.map(k => sportStatCardHtml(k, bySport[k], SPORT_T[k])) : sortRows.map(k => {
@@ -2458,6 +2462,7 @@ function leagueLogo(sport, px){
 const SCHED_SPORTS = APP_PROFILE === "aisports" ? [
   ["mlb",        "⚾", "MLB"],
   ["soccer",     "⚽", "SOC"],
+  ["tennis",     "🎾", "TEN"],
   ["khl",        leagueLogo("khl", 22), "KHL"],
   ["nhl",        leagueLogo("nhl", 22), "NHL"],
   ["nfl",        "🏈", "NFL"],
@@ -2494,12 +2499,12 @@ async function initSched(){
   });
   await loadMatchStats(dts);
   // чипы показываем ВСЕГДА все виды; выбран первый, у которого есть игры
-  const withGames = SCHED_SPORTS.filter(([sp]) => (!OFFICIAL_PERSONAL_LISTS || sp === "mlb" || sp === "soccer") && __schedRows.some(r => r.sport === sp));
+  const withGames = SCHED_SPORTS.filter(([sp]) => (!OFFICIAL_PERSONAL_LISTS || officialSport(sp)) && __schedRows.some(r => r.sport === sp));
   __schedSport = (withGames[0] || SCHED_SPORTS[0])[0];
   const chips = document.getElementById("schedChips");
   // v162 (п.4.2): в official чипы только доступных видов — отключённые КХЛ/НХЛ/НФЛ не рекламируются как поддержка
-  chips.innerHTML = SCHED_SPORTS.filter(([sp]) => !OFFICIAL_PERSONAL_LISTS || sp === "mlb" || sp === "soccer").map(([sp, ico, abbr]) => {
-    const unavailable = OFFICIAL_PERSONAL_LISTS && sp !== "mlb" && sp !== "soccer";
+  chips.innerHTML = SCHED_SPORTS.filter(([sp]) => !OFFICIAL_PERSONAL_LISTS || officialSport(sp)).map(([sp, ico, abbr]) => {
+    const unavailable = OFFICIAL_PERSONAL_LISTS && !officialSport(sp);
     const n = unavailable ? 0 : __schedRows.filter(r => r.sport === sp).length;
     return `<button class="spchip${n ? "" : " off"}" data-sp="${sp}" title="${abbr}"${unavailable ? ' disabled aria-disabled="true"' : ""}>
       <span class="ic">${ico}</span>${n ? `<span class="cnt">${n}</span>` : ""}</button>`;
@@ -3438,7 +3443,7 @@ function forecastOutcomeWord(tone){
   return tone === "win" ? t("forecastWon") : tone === "lose" ? t("forecastLost") : tone === "void" ? t("forecastVoid") : "";
 }
 function pickAria(r, tone){
-  const sport = r.sport === "soccer" ? t("sportSoccer") : r.sport === "mlb" ? t("sportMlb") : (r.sport || "");
+  const sport = r.sport === "soccer" ? t("sportSoccer") : r.sport === "mlb" ? t("sportMlb") : r.sport === "tennis" ? t("sportTennis") : (r.sport || "");
   const m = cardMoney(r);
   const outcome = m ? [m.staked, m.odds, m.result, m.state].filter(Boolean).join(". ")
     : [t("forecastWord"), forecastOutcomeWord(tone), r._autoRejected ? `${t("autoBetFailed")} (${autoWhy(r._autoReason)})` : ""].filter(Boolean).join(". ");
@@ -3736,8 +3741,8 @@ function plRu(n, one, few, many){
 }
 // Карточки official по ленте отбора; дорисовываются и позже, если лента пришла после старта (loadLastBets)
 function officialSportCards(bySport){
-  const names = {mlb: t("sportMlb"), soccer: t("sportSoccer")};
-  const keys = Object.keys(bySport || {}).filter(k => k === "mlb" || k === "soccer");
+  const names = {mlb: t("sportMlb"), soccer: t("sportSoccer"), tennis: t("sportTennis")};
+  const keys = Object.keys(bySport || {}).filter(k => officialSport(k));
   return keys.length ? keys.map((k, i) => sportRowHtml(k, bySport[k], names[k], i)).join("") : `<div class="loading">${t("statsUnavailable")}</div>`;
 }
 function sportRowHtml(k, sp, title, i){
@@ -4678,7 +4683,7 @@ function paintAutoWallet(state){
   const paused = on && a.runtime_ready !== true;
   const st = paused ? (LANG==="ru"?"приостановлены":LANG==="zh"?"已暂停":"paused") : on ? (LANG==="ru"?"включены":LANG==="zh"?"已开启":"on") : (LANG==="ru"?"выключены":LANG==="zh"?"已关闭":"off");
   el.classList.toggle("paused",paused);
-  const names = {mlb: t("sportMlb"), soccer: t("sportSoccer")};
+  const names = {mlb: t("sportMlb"), soccer: t("sportSoccer"), tennis: t("sportTennis")};
   const sports = (a.policy && Array.isArray(a.policy.sports) ? a.policy.sports : ["mlb"]).map(x => names[x] || x).join(" + ");
   const sub = document.createElement("span"); sub.className = "aw-sub"; sub.textContent = `${label} · ${st} · ${t("autoSportsLine").replace("{s}", sports)}`;
   const addr = document.createElement("span"); addr.className = "aw-addr"; addr.textContent = wvShortAddr(a.bot_deposit_wallet); addr.title = a.bot_deposit_wallet;
@@ -4971,7 +4976,7 @@ async function initEarn(){
     // «игр зашло»: выигранные ставки бота с даты регистрации — у меня и у моих
     // рефералов (с их дат), те же условия, что WR-блок (staked & result)
     try {
-      const winTables = OFFICIAL_PERSONAL_LISTS ? ["bet_log","soccer_bet_log"]
+      const winTables = OFFICIAL_PERSONAL_LISTS ? ["bet_log","soccer_bet_log","tennis_bet_log"]
         : ["bet_log","tennis_bet_log","soccer_bet_log"];
       const winDates = (await Promise.all(winTables.map(t2 =>
         q(`/${t2}?select=match_date&staked=is.true&result=eq.1&order=match_date.desc&limit=1000`).catch(() => [])

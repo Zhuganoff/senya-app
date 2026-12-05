@@ -192,8 +192,8 @@ test('a session change during an archive page load paints nothing into the new s
 
 // ── 16.10 (владелец): виды автоставок — подмножество {mlb, soccer}; смена состава = обычные настройки + повторное включение ──
 test('policy accepts a chosen subset of sports and rejects unknown, empty or duplicated sets',async()=>{
- for(const sports of [['mlb'],['soccer'],['mlb','soccer']]){const a=account();a.policy.sports=sports;const s=setup();s.setAccount(a);await s.c.refresh();assert.equal(s.c.state.error,null,JSON.stringify(sports));assert.deepEqual(s.c.state.account.policy.sports,sports);}
- for(const sports of [[],['nhl'],['mlb','mlb'],'mlb',['mlb','soccer','nhl']]){const a=account();a.policy.sports=sports;const s=setup();s.setAccount(a);await s.c.refresh();assert.equal(s.c.state.error,'POLICY_UNAVAILABLE',JSON.stringify(sports));}
+ for(const sports of [['mlb'],['soccer'],['mlb','soccer'],['tennis'],['mlb','soccer','tennis']]){const a=account();a.policy.sports=sports;const s=setup();s.setAccount(a);await s.c.refresh();assert.equal(s.c.state.error,null,JSON.stringify(sports));assert.deepEqual(s.c.state.account.policy.sports,sports);}
+ for(const sports of [[],['nhl'],['mlb','mlb'],'mlb',['mlb','soccer','nhl'],['mlb','soccer','tennis','mlb']]){const a=account();a.policy.sports=sports;const s=setup();s.setAccount(a);await s.c.refresh();assert.equal(s.c.state.error,'POLICY_UNAVAILABLE',JSON.stringify(sports));}
 });
 test('settings send the chosen sports (or keep the current ones) and never widen them silently',async()=>{
  const s=setup();const acc=account();acc.policy.sports_available=['mlb','soccer'];s.setAccount(acc);await s.c.refresh();   // сервер объявил оба вида
@@ -212,4 +212,13 @@ test('soccer is offered only when the server declares it available; an old serve
  let call=s.calls.filter(x=>x.name==='bot_account_settings').pop();assert.deepEqual(call.p.p_settings.sports,['mlb'],'без признака сервера футбол не отправляется → SETTINGS_INVALID у пользователя не возникает');
  const n=setup();n.setAccount(a);await n.c.refresh();await n.c.settings('5',['mlb','soccer']);
  call=n.calls.filter(x=>x.name==='bot_account_settings').pop();assert.deepEqual(call.p.p_settings.sports,['mlb','soccer']);
+});
+// v187 (владелец 05.12): теннис в автоставке. Включить его можно только когда сервер объявил вид доступным (policy.sports_available);
+// до миграции базы теннис в настройки не уходит.
+test('v187: tennis is sent only when the server lists it as available',async()=>{
+ const s=setup();const acc=account();acc.policy.sports_available=['mlb','soccer'];s.setAccount(acc);await s.c.refresh();
+ await s.c.settings('5',['mlb','tennis']);let call=s.calls.filter(x=>x.name==='bot_account_settings').pop();assert.deepEqual(call.p.p_settings.sports,['mlb'],'сервер теннис не объявил — в настройки не уходит');
+ const s2=setup();const acc2=account();acc2.policy.sports_available=['mlb','soccer','tennis'];s2.setAccount(acc2);await s2.c.refresh();
+ await s2.c.settings('5',['mlb','soccer','tennis']);call=s2.calls.filter(x=>x.name==='bot_account_settings').pop();assert.deepEqual(call.p.p_settings,{sports:['mlb','soccer','tennis'],max_stake_bps:500});
+ await s2.c.settings('5',['tennis']);call=s2.calls.filter(x=>x.name==='bot_account_settings').pop();assert.deepEqual(call.p.p_settings.sports,['tennis']);
 });

@@ -16,7 +16,7 @@
   const SOURCES = ["POLYMARKET", "METAMASK"], MIN_GAS_WEI = 10n ** 16n, SNAPSHOT_MAX_AGE = 120000;
   // 16.10 (owner): sports a user may allow for auto-bets. Changing the set is an ordinary settings change on the
   // server (policy version+1, disabled) and the user enables auto-bets again — consent is never rewritten in place.
-  const SPORTS = ["mlb", "soccer"];
+  const SPORTS = ["mlb", "soccer", "tennis"];   // v187 (владелец 05.12): теннис в автоставке; включить можно, когда сервер объявит вид доступным
   // Виды, которые сервер действительно исполняет: policy.sports_available (16.10). Старый сервер поля не отдаёт → только MLB:
   // клиент не предлагает включить то, чего на сервере ещё нет, и не получает ошибку RPC при сохранении.
   const availableSports = a => Array.isArray(a && a.policy && a.policy.sports_available) ? SPORTS.filter(x => a.policy.sports_available.includes(x)) : ["mlb"];
@@ -607,8 +607,9 @@
     fundedOk:["Счёт пополнен","Account funded","账户已充值"],
     noMoneyMoved:["деньги не списаны","no funds were moved","未扣款"],
     policy:["Меньшая из доли стратегии и вашего максимума; комиссия входит в риск. Лимиты общие для всех видов. Максимум открытых позиций:","The lower of the strategy allocation and your maximum; fees count toward risk. Limits are shared across sports. Maximum open positions:","采用策略比例和您上限中的较低值，费用计入风险。各项目共用限额。最大未平仓数量："],
-    sportsTitle:["Виды автоставок","Auto-bet sports","自动投注项目"], sport_mlb:["Бейсбол MLB","Baseball MLB","棒球 MLB"], sport_soccer:["Футбол","Soccer","足球"],
+    sportsTitle:["Виды автоставок","Auto-bet sports","自动投注项目"], sport_mlb:["Бейсбол MLB","Baseball MLB","棒球 MLB"], sport_soccer:["Футбол","Soccer","足球"], sport_tennis:["Теннис","Tennis","网球"],
     sport_mlb_scope:["Победитель матча","Match winner","比赛胜者"],
+    sport_tennis_scope:["Победитель матча · ATP","Match winner · ATP","比赛胜者 · ATP"],   // v187: правило тенниса — победа фаворита, только мужские матчи
     sport_soccer_scope:["Победы 1X2 · тоталы и форы","1X2 winners · totals and spreads","1X2 胜负 · 大小球和让球"],   // v172 (18.10): тоталы и форы тоже идут в Auto
     sportNotOnServer:["на сервере пока недоступно","not available on the server yet","服务器暂不支持"],
     sportsNote:["После смены видов подтвердите новое правило автоставок.","After changing sports, confirm the new auto-bet policy.","更改项目后，请确认新的自动投注规则。"],
@@ -1062,7 +1063,7 @@
       dialog.setAttribute("aria-label",tr("settings"));
       const sportsBox=el("div",null,"ba-settings-sports"),boxes={};sportsBox.append(el("div",tr("sportsTitle"),"ba-settings-label"));
       const avail=availableSports(a);
-      for(const sp of SPORTS){const l=el("label",null,"ba-sport"),icon=el("span",sp==="mlb"?"⚾":"⚽","ba-sport-icon"),text=el("span",null,"ba-sport-text");icon.setAttribute("aria-hidden","true");
+      for(const sp of SPORTS){const l=el("label",null,"ba-sport"),icon=el("span",({mlb:"⚾",soccer:"⚽",tennis:"🎾"})[sp]||"","ba-sport-icon"),text=el("span",null,"ba-sport-text");icon.setAttribute("aria-hidden","true");
         const cb=el("input");cb.type="checkbox";cb.checked=(a.policy.sports||["mlb"]).includes(sp);cb.disabled=!avail.includes(sp);boxes[sp]=cb;
         text.append(el("strong",tr("sport_"+sp)),el("small",tr("sport_"+sp+"_scope")+(avail.includes(sp)?"":" · "+tr("sportNotOnServer"))));
         l.append(icon,text,cb);sportsBox.append(l);}
