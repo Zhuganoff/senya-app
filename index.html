@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="arena-build" content="arena-8 · 22.12.2026 · sandbox">
+<meta name="arena-build" content="arena-11 · 23.12.2026 · sandbox">
 <title>AI Sports</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
@@ -408,11 +408,197 @@
 #arenaApp .max19{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:12px 0 4px;font-weight:650}
 #arenaApp .max19 b{font-size:28px;font-weight:800;letter-spacing:-.7px;color:var(--a);white-space:nowrap}
 @container(max-width:345px){#arenaApp .hero19 h2{font-size:24px;max-width:66%}#arenaApp .hero19 .orb19{width:150px;height:150px;right:-26px}#arenaApp .hero19 p{max-width:62%;font-size:13px}#arenaApp .lim19 .cell19 b{font-size:22px}#arenaApp .max19 b{font-size:24px}#arenaApp .pctbox19 input{font-size:20px;width:3.3em}}
+/* 22.12 r3 — задание «Арена в Telegram» (§3.1–3.3), прямое распоряжение владельца на дизайн: графитовый фон, видимые границы карточек,
+   свои знаки видов спорта и команд, прокручиваемые фильтры. Синий — только фирменный акцент и выбранное. Файл дописывается build_css.py. */
+#arenaApp .phone.arena{--base:light-dark(#e9ecf1,#101317);--paper:light-dark(#ffffff,#1c2127);--ink:light-dark(#12171e,#f3f6f9);--mut:light-dark(#56616e,#a9b4c0);--line:light-dark(#cfd6df,#38414b);--green:light-dark(#087253,#66e7b0);--red:light-dark(#b52a43,#ff8d9d);--tone:light-dark(#eef2f7,#262d35)}
+#arenaApp.live{background:light-dark(#e9ecf1,#101317)}
+#arenaApp .phone.arena .sheet,#arenaApp .phone.arena .wbcard,#arenaApp .phone.arena .shell,#arenaApp .phone.arena .recap{border:1px solid var(--line)}
+/* знаки видов */
+#arenaApp .sp{flex:none}#arenaApp .sp .fill{fill:currentColor;stroke:none}
+#arenaApp .sp-soc{color:light-dark(#0b7a4f,#5fe3a8)}#arenaApp .sp-nba{color:light-dark(#b85405,#ff9d4d)}#arenaApp .sp-nhl{color:light-dark(#0b6f9c,#8fdcff)}#arenaApp .sp-khl{color:light-dark(#6b3fc4,#c3a0ff)}#arenaApp .sp-ten{color:light-dark(#5f7600,#cbe95a)}#arenaApp .sp-nfl{color:light-dark(#a3441f,#e58b66)}#arenaApp .sp-mlb{color:light-dark(#3a4759,#f2f6fb)}
+#arenaApp .sp-mlb .seam{stroke:light-dark(#cf2138,#ff5f6b)}
+/* знаки команд */
+#arenaApp .sign{flex:none;display:block}#arenaApp .sign .signbg{fill:light-dark(#e3e9f0,#2a323b);stroke:light-dark(#8b98a7,#647180);stroke-width:4}#arenaApp .sign .signtx{fill:var(--ink)}#arenaApp .sign .signedge{stroke:light-dark(#5b687766,#dbe7f466)}
+/* тёмная форма на тёмном фоне и светлая на светлом: контур плотнее, цвет клуба не меняется (приёмка 23.12) */
+#arenaApp .sign.dark .signedge{stroke:light-dark(#5b687766,#c9d6e4b8)}#arenaApp .sign.pale .signedge{stroke:light-dark(#4b5766c0,#dbe7f466)}
+#arenaApp .spot .sign.dark .signedge{stroke:#d5e1eec0}
+#arenaApp .spot .sign .signbg{fill:#26303b;stroke:#7d8b9b}#arenaApp .spot .sign .signtx{fill:#f3f6f9}#arenaApp .spot .sign .signedge{stroke:#e6eef877}
+#arenaApp .phone .crest .sign{width:96px;max-width:100%;height:auto;margin:0 auto 6px}
+#arenaApp .glyph.wide{width:46px;height:46px;flex:none}#arenaApp .entry .glyph.wide{width:34px;height:34px}
+/* «Наблюдение» — форма и слово, не один цвет */
+#arenaApp .watch{display:inline-block;padding:1px 7px;border:1px dashed currentColor;border-radius:8px;font-size:12px;line-height:17px;font-weight:620;color:var(--mut);white-space:nowrap}
+#arenaApp .spot .watch{color:#cfdbe8}
+#arenaApp .cutline{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* банк */
+#arenaApp .bankcard{border:1px solid var(--line);border-radius:var(--rad);background:var(--paper);overflow:hidden}
+#arenaApp .bankhead{display:flex;align-items:center;gap:10px;width:100%;padding:13px 15px 9px;text-align:left}
+#arenaApp .bankhead .banksum{display:block;margin-top:2px;font-size:29px;line-height:1.15;font-weight:780;letter-spacing:-.9px}
+#arenaApp .bankcols{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+#arenaApp .bankcols>span{padding:9px 15px 11px;min-width:0}#arenaApp .bankcols>span+span{border-left:1px solid var(--line)}
+#arenaApp .bankcols small,#arenaApp .bankcols b{display:block}#arenaApp .bankcols b{font-size:17px;font-weight:700}
+#arenaApp .gapcard{margin-top:14px!important}
+/* карточка матча на главной: стадион тише формы */
+#arenaApp .phone .spot{border:1px solid light-dark(#33415a,#3a4654)}
+#arenaApp .phone .spot .stadium{opacity:.5}
+#arenaApp .phone .spot .kick{gap:6px}#arenaApp .phone .spot .sp{color:#fff}#arenaApp .phone .spot .sp-soc{color:#5fe3a8}#arenaApp .phone .spot .sp-nba{color:#ff9d4d}#arenaApp .phone .spot .sp-nhl{color:#8fdcff}#arenaApp .phone .spot .sp-khl{color:#c3a0ff}#arenaApp .phone .spot .sp-ten{color:#cbe95a}#arenaApp .phone .spot .sp-nfl{color:#e58b66}#arenaApp .phone .spot .sp-mlb .seam{stroke:#ff5f6b}
+#arenaApp .phone .spot .ticketbar b{display:block;line-height:1.3;overflow-wrap:anywhere}
+/* прокручиваемые ряды фильтров: край растворяется — видно продолжение */
+#arenaApp .chipwrap{position:relative;margin:0 calc(var(--g)*-1) 10px}
+#arenaApp .chips{display:flex;gap:7px;overflow-x:auto;padding:1px 34px 3px var(--g);scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 46px),#0000);mask:linear-gradient(90deg,#000 calc(100% - 46px),#0000);overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+#arenaApp .chips::-webkit-scrollbar{display:none}
+#arenaApp .chips button{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 13px;border:1px solid var(--line);border-radius:14px;background:var(--paper);font-size:14px;font-weight:620;white-space:nowrap}
+#arenaApp .chips button i{font-style:normal;font-weight:560;color:var(--mut)}
+#arenaApp .chips button[aria-pressed=true]{border-color:var(--a);background:color-mix(in srgb,var(--a) 17%,var(--paper));box-shadow:inset 0 0 0 1px var(--a)}
+#arenaApp .legend{display:flex;flex-wrap:wrap;gap:5px 14px;margin:2px 2px 10px;font-size:13px;line-height:20px;color:var(--mut)}#arenaApp .legend>span{display:inline-flex;align-items:center;gap:6px}#arenaApp .legend .quote{min-width:22px;padding:0 5px;font-size:12px;line-height:17px}
+/* цена: вид отличается рамкой и начертанием, не только цветом */
+#arenaApp .phone .quote{border:1px solid transparent;min-width:54px}
+#arenaApp .phone .q-entry{background:color-mix(in srgb,var(--a) 20%,var(--paper));border-color:var(--a);color:var(--ink);font-weight:760}
+#arenaApp .phone .q-exch{border-color:var(--line);color:var(--ink)}
+#arenaApp .phone .q-ref{border:1px dashed var(--line);background:transparent;color:var(--mut);font-weight:560}
+#arenaApp .phone .q-none{background:transparent;color:var(--mut)}
+#arenaApp .phone .q-score{font-size:16px;font-weight:760;background:transparent;color:var(--mut)}#arenaApp .winner{font-weight:740}#arenaApp .winner~.q-score{color:var(--ink)}
+#arenaApp .match .line1 b{color:var(--ink);font-size:14px;font-weight:720}#arenaApp .match .line2{display:block;margin-top:7px;font-size:13.5px;font-weight:600;color:var(--a);overflow-wrap:anywhere}
+/* AI и ставки */
+#arenaApp .wbstate{white-space:nowrap;font-weight:680}#arenaApp .pending{color:var(--a)}
+#arenaApp .wbpick .right{text-align:right}#arenaApp .wbpick .right b{display:block;font-size:18px;font-weight:760}#arenaApp .wbpick .right small{margin:0;font-size:12px}
+#arenaApp .wbmoney{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:14px;color:var(--mut)}#arenaApp .wbmoney b,#arenaApp .wbmoney .pos,#arenaApp .wbmoney .neg{font-weight:700}#arenaApp .wbmoney b{color:var(--ink)}
+#arenaApp .nowhy h3+p{padding:10px 12px;border:1px dashed var(--line);border-radius:12px;color:var(--mut)}
+#arenaApp .entry small.pos{color:var(--green)}#arenaApp .entry small.neg{color:var(--red)}#arenaApp .entry .right small{white-space:nowrap}
+#arenaApp .phone .entry strong,#arenaApp .phone .wbpick strong{overflow-wrap:anywhere}
+#arenaApp .datum b{text-align:right;overflow-wrap:anywhere}
+#arenaApp .autorow .entry small{display:block}
+#arenaApp .phone .wbcopy .whysrc{margin-top:8px;font-size:13px;line-height:1.4;color:var(--mut)}
+#arenaApp .phone .segment button[aria-pressed=true]{background:light-dark(#ffffff,#343c45);box-shadow:0 1px 3px #071a2630,inset 0 0 0 1px light-dark(#d3dae3,#4b5661)}
+@media(max-width:359px){#arenaApp .phone .segment{padding:3px;gap:0}#arenaApp .phone .segment button{font-size:11.5px;padding-inline:2px;letter-spacing:-.01em}}
+/* Второй вариант фона на выбор владельца (23.12): исходная ночная «Арена». Графит предложила Астра, оттенок владелец не утверждал.
+   Меняется только фон, карточки и линии; цвета клубов, знаки видов и разметка общие. Включает сборка: build_arena.py --ground night */
+#arenaApp[data-ground=night].live{background:light-dark(#eef2f9,#0a101d)}
+#arenaApp[data-ground=night] .phone.arena{--base:light-dark(#eef2f9,#0a101d);--paper:light-dark(#ffffff,#141f32);--ink:light-dark(#101b34,#f1f6ff);--mut:light-dark(#526580,#9ab0c9);--line:light-dark(#d3dceb,#2f4059);--tone:light-dark(#edf2fa,#1c2a41)}
+#arenaApp[data-ground=night] .sign .signbg{fill:light-dark(#e2e9f4,#22314a);stroke:light-dark(#8797b0,#60738f)}
+#arenaApp[data-ground=night] .phone .segment button[aria-pressed=true]{background:light-dark(#ffffff,#263652);box-shadow:0 1px 3px #071a2630,inset 0 0 0 1px light-dark(#d3dae3,#435777)}
 
 </style>
 </head>
 <body style="margin:0">
-<div id="arenaApp" class="live" aria-label="AI Sports"></div>
+<div id="arenaApp" class="live" data-ground="night" aria-label="AI Sports"></div>
+<script>
+/* собрано teams/build_teams.py из leagues.txt и soccer.txt; руками не править */
+(typeof window!=='undefined'?window:globalThis).ArenaTeams={"nba":{"Atlanta Hawks":["nba:atl","ATL","c8102e,fdb927","s","Атланта","Атланты"],"Boston Celtics":["nba:bos","BOS","008348,ffffff","s","Бостон","Бостона"],"Brooklyn Nets":["nba:bkn","BKN","000000,ffffff","s","Бруклин","Бруклина"],"Charlotte Hornets":["nba:cha","CHA","00788c,1d1160","v","Шарлотт","Шарлотт"],"Chicago Bulls":["nba:chi","CHI","ce1141,000000","s","Чикаго","Чикаго"],"Cleveland Cavaliers":["nba:cle","CLE","860038,bc945c","s","Кливленд","Кливленда"],"Dallas Mavericks":["nba:dal","DAL","0064b1,bbc4ca","s","Даллас","Далласа"],"Denver Nuggets":["nba:den","DEN","0e2240,fec524","s","Денвер","Денвера"],"Detroit Pistons":["nba:det","DET","1d428a,c8102e","s","Детройт","Детройта"],"Golden State Warriors":["nba:gsw","GSW","1d428a,fdb927","s","Голден Стэйт","Голден Стэйт"],"Houston Rockets":["nba:hou","HOU","ce0e2d,ffffff","s","Хьюстон","Хьюстона"],"Indiana Pacers":["nba:ind","IND","ffd520,0c2340","s","Индиана","Индианы"],"LA Clippers":["nba:lac","LAC","12173f,c8102e","s","Клипперс","Клипперс"],"Los Angeles Clippers":["nba:lac","LAC","12173f,c8102e","s","Клипперс","Клипперс"],"Los Angeles Lakers":["nba:lal","LAL","552583,fdb927","s","Лейкерс","Лейкерс"],"LA Lakers":["nba:lal","LAL","552583,fdb927","s","Лейкерс","Лейкерс"],"Memphis Grizzlies":["nba:mem","MEM","5d76a9,12173f","s","Мемфис","Мемфиса"],"Miami Heat":["nba:mia","MIA","98002e,f9a01b","s","Майами","Майами"],"Milwaukee Bucks":["nba:mil","MIL","00471b,eee1c6","s","Милуоки","Милуоки"],"Minnesota Timberwolves":["nba:min","MIN","1d428a,009a44","s","Миннесота","Миннесоты"],"New Orleans Pelicans":["nba:nop","NOP","0c2340,b9975b","s","Нью-Орлеан","Нью-Орлеана"],"New York Knicks":["nba:nyk","NYK","1d428a,f58426","s","Никс","Никс"],"Oklahoma City Thunder":["nba:okc","OKC","007ac1,ef3b24","s","Оклахома-Сити","Оклахома-Сити"],"Orlando Magic":["nba:orl","ORL","0050b5,c4ced4","v","Орландо","Орландо"],"Philadelphia 76ers":["nba:phi","PHI","1d428a,c8102e","s","Филадельфия","Филадельфии"],"Phoenix Suns":["nba:phx","PHX","1d1160,e56020","s","Финикс","Финикса"],"Portland Trail Blazers":["nba:por","POR","000000,e03a3e","d","Портленд","Портленда"],"Sacramento Kings":["nba:sac","SAC","5a2d81,ffffff","s","Сакраменто","Сакраменто"],"San Antonio Spurs":["nba:sas","SAS","000000,c4ced4","s","Сан-Антонио","Сан-Антонио"],"Toronto Raptors":["nba:tor","TOR","ce1141,000000","v","Торонто","Торонто"],"Utah Jazz":["nba:uta","UTA","4e008e,79a3dc","s","Юта","Юты"],"Washington Wizards":["nba:was","WAS","002b5c,e31837","b","Вашингтон","Вашингтона"]},"nhl":{"Anaheim Ducks":["nhl:ana","ANA","cf4520,111111,ffffff,89734c","Acb Hcb Cb","Анахайм","Анахайма"],"Boston Bruins":["nhl:bos","BOS","111111,ffb81c,ffffff","Abcb Hbcb Cb","Бостон","Бостона"],"Buffalo Sabres":["nhl:buf","BUF","003087,ffb81c,ffffff","Abcb Hbcb","Баффало","Баффало"],"Calgary Flames":["nhl:cgy","CGY","c8102e,f1be48,ffffff","Acb Hbcb","Калгари","Калгари"],"Carolina Hurricanes":["nhl:car","CAR","17181b,cc0000,a2aaad","Ab Hb Cb","Каролина","Каролины"],"Chicago Blackhawks":["nhl:chi","CHI","ce1126,111111,ffffff","Abcb Hbcb Cb","Чикаго","Чикаго"],"Colorado Avalanche":["nhl:col","COL","8a2432,236093,c2c6c9","Yb Ub Ac Hcb","Колорадо","Колорадо"],"Columbus Blue Jackets":["nhl:cbj","CBJ","041e42,c8102e,ffffff","Pcb Cb","Коламбус","Коламбуса"],"Dallas Stars":["nhl:dal","DAL","00823e,111111,ffffff","Acb Hcb Cb","Даллас","Далласа"],"Detroit Red Wings":["nhl:det","DET","c8102e,ffffff","Ab Hb","Детройт","Детройта"],"Edmonton Oilers":["nhl:edm","EDM","00205b,fc4c02,ffffff","Yb Acbc Hcbc","Эдмонтон","Эдмонтона"],"Florida Panthers":["nhl:fla","FLA","c8102e,041e42,b9975b,ffffff","Bcbc Acb Cb","Флорида","Флориды"],"Los Angeles Kings":["nhl:lak","LAK","111111,ffffff,a2aaad","Ab Hb","Лос-Анджелес","Лос-Анджелеса"],"Minnesota Wild":["nhl:min","MIN","0e4431,ddc9a3,ac1a2e","Abcb Hbcb Cb","Миннесота","Миннесоты"],"Montréal Canadiens":["nhl:mtl","MTL","a6192e,001e62,ffffff","Bcbc Acbc Cc","Монреаль","Монреаля"],"Montreal Canadiens":["nhl:mtl","MTL","a6192e,001e62,ffffff","Bcbc Acbc Cc","Монреаль","Монреаля"],"Nashville Predators":["nhl:nsh","NSH","ffb81c,041e42,ffffff","Abc Hb Cb","Нэшвилл","Нэшвилла"],"New Jersey Devils":["nhl:njd","NJD","cc0000,111111,ffffff","Yb Abcb Hbc","Нью-Джерси","Нью-Джерси"],"New York Islanders":["nhl:nyi","NYI","003087,fc4c02,ffffff","Acbc Hcb Cb","Айлендерс","Айлендерс"],"New York Rangers":["nhl:nyr","NYR","0056ae,c32032,ffffff","Acbc Hcbc","Рейнджерс","Рейнджерс"],"Ottawa Senators":["nhl:ott","OTT","111111,c8102e,b9975b","Abab Hb Cc","Оттава","Оттавы"],"Philadelphia Flyers":["nhl:phi","PHI","fe5823,111111,ffffff","Uc Ab Hb Cb","Филадельфия","Филадельфии"],"Pittsburgh Penguins":["nhl:pit","PIT","111111,ffb81c,ffffff","Acb Hcb","Питтсбург","Питтсбурга"],"San Jose Sharks":["nhl:sjs","SJS","00778b,111111,ffffff","Acbc Hcbc Cb","Сан-Хосе","Сан-Хосе"],"Seattle Kraken":["nhl:sea","SEA","001425,96d8d8,c8102e","Ab Hb Cc","Сиэтл","Сиэтла"],"St. Louis Blues":["nhl:stl","STL","006ac6,ffb81c,ffffff","Acbc Hbc","Сент-Луис","Сент-Луиса"],"Tampa Bay Lightning":["nhl:tbl","TBL","003e7e,ffffff","Ab Hb","Тампа-Бэй","Тампы-Бэй"],"Toronto Maple Leafs":["nhl:tor","TOR","00205b,ffffff","Abab Hbab","Торонто","Торонто"],"Utah Mammoth":["nhl:uta","UTA","101010,7ab2e0,ffffff","Abcb Hbc","Юта","Юты"],"Utah Hockey Club":["nhl:uta","UTA","101010,7ab2e0,ffffff","Abcb Hbc","Юта","Юты"],"Vancouver Canucks":["nhl:van","VAN","00205b,008752,ffffff","Acbc Hbcb","Ванкувер","Ванкувера"],"Vegas Golden Knights":["nhl:vgk","VGK","b9975b,333f48,c8102e,ffffff","Acdb Hb Cb","Вегас","Вегаса"],"Washington Capitals":["nhl:wsh","WSH","c8102e,041e42,ffffff","Pcb Ab Cb","Вашингтон","Вашингтона"],"Winnipeg Jets":["nhl:wpg","WPG","041e42,004a98,a2aaad,ffffff","Adbd Hbd","Виннипег","Виннипега"]},"nfl":{"Arizona Cardinals":["nfl:ari","ARI","97233f,ffffff","s","Аризона","Аризоны"],"Atlanta Falcons":["nfl:atl","ATL","000000,a71930","s","Атланта","Атланты"],"Baltimore Ravens":["nfl:bal","BAL","29126f,9a7611","s","Балтимор","Балтимора"],"Buffalo Bills":["nfl:buf","BUF","00338d,c60c30","s","Баффало","Баффало"],"Carolina Panthers":["nfl:car","CAR","0085ca,000000","s","Каролина","Каролины"],"Chicago Bears":["nfl:chi","CHI","0b162a,e64100","s","Чикаго","Чикаго"],"Cincinnati Bengals":["nfl:cin","CIN","fb4f14,000000","s","Цинциннати","Цинциннати"],"Cleveland Browns":["nfl:cle","CLE","472a08,ff3c00","s","Кливленд","Кливленда"],"Dallas Cowboys":["nfl:dal","DAL","00338d,b0b7bc","s","Даллас","Далласа"],"Denver Broncos":["nfl:den","DEN","fc4c02,0a2343","s","Денвер","Денвера"],"Detroit Lions":["nfl:det","DET","0076b6,bbbbbb","s","Детройт","Детройта"],"Green Bay Packers":["nfl:gb","GB","203731,ffb612","s","Грин-Бэй","Грин-Бэй"],"Houston Texans":["nfl:hou","HOU","021018,eb0028","s","Хьюстон","Хьюстона"],"Indianapolis Colts":["nfl:ind","IND","003b75,ffffff","s","Индианаполис","Индианаполиса"],"Jacksonville Jaguars":["nfl:jax","JAX","006778,d7a22a","s","Джэксонвилл","Джэксонвилла"],"Kansas City Chiefs":["nfl:kc","KC","e31837,ffb612","s","Канзас-Сити","Канзас-Сити"],"Las Vegas Raiders":["nfl:lv","LV","000000,a5acaf","s","Лас-Вегас","Лас-Вегаса"],"Los Angeles Chargers":["nfl:lac","LAC","0080c6,ffc20e","s","Чарджерс","Чарджерс"],"Los Angeles Rams":["nfl:lar","LAR","003594,ffd100","s","Рэмс","Рэмс"],"Miami Dolphins":["nfl:mia","MIA","008e97,fc4c02","s","Майами","Майами"],"Minnesota Vikings":["nfl:min","MIN","4f2683,ffc62f","s","Миннесота","Миннесоты"],"New England Patriots":["nfl:ne","NE","002244,c60c30","s","Нью-Ингленд","Нью-Ингленд"],"New Orleans Saints":["nfl:no","NO","000000,d3bc8d","s","Нью-Орлеан","Нью-Орлеана"],"New York Giants":["nfl:nyg","NYG","0b2265,c9243f","s","Джайентс","Джайентс"],"New York Jets":["nfl:nyj","NYJ","115740,ffffff","s","Джетс","Джетс"],"Philadelphia Eagles":["nfl:phi","PHI","004851,a2aaad","s","Филадельфия","Филадельфии"],"Pittsburgh Steelers":["nfl:pit","PIT","000000,ffb612","s","Питтсбург","Питтсбурга"],"San Francisco 49ers":["nfl:sf","SF","aa0000,b3995d","s","Сан-Франциско","Сан-Франциско"],"Seattle Seahawks":["nfl:sea","SEA","002244,69be28","s","Сиэтл","Сиэтла"],"Tampa Bay Buccaneers":["nfl:tb","TB","bd1c36,322f2b","s","Тампа-Бэй","Тампы-Бэй"],"Tennessee Titans":["nfl:ten","TEN","4495d2,001532","s","Теннесси","Теннесси"],"Washington Commanders":["nfl:was","WAS","5a1414,ffb612","s","Вашингтон","Вашингтона"]},"mlb":{"Arizona Diamondbacks":["mlb:ari","ARI","aa182c,000000","p","Аризона","Аризоны"],"Athletics":["mlb:ath","ATH","003831,efb21e","p","Атлетикс","Атлетикс"],"Oakland Athletics":["mlb:ath","ATH","003831,efb21e","p","Атлетикс","Атлетикс"],"Atlanta Braves":["mlb:atl","ATL","13274f,ce1141","p","Атланта","Атланты"],"Baltimore Orioles":["mlb:bal","BAL","df4601,000000","p","Балтимор","Балтимора"],"Boston Red Sox":["mlb:bos","BOS","bd3039,0d2b56","p","Бостон","Бостона"],"Chicago Cubs":["mlb:chc","CHC","0e3386,cc3433","v","Кабс","Кабс"],"Chicago White Sox":["mlb:cws","CWS","000000,c4ced4","v","Уайт Сокс","Уайт Сокс"],"Cincinnati Reds":["mlb:cin","CIN","c6011f,ffffff","p","Цинциннати","Цинциннати"],"Cleveland Guardians":["mlb:cle","CLE","002b5c,e31937","p","Кливленд","Кливленда"],"Colorado Rockies":["mlb:col","COL","33006f,c4ced4","v","Колорадо","Колорадо"],"Detroit Tigers":["mlb:det","DET","0a2240,ff4713","p","Детройт","Детройта"],"Houston Astros":["mlb:hou","HOU","002d62,eb6e1f","p","Хьюстон","Хьюстона"],"Kansas City Royals":["mlb:kc","KC","004687,ba9863","p","Канзас-Сити","Канзас-Сити"],"Los Angeles Angels":["mlb:laa","LAA","ba0021,ffffff","p","Энджелс","Энджелс"],"Los Angeles Dodgers":["mlb:lad","LAD","005a9c,ffffff","p","Доджерс","Доджерс"],"Miami Marlins":["mlb:mia","MIA","000000,00a3e0","p","Майами","Майами"],"Milwaukee Brewers":["mlb:mil","MIL","12284b,ffc52f","p","Милуоки","Милуоки"],"Minnesota Twins":["mlb:min","MIN","031f40,e31e34","v","Миннесота","Миннесоты"],"New York Mets":["mlb:nym","NYM","002d72,ff5910","v","Метс","Метс"],"New York Yankees":["mlb:nyy","NYY","132448,ffffff","v","Янкиз","Янкиз"],"Philadelphia Phillies":["mlb:phi","PHI","e81828,ffffff","v","Филадельфия","Филадельфии"],"Pittsburgh Pirates":["mlb:pit","PIT","000000,fdb827","p","Питтсбург","Питтсбурга"],"San Diego Padres":["mlb:sd","SD","2f241d,ffc425","v","Сан-Диего","Сан-Диего"],"San Francisco Giants":["mlb:sf","SF","000000,fd5a1e","p","Сан-Франциско","Сан-Франциско"],"Seattle Mariners":["mlb:sea","SEA","0c2c56,c4ced4","p","Сиэтл","Сиэтла"],"St. Louis Cardinals":["mlb:stl","STL","be0a14,001541","p","Сент-Луис","Сент-Луиса"],"Tampa Bay Rays":["mlb:tb","TB","092c5c,8fbce6","p","Тампа-Бэй","Тампы-Бэй"],"Texas Rangers":["mlb:tex","TEX","003278,c0111f","p","Техас","Техаса"],"Toronto Blue Jays":["mlb:tor","TOR","134a8e,ffffff","p","Торонто","Торонто"],"Washington Nationals":["mlb:was","WSH","ab0003,11225b","p","Вашингтон","Вашингтона"]},"khl":{"Avangard Omsk":["khl:avg","АВГ","17181c,e0432f,ffffff,9aa0a6","Abc Hb Cb","Авангард","«Авангарда»","Avangard"],"Bars Kazan":["khl:akb","АКБ","0f5a3c,ffffff,cf1f2e,2f9a58","Adbcb Cc","Ак Барс","«Ак Барса»","Ak Bars"],"Ak Bars Kazan":["khl:akb","АКБ","0f5a3c,ffffff,cf1f2e,2f9a58","Adbcb Cc","Ак Барс","«Ак Барса»","Ak Bars"],"Barys Astana":["khl:brs","БАР","14356b,1f78d1,ffffff","Ab Hb Cb","Барыс","«Барыса»","Barys"],"CSKA Moscow":["khl:cska","ЦСКА","d0242b,1b3a80,ffffff,f0b64a","Yb Acbc Hbc Cb","ЦСКА","ЦСКА","CSKA Moscow"],"Cherepovets":["khl:sev","СЕВ","17181b,ffcd00,ffffff","Yb Abc","Северсталь","«Северстали»","Severstal"],"Severstal Cherepovets":["khl:sev","СЕВ","17181b,ffcd00,ffffff","Yb Abc","Северсталь","«Северстали»","Severstal"],"Dinamo Minsk":["khl:dmn","ДМН","15171b,61b2e9,ffffff","Ab Cb","Динамо Минск","«Динамо» Минск","Dinamo Minsk"],"Dynamo Moscow":["khl:dyn","ДИН","123b96,ffffff","Yb Ub Hb Cb","Динамо Москва","«Динамо» Москва","Dynamo Moscow"],"Khabarovsk":["khl:amr","АМР","f07a1c,16181d,ffffff","Ub Cb","Амур","«Амура»","Amur"],"Amur Khabarovsk":["khl:amr","АМР","f07a1c,16181d,ffffff","Ub Cb","Амур","«Амура»","Amur"],"Lada":["khl:lad","ЛАД","1c4a86,ffffff,eb2d2e","Abbc Cc","Лада","«Лады»","Lada"],"Lada Togliatti":["khl:lad","ЛАД","1c4a86,ffffff,eb2d2e","Abbc Cc","Лада","«Лады»","Lada"],"Lokomotiv Yaroslavl":["khl:lok","ЛОК","c8102e,1d3f8f,ffffff,9aa3ad","Ub Ac Cd","Локомотив","«Локомотива»","Lokomotiv"],"Magnitogorsk":["khl:mmg","ММГ","17305c,ffffff,e30613,fdb016","Abcb","Металлург","«Металлурга»","Metallurg Mg"],"Metallurg Magnitogorsk":["khl:mmg","ММГ","17305c,ffffff,e30613,fdb016","Abcb","Металлург","«Металлурга»","Metallurg Mg"],"Nizhny Novgorod":["khl:tor","ТОР","2436b8,16224e,ffffff,e4002b","Yb Ub Aca Hc Cd","Торпедо","«Торпедо»","Torpedo"],"Torpedo Nizhny Novgorod":["khl:tor","ТОР","2436b8,16224e,ffffff,e4002b","Yb Ub Aca Hc Cd","Торпедо","«Торпедо»","Torpedo"],"Niznekamsk":["khl:nkh","НХК","17397a,ffffff,e2342f","Abcb Hbc Cc","Нефтехимик","«Нефтехимика»","Neftekhimik"],"Neftekhimik Nizhnekamsk":["khl:nkh","НХК","17397a,ffffff,e2342f","Abcb Hbc Cc","Нефтехимик","«Нефтехимика»","Neftekhimik"],"Novosibirsk":["khl:sib","СИБ","63b5e0,16264f,ffffff,f2b51d","Yb Ub Acb Hb Cd","Сибирь","«Сибири»","Sibir"],"Sibir Novosibirsk":["khl:sib","СИБ","63b5e0,16264f,ffffff,f2b51d","Yb Ub Acb Hb Cd","Сибирь","«Сибири»","Sibir"],"SKA St. Petersburg":["khl:ska","СКА","1d4fa8,d71f2b,ffffff","Acbc Hc","СКА","СКА","SKA"],"Salavat Ufa":["khl:sal","САЛ","2f9d57,1f3c94,ffffff,cba349","Acbc Cb","Салават Юлаев","«Салавата Юлаева»","Salavat Yulaev"],"Salavat Yulaev Ufa":["khl:sal","САЛ","2f9d57,1f3c94,ffffff,cba349","Acbc Cb","Салават Юлаев","«Салавата Юлаева»","Salavat Yulaev"],"Shanghai":["khl:shd","ШАН","1d3160,f37321,f6af38","Acbc Hcbc Cb","Шанхай Дрэгонс","«Шанхай Дрэгонс»","Shanghai Dragons"],"Kunlun Red Star":["khl:shd","ШАН","1d3160,f37321,f6af38","Acbc Hcbc Cb","Шанхай Дрэгонс","«Шанхай Дрэгонс»","Shanghai Dragons"],"Shanghai Dragons":["khl:shd","ШАН","1d3160,f37321,f6af38","Acbc Hcbc Cb","Шанхай Дрэгонс","«Шанхай Дрэгонс»","Shanghai Dragons"],"Sochi":["khl:sch","СОЧ","0b7378,ffb600,0a2140,ffffff","Abcd Bbcd Cb","Сочи","«Сочи»","HC Sochi"],"HC Sochi":["khl:sch","СОЧ","0b7378,ffb600,0a2140,ffffff","Abcd Bbcd Cb","Сочи","«Сочи»","HC Sochi"],"Spartak Moscow":["khl:spr","СПР","cf2530,ffffff","Abab Hb Cb","Спартак","«Спартака»","Spartak Moscow"],"Tractor Chelyabinsk":["khl:trk","ТРК","141416,ffffff,8d8f93","Ababab","Трактор","«Трактора»","Traktor"],"Traktor Chelyabinsk":["khl:trk","ТРК","141416,ffffff,8d8f93","Ababab","Трактор","«Трактора»","Traktor"],"Vladivostok":["khl:adm","АДМ","15151a,b9975b,ffffff","Ababab Hb Cc","Адмирал","«Адмирала»","Admiral"],"Admiral Vladivostok":["khl:adm","АДМ","15151a,b9975b,ffffff","Ababab Hb Cc","Адмирал","«Адмирала»","Admiral"],"Yekaterinburg":["khl:avt","АВТ","d81e26,ffffff,5a1512,141414","Pbc Cb","Автомобилист","«Автомобилиста»","Avtomobilist"],"Avtomobilist Yekaterinburg":["khl:avt","АВТ","d81e26,ffffff,5a1512,141414","Pbc Cb","Автомобилист","«Автомобилиста»","Avtomobilist"]},"soc":{"Arsenal":["soc:eng-arsenal","ARS","db0007,ffffff","s"],"Aston Villa":["soc:eng-aston-villa","AVL","670e36,95bfe5","s"],"Barnet":["soc:eng-barnet","BAR","f39200,111111","v"],"Blackburn Rovers":["soc:eng-blackburn-rovers","BLB","0a5fb4,ffffff","h"],"Bolton Wanderers":["soc:eng-bolton-wanderers","BOL","f4f6f8,1a3f7a","s"],"Bournemouth":["soc:eng-bournemouth","BOU","c8102e,111111","v"],"Brentford":["soc:eng-brentford","BRE","e30613,ffffff","v"],"Brighton and Hove Albion":["soc:eng-brighton-and-hove-albion","BHA","0057b8,ffffff","v"],"Brighton":["soc:eng-brighton-and-hove-albion","BHA","0057b8,ffffff","v"],"Bristol City":["soc:eng-bristol-city","BRC","d2122e,ffffff","s"],"Burnley":["soc:eng-burnley","BUR","6c1d45,99d6ea","s"],"Cambridge United":["soc:eng-cambridge-united","CAM","f2a71b,111111","s"],"Cardiff City":["soc:eng-cardiff-city","CAR","0a4da2,ffffff","p"],"Charlton Athletic":["soc:eng-charlton-athletic","CHA","d0121b,ffffff","p"],"Charlton":["soc:eng-charlton-athletic","CHA","d0121b,ffffff","p"],"Chelsea":["soc:eng-chelsea","CHE","034694,ffffff","p"],"Coventry City":["soc:eng-coventry-city","COV","6cb4ee,ffffff","v"],"Coventry":["soc:eng-coventry-city","COV","6cb4ee,ffffff","v"],"Crystal Palace":["soc:eng-crystal-palace","CRY","f4f6f8,1b458f","d"],"Derby County":["soc:eng-derby-county","DER","f4f6f8,15181c","s"],"Everton":["soc:eng-everton","EVE","003399,ffffff","p"],"Fulham":["soc:eng-fulham","FUL","f4f6f8,15181c","s"],"Hull City":["soc:eng-hull-city","HUL","f18a01,111111","v"],"Hull":["soc:eng-hull-city","HUL","f18a01,111111","v"],"Ipswich Town":["soc:eng-ipswich-town","IPS","1f4fa3,ffffff","s"],"Ipswich":["soc:eng-ipswich-town","IPS","1f4fa3,ffffff","s"],"Leeds United":["soc:eng-leeds-united","LEE","f4f6f8,1d428a","s"],"Leeds":["soc:eng-leeds-united","LEE","f4f6f8,1d428a","s"],"Liverpool":["soc:eng-liverpool","LIV","c8102e,f6eb61","p"],"Manchester City":["soc:eng-manchester-city","MCI","6caddf,ffffff","p"],"Man City":["soc:eng-manchester-city","MCI","6caddf,ffffff","p"],"Manchester United":["soc:eng-manchester-united","MUN","da291c,111111","s"],"Man United":["soc:eng-manchester-united","MUN","da291c,111111","s"],"Middlesbrough":["soc:eng-middlesbrough","MID","d9141e,ffffff","s"],"Newcastle United":["soc:eng-newcastle-united","NEW","17191c,ffffff","v"],"Newcastle":["soc:eng-newcastle-united","NEW","17191c,ffffff","v"],"Nottingham Forest":["soc:eng-nottingham-forest","NFO","dd0000,ffffff","p"],"Nott'm Forest":["soc:eng-nottingham-forest","NFO","dd0000,ffffff","p"],"Preston North End":["soc:eng-preston-north-end","PNE","f4f6f8,1b2a5c","s"],"Preston":["soc:eng-preston-north-end","PNE","f4f6f8,1b2a5c","s"],"Queens Park Rangers":["soc:eng-queens-park-rangers","QPR","1d5ba4,ffffff","b"],"Sheffield United":["soc:eng-sheffield-united","SHU","ee2737,ffffff","v"],"Southampton":["soc:eng-southampton","SOU","d71920,ffffff","v"],"Stoke City":["soc:eng-stoke-city","STK","e03a3e,ffffff","v"],"Sunderland":["soc:eng-sunderland","SUN","eb172b,ffffff","v"],"Swansea City":["soc:eng-swansea-city","SWA","f4f6f8,15181c","p"],"Tottenham Hotspur":["soc:eng-tottenham-hotspur","TOT","f4f6f8,132257","s"],"Tottenham":["soc:eng-tottenham-hotspur","TOT","f4f6f8,132257","s"],"Walsall":["soc:eng-walsall","WAL","d2122e,ffffff","p"],"Watford":["soc:eng-watford","WAT","fbee23,15181c","v"],"West Bromwich Albion":["soc:eng-west-bromwich-albion","WBA","122f67,ffffff","v"],"West Brom":["soc:eng-west-bromwich-albion","WBA","122f67,ffffff","v"],"West Ham United":["soc:eng-west-ham-united","WHU","7a263a,1bb1e7","s"],"West Ham":["soc:eng-west-ham-united","WHU","7a263a,1bb1e7","s"],"Wolverhampton Wanderers":["soc:eng-wolverhampton-wanderers","WOL","fdb913,231f20","s"],"Wolves":["soc:eng-wolverhampton-wanderers","WOL","fdb913,231f20","s"],"Wrexham AFC":["soc:eng-wrexham-afc","WRE","d2122e,ffffff","p"],"Fleetwood Town":["soc:eng-fleetwood-town","FLE","e2001a,ffffff","s"],"Millwall":["soc:eng-millwall","MIL","14264f,ffffff","s"],"Celtic":["soc:sco-celtic","CEL","018749,ffffff","b"],"Heart Of Midlothian":["soc:sco-heart-of-midlothian","HEA","6a1a2c,ffffff","s"],"Shamrock Rovers":["soc:irl-shamrock-rovers","SHR","00843d,ffffff","b"],"AD Ceuta FC":["soc:esp-ad-ceuta-fc","CEU","f4f6f8,15181c","p"],"Alavés":["soc:esp-alaves","ALA","0a4fa3,ffffff","v"],"Alaves":["soc:esp-alaves","ALA","0a4fa3,ffffff","v"],"Albacete":["soc:esp-albacete","ALB","f4f6f8,b11226","p"],"Almería":["soc:esp-almeria","ALM","d6182a,ffffff","v"],"Almeria":["soc:esp-almeria","ALM","d6182a,ffffff","v"],"Athletic Bilbao":["soc:esp-athletic-bilbao","ATH","ee2523,ffffff","v"],"Athletic Club":["soc:esp-athletic-bilbao","ATH","ee2523,ffffff","v"],"Ath Bilbao":["soc:esp-athletic-bilbao","ATH","ee2523,ffffff","v"],"Atlético Madrid":["soc:esp-atletico-madrid","ATM","cb3524,ffffff","v"],"Atletico Madrid":["soc:esp-atletico-madrid","ATM","cb3524,ffffff","v"],"Ath Madrid":["soc:esp-atletico-madrid","ATM","cb3524,ffffff","v"],"Barcelona":["soc:esp-barcelona","BAR","004d98,a50044","v"],"Burgos CF":["soc:esp-burgos-cf","BUR","f4f6f8,15181c","p"],"Burgos":["soc:esp-burgos-cf","BUR","f4f6f8,15181c","p"],"CA Osasuna":["soc:esp-ca-osasuna","OSA","d91a21,0a346f","p"],"Osasuna":["soc:esp-ca-osasuna","OSA","d91a21,0a346f","p"],"CD Castellón":["soc:esp-cd-castellon","CAS","15181c,ffffff","v"],"CD Castellon":["soc:esp-cd-castellon","CAS","15181c,ffffff","v"],"Castellón":["soc:esp-cd-castellon","CAS","15181c,ffffff","v"],"CD Eldense":["soc:esp-cd-eldense","ELD","b3122c,1b3f8b","v"],"Eldense":["soc:esp-cd-eldense","ELD","b3122c,1b3f8b","v"],"Celta Vigo":["soc:esp-celta-vigo","CEL","8ac3ee,e5254e","p"],"Celta":["soc:esp-celta-vigo","CEL","8ac3ee,e5254e","p"],"Celta Fortuna":["soc:esp-celta-fortuna","CEL","8ac3ee,e5254e","p"],"Celta de Vigo II":["soc:esp-celta-fortuna","CEL","8ac3ee,e5254e","p"],"Cádiz CF":["soc:esp-cadiz-cf","CAD","ffe14d,0045a7","p"],"Cadiz CF":["soc:esp-cadiz-cf","CAD","ffe14d,0045a7","p"],"Cadiz":["soc:esp-cadiz-cf","CAD","ffe14d,0045a7","p"],"Córdoba":["soc:esp-cordoba","COR","00954c,ffffff","v"],"Cordoba":["soc:esp-cordoba","COR","00954c,ffffff","v"],"Deportivo La Coruña":["soc:esp-deportivo-la-coruna","DEP","1a5fb4,ffffff","v"],"La Coruna":["soc:esp-deportivo-la-coruna","DEP","1a5fb4,ffffff","v"],"Elche CF":["soc:esp-elche-cf","ELC","f4f6f8,0a7d3b","b"],"Elche":["soc:esp-elche-cf","ELC","f4f6f8,0a7d3b","b"],"Espanyol":["soc:esp-espanyol","ESP","007fc8,ffffff","v"],"Getafe":["soc:esp-getafe","GET","005999,ffffff","p"],"Girona FC":["soc:esp-girona-fc","GIR","cd2534,ffffff","v"],"Girona":["soc:esp-girona-fc","GIR","cd2534,ffffff","v"],"Granada CF":["soc:esp-granada-cf","GRA","c8102e,ffffff","b"],"Las Palmas":["soc:esp-las-palmas","LPA","ffe400,0a5bb5","p"],"Leganés":["soc:esp-leganes","LEG","1f3a7a,ffffff","v"],"Leganes":["soc:esp-leganes","LEG","1f3a7a,ffffff","v"],"Levante":["soc:esp-levante","LEV","8f1a3c,17275c","v"],"Mallorca":["soc:esp-mallorca","MLL","e20613,15181c","h"],"Málaga":["soc:esp-malaga","MAL","3b9ae1,ffffff","v"],"Malaga":["soc:esp-malaga","MAL","3b9ae1,ffffff","v"],"Oviedo":["soc:esp-oviedo","OVI","1a4fb0,ffffff","p"],"Rayo Vallecano":["soc:esp-rayo-vallecano","RAY","f4f6f8,e4002b","d"],"Vallecano":["soc:esp-rayo-vallecano","RAY","f4f6f8,e4002b","d"],"Real Betis":["soc:esp-real-betis","BET","00954c,ffffff","v"],"Betis":["soc:esp-real-betis","BET","00954c,ffffff","v"],"Real Madrid":["soc:esp-real-madrid","RMA","f7f8fa,c9a94f","p"],"Real Racing Club de Santander":["soc:esp-real-racing-club-de-santander","RAC","f4f6f8,0a8a4a","p"],"Racing Santander":["soc:esp-real-racing-club-de-santander","RAC","f4f6f8,0a8a4a","p"],"Santander":["soc:esp-real-racing-club-de-santander","RAC","f4f6f8,0a8a4a","p"],"Real Sociedad":["soc:esp-real-sociedad","RSO","0067b1,ffffff","v"],"Sociedad":["soc:esp-real-sociedad","RSO","0067b1,ffffff","v"],"Real Sociedad B":["soc:esp-real-sociedad-b","RSO","0067b1,ffffff","v"],"Real Sociedad II":["soc:esp-real-sociedad-b","RSO","0067b1,ffffff","v"],"Real Valladolid CF":["soc:esp-real-valladolid-cf","VLL","6a2c91,ffffff","v"],"Valladolid":["soc:esp-real-valladolid-cf","VLL","6a2c91,ffffff","v"],"SD Eibar":["soc:esp-sd-eibar","EIB","6a1030,1b2436","v"],"Eibar":["soc:esp-sd-eibar","EIB","6a1030,1b2436","v"],"Sabadell FC":["soc:esp-sabadell-fc","SAB","1f5fb5,ffffff","c"],"Sabadell":["soc:esp-sabadell-fc","SAB","1f5fb5,ffffff","c"],"Sevilla":["soc:esp-sevilla","SEV","f4f6f8,d8132a","s"],"Sporting Gijón":["soc:esp-sporting-gijon","SPG","e2001a,ffffff","v"],"Sporting Gijon":["soc:esp-sporting-gijon","SPG","e2001a,ffffff","v"],"Tenerife":["soc:esp-tenerife","TEN","f4f6f8,1a4fa3","s"],"Valencia":["soc:esp-valencia","VAL","f4f6f8,15181c","s"],"Villarreal":["soc:esp-villarreal","VIL","ffe667,005187","p"],"Andorra CF":["soc:and-andorra-cf","AND","14205a,d2122e","s"],"FC Andorra":["soc:and-andorra-cf","AND","14205a,d2122e","s"],"AC Milan":["soc:ita-ac-milan","MIL","c8102e,111111","v"],"Milan":["soc:ita-ac-milan","MIL","c8102e,111111","v"],"AS Roma":["soc:ita-as-roma","ROM","8e1f2f,f0bc42","p"],"Roma":["soc:ita-as-roma","ROM","8e1f2f,f0bc42","p"],"Atalanta BC":["soc:ita-atalanta-bc","ATA","1e71b8,111111","v"],"Atalanta":["soc:ita-atalanta-bc","ATA","1e71b8,111111","v"],"Bologna":["soc:ita-bologna","BOL","a21c26,1a2f48","v"],"Cagliari":["soc:ita-cagliari","CAG","ad002a,002350","h"],"Como":["soc:ita-como","COM","1a56a5,ffffff","p"],"Fiorentina":["soc:ita-fiorentina","FIO","592c82,ffffff","p"],"Frosinone":["soc:ita-frosinone","FRO","ffd800,0a4da2","p"],"Genoa":["soc:ita-genoa","GEN","ad0b2a,0b2447","h"],"Inter Milan":["soc:ita-inter-milan","INT","0068a8,111111","v"],"Inter":["soc:ita-inter-milan","INT","0068a8,111111","v"],"Juventus":["soc:ita-juventus","JUV","f4f6f8,111111","v"],"Lazio":["soc:ita-lazio","LAZ","87d8f7,ffffff","p"],"Lecce":["soc:ita-lecce","LEC","ffd100,d6172b","v"],"Monza":["soc:ita-monza","MON","d8172c,ffffff","p"],"Napoli":["soc:ita-napoli","NAP","12a0d7,ffffff","p"],"Parma":["soc:ita-parma","PAR","f4f6f8,1b1b1b","s"],"Sassuolo":["soc:ita-sassuolo","SAS","00a752,111111","v"],"Torino":["soc:ita-torino","TOR","8a1e03,ffffff","p"],"Udinese":["soc:ita-udinese","UDI","f4f6f8,111111","v"],"Venezia":["soc:ita-venezia","VEN","15181c,ff7a1a","s"],"Cremonese":["soc:ita-cremonese","CRE","c8102e,9aa0a6","v"],"Pisa":["soc:ita-pisa","PIS","1b3fae,111111","v"],"Benevento":["soc:ita-benevento","BEN","d2122e,fbd716","v"],"Juve Stabia":["soc:ita-juve-stabia","JST","fbd716,111111","v"],"Sudtirol":["soc:ita-sudtirol","SUD","f4f6f8,c8102e","s"],"Hellas Verona":["soc:ita-hellas-verona","VER","1b2f66,fbd716","s"],"1. FC Köln":["soc:ger-1-fc-koln","KOE","f4f6f8,ed1c24","s"],"1. FC Koln":["soc:ger-1-fc-koln","KOE","f4f6f8,ed1c24","s"],"FC Köln":["soc:ger-1-fc-koln","KOE","f4f6f8,ed1c24","s"],"1. FC Magdeburg":["soc:ger-1-fc-magdeburg","FCM","1c4fa1,ffffff","v"],"1. FC Nürnberg":["soc:ger-1-fc-nurnberg","FCN","8c1131,ffffff","p"],"Augsburg":["soc:ger-augsburg","FCA","f4f6f8,ba3733","s"],"FC Augsburg":["soc:ger-augsburg","FCA","f4f6f8,ba3733","s"],"Bayer Leverkusen":["soc:ger-bayer-leverkusen","LEV","d5121e,111111","v"],"Leverkusen":["soc:ger-bayer-leverkusen","LEV","d5121e,111111","v"],"Bayern Munich":["soc:ger-bayern-munich","FCB","dc052d,ffffff","p"],"FC Bayern München":["soc:ger-bayern-munich","FCB","dc052d,ffffff","p"],"Bayern München":["soc:ger-bayern-munich","FCB","dc052d,ffffff","p"],"Borussia Dortmund":["soc:ger-borussia-dortmund","BVB","fde100,111111","s"],"Dortmund":["soc:ger-borussia-dortmund","BVB","fde100,111111","s"],"Borussia Monchengladbach":["soc:ger-borussia-monchengladbach","BMG","f4f6f8,0a7c3b","s"],"Borussia Mönchengladbach":["soc:ger-borussia-monchengladbach","BMG","f4f6f8,0a7c3b","s"],"Dynamo Dresden":["soc:ger-dynamo-dresden","SGD","fcd405,14171c","p"],"Eintracht Braunschweig":["soc:ger-eintracht-braunschweig","EBS","ffe000,0a4aa0","p"],"Eintracht Frankfurt":["soc:ger-eintracht-frankfurt","SGE","15181c,e1000f","v"],"Ein Frankfurt":["soc:ger-eintracht-frankfurt","SGE","15181c,e1000f","v"],"Elversberg":["soc:ger-elversberg","SVE","15181c,f4f6f8","c"],"SV Elversberg":["soc:ger-elversberg","SVE","15181c,f4f6f8","c"],"FC Schalke 04":["soc:ger-fc-schalke-04","SCH","004d9d,ffffff","p"],"Schalke 04":["soc:ger-fc-schalke-04","SCH","004d9d,ffffff","p"],"FSV Mainz 05":["soc:ger-fsv-mainz-05","MAI","c3141e,ffffff","p"],"Mainz":["soc:ger-fsv-mainz-05","MAI","c3141e,ffffff","p"],"Hamburger SV":["soc:ger-hamburger-sv","HSV","f4f6f8,0a3f86","s"],"Holstein Kiel":["soc:ger-holstein-kiel","KSV","004f9e,ffffff","s"],"RB Leipzig":["soc:ger-rb-leipzig","RBL","f4f6f8,dd0741","s"],"SC Freiburg":["soc:ger-sc-freiburg","SCF","d4121f,ffffff","v"],"Freiburg":["soc:ger-sc-freiburg","SCF","d4121f,ffffff","v"],"SC Paderborn":["soc:ger-sc-paderborn","SCP","111111,0a5aa8","s"],"SC Paderborn 07":["soc:ger-sc-paderborn","SCP","111111,0a5aa8","s"],"Paderborn":["soc:ger-sc-paderborn","SCP","111111,0a5aa8","s"],"SV Darmstadt 98":["soc:ger-sv-darmstadt-98","DAR","004c99,ffffff","p"],"TSG Hoffenheim":["soc:ger-tsg-hoffenheim","TSG","1c63b7,ffffff","p"],"1899 Hoffenheim":["soc:ger-tsg-hoffenheim","TSG","1c63b7,ffffff","p"],"Hoffenheim":["soc:ger-tsg-hoffenheim","TSG","1c63b7,ffffff","p"],"Union Berlin":["soc:ger-union-berlin","FCU","d4011d,f6d13a","p"],"VfB Stuttgart":["soc:ger-vfb-stuttgart","VFB","f4f6f8,e32219","b"],"Stuttgart":["soc:ger-vfb-stuttgart","VFB","f4f6f8,e32219","b"],"VfL Bochum":["soc:ger-vfl-bochum","BOC","24305e,ffffff","p"],"Werder Bremen":["soc:ger-werder-bremen","SVW","1d9053,ffffff","v"],"VfL Wolfsburg":["soc:ger-vfl-wolfsburg","WOB","1a3a2f,52c41a","s"],"Hertha BSC":["soc:ger-hertha-bsc","BSC","1b4fc4,ffffff","v"],"Karlsruher SC":["soc:ger-karlsruher-sc","KSC","1b3fae,ffffff","s"],"FC Viktoria Köln":["soc:ger-fc-viktoria-koln","VKO","111111,a3303a","s"],"FC St. Pauli":["soc:ger-fc-st-pauli","STP","4a3a2f,ffffff","p"],"AS Monaco":["soc:fra-as-monaco","ASM","e51b22,ffffff","d"],"Monaco":["soc:fra-as-monaco","ASM","e51b22,ffffff","d"],"Angers":["soc:fra-angers","SCO","111111,ffffff","v"],"Auxerre":["soc:fra-auxerre","AJA","f4f6f8,0a4da2","s"],"Brest":["soc:fra-brest","BRE","e30613,ffffff","p"],"Stade Brestois 29":["soc:fra-brest","BRE","e30613,ffffff","p"],"Le Havre":["soc:fra-le-havre","HAC","7fc4ec,12305c","h"],"Le Mans FC":["soc:fra-le-mans-fc","MFC","c8102e,f3b51b","v"],"Le Mans":["soc:fra-le-mans-fc","MFC","c8102e,f3b51b","v"],"Lille":["soc:fra-lille","LIL","e01e13,20325f","p"],"Lorient":["soc:fra-lorient","FCL","f58113,111111","p"],"Lyon":["soc:fra-lyon","OL","f4f6f8,1b3c8c","b"],"Marseille":["soc:fra-marseille","OM","f4f6f8,2faee0","s"],"Nice":["soc:fra-nice","NIC","111111,d8132a","v"],"Paris FC":["soc:fra-paris-fc","PFC","10264d,5fa8e6","p"],"Paris Saint Germain":["soc:fra-paris-saint-germain","PSG","004170,da291c","v"],"RC Lens":["soc:fra-rc-lens","RCL","fdd700,d9111b","s"],"Lens":["soc:fra-rc-lens","RCL","fdd700,d9111b","s"],"Rennes":["soc:fra-rennes","REN","e23b26,111111","p"],"Strasbourg":["soc:fra-strasbourg","RCS","1b3fc4,ffffff","p"],"Toulouse":["soc:fra-toulouse","TFC","5a2d82,ffffff","v"],"Troyes":["soc:fra-troyes","EST","0b4ea2,ffffff","p"],"Estac Troyes":["soc:fra-troyes","EST","0b4ea2,ffffff","p"],"Guingamp":["soc:fra-guingamp","EAG","d2122e,111111","v"],"ADO Den Haag":["soc:ned-ado-den-haag","ADO","0a8a3c,fbe116","v"],"AZ Alkmaar":["soc:ned-az-alkmaar","AZ","dc0a16,ffffff","p"],"Ajax":["soc:ned-ajax","AJA","f4f6f8,d2122e","v"],"Excelsior":["soc:ned-excelsior","EXC","111111,dc0a16","s"],"FC Twente Enschede":["soc:ned-fc-twente-enschede","TWE","dc0a16,ffffff","p"],"Twente":["soc:ned-fc-twente-enschede","TWE","dc0a16,ffffff","p"],"FC Utrecht":["soc:ned-fc-utrecht","UTR","d8121e,ffffff","d"],"Utrecht":["soc:ned-fc-utrecht","UTR","d8121e,ffffff","d"],"FC Zwolle":["soc:ned-fc-zwolle","PEC","0a5ab0,ffffff","b"],"PEC Zwolle":["soc:ned-fc-zwolle","PEC","0a5ab0,ffffff","b"],"Feyenoord":["soc:ned-feyenoord","FEY","dc0a16,ffffff","h"],"Fortuna Sittard":["soc:ned-fortuna-sittard","FOR","fbe000,0b7a3b","p"],"Go Ahead Eagles":["soc:ned-go-ahead-eagles","GAE","d2122e,fbe000","v"],"Groningen":["soc:ned-groningen","GRO","f4f6f8,0a9a4a","v"],"Heerenveen":["soc:ned-heerenveen","HEE","1b56a7,ffffff","v"],"NEC Nijmegen":["soc:ned-nec-nijmegen","NEC","c8102e,0b7a3b","b"],"PSV Eindhoven":["soc:ned-psv-eindhoven","PSV","e30613,ffffff","v"],"SC Cambuur":["soc:ned-sc-cambuur","CAM","fbe116,0a4fa0","p"],"Cambuur":["soc:ned-sc-cambuur","CAM","fbe116,0a4fa0","p"],"SC Telstar":["soc:ned-sc-telstar","TEL","f4f6f8,1b3f6b","p"],"Telstar":["soc:ned-sc-telstar","TEL","f4f6f8,1b3f6b","p"],"Sparta Rotterdam":["soc:ned-sparta-rotterdam","SPA","e30613,ffffff","v"],"Willem II":["soc:ned-willem-ii","WIL","d2122e,1b3f8b","v"],"Anderlecht":["soc:bel-anderlecht","AND","5a2d8c,ffffff","p"],"Cercle Brugge KSV":["soc:bel-cercle-brugge-ksv","CER","0a7d3f,111111","v"],"Charleroi":["soc:bel-charleroi","CHA","111111,ffffff","v"],"Club Brugge":["soc:bel-club-brugge","CLU","0a5ab0,111111","v"],"Club Brugge KV":["soc:bel-club-brugge","CLU","0a5ab0,111111","v"],"Genk":["soc:bel-genk","GNK","1b4fa8,ffffff","p"],"KV Mechelen":["soc:bel-kv-mechelen","MEC","fbe116,d2122e","v"],"Lommel SK":["soc:bel-lommel-sk","LOM","0a8a4a,ffffff","p"],"Royal Antwerp":["soc:bel-royal-antwerp","ANT","d2122e,ffffff","p"],"Antwerp":["soc:bel-royal-antwerp","ANT","d2122e,ffffff","p"],"SK Beveren":["soc:bel-sk-beveren","BEV","f7d417,1b3f9b","p"],"SV Zulte-Waregem":["soc:bel-sv-zulte-waregem","ZUL","b20f14,ffffff","b"],"Zulte Waregem":["soc:bel-sv-zulte-waregem","ZUL","b20f14,ffffff","b"],"Sint Truiden":["soc:bel-sint-truiden","STV","fbe116,1b56a7","p"],"St. Truiden":["soc:bel-sint-truiden","STV","fbe116,1b56a7","p"],"Union Saint-Gilloise":["soc:bel-union-saint-gilloise","USG","fbe116,1b3f8b","p"],"Union St. Gilloise":["soc:bel-union-saint-gilloise","USG","fbe116,1b3f8b","p"],"Westerlo":["soc:bel-westerlo","WES","fbe116,1b4fa8","p"],"Standard Liege":["soc:bel-standard-liege","STL","d8141e,ffffff","p"],"Académico de Viseu":["soc:por-academico-de-viseu","VIS","111111,ffffff","p"],"Academico Viseu":["soc:por-academico-de-viseu","VIS","111111,ffffff","p"],"Alverca":["soc:por-alverca","ALV","1b3f8b,d2122e","v"],"Arouca":["soc:por-arouca","ARO","fbd716,1b3f8b","p"],"Benfica":["soc:por-benfica","BEN","e30613,ffffff","p"],"Braga":["soc:por-braga","BRA","c8102e,ffffff","s"],"CF Estrela":["soc:por-cf-estrela","EST","d2122e,0a8a3c","v"],"CS Maritimo":["soc:por-cs-maritimo","MAR","0a7d3b,c8102e","v"],"Casa Pia":["soc:por-casa-pia","CPA","111111,ffffff","p"],"Estoril":["soc:por-estoril","ETR","fbe116,1b4fa8","p"],"FC Porto":["soc:por-fc-porto","POR","0a4fa3,ffffff","v"],"Porto":["soc:por-fc-porto","POR","0a4fa3,ffffff","v"],"Famalicão":["soc:por-famalicao","FAM","f4f6f8,1b56a7","s"],"Gil Vicente":["soc:por-gil-vicente","GIL","d2122e,1b3f8b","p"],"Moreirense FC":["soc:por-moreirense-fc","MOR","0a7d3b,ffffff","c"],"Nacional":["soc:por-nacional","NAC","f4f6f8,111111","v"],"Rio Ave FC":["soc:por-rio-ave-fc","RAV","0a7d3b,ffffff","v"],"Santa Clara":["soc:por-santa-clara","SCL","d2122e,ffffff","p"],"Sporting Lisbon":["soc:por-sporting-lisbon","SCP","0a7a46,ffffff","b"],"Sporting CP":["soc:por-sporting-lisbon","SCP","0a7a46,ffffff","b"],"Torreense":["soc:por-torreense","TOR","7a1f2a,14286b","s"],"Vitória SC":["soc:por-vitoria-sc","VSC","f4f6f8,111111","p"],"Penafiel":["soc:por-penafiel","PNF","d2122e,111111","s"],"Alanyaspor":["soc:tur-alanyaspor","ALA","f47b20,0a7d3b","v"],"Amed SK":["soc:tur-amed-sk","AME","0a7d3b,d2122e","v"],"Amed":["soc:tur-amed-sk","AME","0a7d3b,d2122e","v"],"Basaksehir":["soc:tur-basaksehir","IBF","f26522,14264a","p"],"Besiktas JK":["soc:tur-besiktas-jk","BJK","f4f6f8,15181c","s"],"Beşiktaş":["soc:tur-besiktas-jk","BJK","f4f6f8,15181c","s"],"Erzurum BB":["soc:tur-erzurum-bb","ERZ","1b56a7,ffffff","v"],"Erzurumspor FK":["soc:tur-erzurum-bb","ERZ","1b56a7,ffffff","v"],"Fenerbahce":["soc:tur-fenerbahce","FB","fbd716,14286b","v"],"Galatasaray":["soc:tur-galatasaray","GS","fdb912,a90432","h"],"Gazişehir Gaziantep":["soc:tur-gazisehir-gaziantep","GFK","c8102e,111111","v"],"Gaziantep FK":["soc:tur-gazisehir-gaziantep","GFK","c8102e,111111","v"],"Genclerbirligi SK":["soc:tur-genclerbirligi-sk","GEN","c8102e,111111","v"],"Gençlerbirliği S.K.":["soc:tur-genclerbirligi-sk","GEN","c8102e,111111","v"],"Goztepe":["soc:tur-goztepe","GOZ","fbd716,c8102e","c"],"Kasimpasa SK":["soc:tur-kasimpasa-sk","KAS","14286b,ffffff","v"],"Kasımpaşa":["soc:tur-kasimpasa-sk","KAS","14286b,ffffff","v"],"Kocaelispor":["soc:tur-kocaelispor","KOC","0a8a3c,111111","v"],"Torku Konyaspor":["soc:tur-torku-konyaspor","KON","0a7d3b,ffffff","v"],"Konyaspor":["soc:tur-torku-konyaspor","KON","0a7d3b,ffffff","v"],"Trabzonspor":["soc:tur-trabzonspor","TS","7a1b38,66b5e3","v"],"Çaykur Rizespor":["soc:tur-caykur-rizespor","RIZ","0a7d3b,1b56a7","v"],"Rizespor":["soc:tur-caykur-rizespor","RIZ","0a7d3b,1b56a7","v"],"Çorum FK":["soc:tur-corum-fk","COR","c8102e,111111","v"],"CSKA Moscow":["soc:rus-cska-moscow","ЦСК","b5121b,163a83","s"],"Dinamo Moscow":["soc:rus-dinamo-moscow","ДИН","0057b8,ffffff","p"],"FC Akhmat Grozny":["soc:rus-fc-akhmat-grozny","АХМ","0a8a3c,ffffff","p"],"FC Akron Tolyatti":["soc:rus-fc-akron-tolyatti","АКР","111111,b5182b","v"],"FC Dynamo Makhachkala":["soc:rus-fc-dynamo-makhachkala","ДМХ","2f9fe0,ffffff","p"],"FC Fakel Voronezh":["soc:rus-fc-fakel-voronezh","ФАК","f4f6f8,1556b8","w"],"FC Krasnodar":["soc:rus-fc-krasnodar","КРА","111111,0a8a4a","v"],"FK Rostov":["soc:rus-fk-rostov","РОС","fbd716,1b4fa8","p"],"Gazovik Orenburg":["soc:rus-gazovik-orenburg","ОРЕ","1b56a7,ffffff","p"],"Kryliya Sovetov":["soc:rus-kryliya-sovetov","КРС","5aa7e6,ffffff","p"],"Lokomotiv Moscow":["soc:rus-lokomotiv-moscow","ЛОК","0b5a30,c8102e","s"],"Rodina Moscow":["soc:rus-rodina-moscow","РОД","1b4fa8,d2122e","p"],"Rubin Kazan":["soc:rus-rubin-kazan","РУБ","8c1131,0a7d3b","p"],"Spartak Moscow":["soc:rus-spartak-moscow","СПР","d2122e,ffffff","s"],"Zenit St Petersburg":["soc:rus-zenit-st-petersburg","ЗЕН","1a8fd6,ffffff","p"],"Zenit":["soc:rus-zenit-st-petersburg","ЗЕН","1a8fd6,ffffff","p"],"Austria Lustenau":["soc:aut-austria-lustenau","LUS","0a8a3c,ffffff","p"],"Austria Wien":["soc:aut-austria-wien","FAK","5a2d8c,ffffff","p"],"Grazer AK":["soc:aut-grazer-ak","GAK","d2122e,ffffff","v"],"Hartberg":["soc:aut-hartberg","HAR","1b4fa8,ffffff","p"],"TSV Hartberg":["soc:aut-hartberg","HAR","1b4fa8,ffffff","p"],"LASK":["soc:aut-lask","LAS","111111,ffffff","v"],"Lask Linz":["soc:aut-lask","LAS","111111,ffffff","v"],"Rheindorf Altach":["soc:aut-rheindorf-altach","ALT","111111,fbd716","s"],"Salzburg":["soc:aut-salzburg","RBS","f4f6f8,d2122e","s"],"Red Bull Salzburg":["soc:aut-salzburg","RBS","f4f6f8,d2122e","s"],"SK Sturm Graz":["soc:aut-sk-sturm-graz","STU","111111,ffffff","p"],"Sturm Graz":["soc:aut-sk-sturm-graz","STU","111111,ffffff","p"],"Wolfsberger AC":["soc:aut-wolfsberger-ac","WAC","f4f6f8,111111","s"],"BSC Young Boys":["soc:sui-bsc-young-boys","YB","fbd716,111111","p"],"FC Basel":["soc:sui-fc-basel","FCB","1b3f8b,d2122e","s"],"FC Lausanne-Sport":["soc:sui-fc-lausanne-sport","LS","f4f6f8,14286b","b"],"FC Lugano":["soc:sui-fc-lugano","LUG","111111,ffffff","p"],"FC Luzern":["soc:sui-fc-luzern","LUZ","10204f,c7ad62","s"],"FC Thun":["soc:sui-fc-thun","THU","d2122e,ffffff","p"],"FC Zurich":["soc:sui-fc-zurich","FCZ","f4f6f8,1b56a7","s"],"Servette":["soc:sui-servette","SER","8c1131,ffffff","p"],"FC Vaduz":["soc:lie-fc-vaduz","VAD","d2122e,ffffff","p"],"AC Horsens":["soc:den-ac-horsens","HOR","fbd716,111111","p"],"AGF Aarhus":["soc:den-agf-aarhus","AGF","f4f6f8,14286b","s"],"FC Copenhagen":["soc:den-fc-copenhagen","FCK","f4f6f8,1b4fa8","s"],"FC Midtjylland":["soc:den-fc-midtjylland","FCM","111111,d2122e","p"],"FC Nordsjaelland":["soc:den-fc-nordsjaelland","FCN","d2122e,fbd716","p"],"Lyngby":["soc:den-lyngby","LYN","1b56a7,ffffff","p"],"OB Odense BK":["soc:den-ob-odense-bk","OB","1b56a7,ffffff","v"],"Randers FC":["soc:den-randers-fc","RAN","7fb8f8,ffffff","p"],"SonderjyskE":["soc:den-sonderjyske","SJE","7fb8e6,ffffff","p"],"Viborg FF":["soc:den-viborg-ff","VFF","0a7d3b,ffffff","p"],"Degerfors IF":["soc:swe-degerfors-if","DEG","d2122e,ffffff","p"],"GAIS":["soc:swe-gais","GAI","0a7d3b,111111","v"],"Hammarby IF":["soc:swe-hammarby-if","HAM","f4f6f8,0a8a3c","s"],"IF Brommapojkarna":["soc:swe-if-brommapojkarna","BP","111111,d2122e","v"],"IF Elfsborg":["soc:swe-if-elfsborg","ELF","fbd716,111111","p"],"IFK Goteborg":["soc:swe-ifk-goteborg","IFK","1b56a7,ffffff","v"],"IK Sirius":["soc:swe-ik-sirius","SIR","1b4fa8,111111","v"],"Kalmar FF":["soc:swe-kalmar-ff","KFF","d2122e,ffffff","p"],"Västerås SK":["soc:swe-vasteras-sk","VSK","0a7d3b,ffffff","b"],"Bodø/Glimt":["soc:nor-bodo-glimt","BOD","fbd716,111111","p"],"Bodo/Glimt":["soc:nor-bodo-glimt","BOD","fbd716,111111","p"],"Fredrikstad FK":["soc:nor-fredrikstad-fk","FFK","f4f6f8,d2122e","s"],"Fredrikstad":["soc:nor-fredrikstad-fk","FFK","f4f6f8,d2122e","s"],"KFUM":["soc:nor-kfum","KFU","d2122e,ffffff","v"],"KFUM Oslo":["soc:nor-kfum","KFU","d2122e,ffffff","v"],"Lillestrom":["soc:nor-lillestrom","LSK","fbd716,111111","p"],"Rosenborg":["soc:nor-rosenborg","RBK","f4f6f8,111111","s"],"Sandefjord":["soc:nor-sandefjord","SAN","1b56a7,d2122e","p"],"Viking FK":["soc:nor-viking-fk","VIK","14286b,ffffff","p"],"Viking":["soc:nor-viking-fk","VIK","14286b,ffffff","p"],"Jagiellonia Białystok":["soc:pol-jagiellonia-bialystok","JAG","fbd716,d2122e","b"],"Jagiellonia":["soc:pol-jagiellonia-bialystok","JAG","fbd716,d2122e","b"],"Lech Poznań":["soc:pol-lech-poznan","LPO","1b56a7,ffffff","v"],"Pogon Szczecin":["soc:pol-pogon-szczecin","POG","7a1030,14204a","v"],"Slavia Praha":["soc:cze-slavia-praha","SLA","d2122e,ffffff","h"],"Sparta Prague":["soc:cze-sparta-prague","SPA","8c1131,ffffff","p"],"Sparta Praha":["soc:cze-sparta-prague","SPA","8c1131,ffffff","p"],"Viktoria Plzeň":["soc:cze-viktoria-plzen","PLZ","1b3f8b,d2122e","v"],"Plzen":["soc:cze-viktoria-plzen","PLZ","1b3f8b,d2122e","v"],"FK Jablonec":["soc:cze-fk-jablonec","JAB","1a7a35,ffffff","s"],"Mlada Boleslav":["soc:cze-mlada-boleslav","MLB","1b3fa8,ffffff","s"],"AEK Athens":["soc:gre-aek-athens","AEK","fbd716,111111","v"],"AEK Athens FC":["soc:gre-aek-athens","AEK","fbd716,111111","v"],"OFI Crete":["soc:gre-ofi-crete","OFI","111111,ffffff","p"],"OFI":["soc:gre-ofi-crete","OFI","111111,ffffff","p"],"Olympiakos Piraeus":["soc:gre-olympiakos-piraeus","OLY","d2122e,ffffff","v"],"Panathinaikos":["soc:gre-panathinaikos","PAN","0f4a2a,ffffff","s"],"Omonoia FC":["soc:cyp-omonoia-fc","OMO","f4f6f8,0a7d3b","v"],"Omonia Nicosia":["soc:cyp-omonoia-fc","OMO","f4f6f8,0a7d3b","v"],"Pafos":["soc:cyp-pafos","PAF","1b56d8,ffffff","s"],"Dinamo Zagreb":["soc:cro-dinamo-zagreb","DZG","1b4fa8,ffffff","p"],"HNK Hajduk Split":["soc:cro-hnk-hajduk-split","HAJ","f4f6f8,1b3f8b","s"],"NK Celje":["soc:svn-nk-celje","CEL","14286b,fbd716","s"],"Celje":["soc:svn-nk-celje","CEL","14286b,fbd716","s"],"ŠK Slovan Bratislava":["soc:svk-sk-slovan-bratislava","SLO","1b4fe0,5aa7de","s"],"Slovan Bratislava":["soc:svk-sk-slovan-bratislava","SLO","1b4fe0,5aa7de","s"],"Ferencváros TC":["soc:hun-ferencvaros-tc","FTC","0a7d3b,ffffff","b"],"Ferencvarosi TC":["soc:hun-ferencvaros-tc","FTC","0a7d3b,ffffff","b"],"PFC Levski Sofia":["soc:bul-pfc-levski-sofia","LEV","1b56a7,ffffff","p"],"Levski Sofia":["soc:bul-pfc-levski-sofia","LEV","1b56a7,ffffff","p"],"CSKA Sofia":["soc:bul-cska-sofia","CSS","e2001a,ffffff","s"],"Shakhtar Donetsk":["soc:ukr-shakhtar-donetsk","SHA","f47b20,111111","v"],"FC Ararat-Armenia":["soc:arm-fc-ararat-armenia","ARA","f4f6f8,15181c","p"],"Ararat-Armenia":["soc:arm-fc-ararat-armenia","ARA","f4f6f8,15181c","p"],"Hapoel Be'er Sheva":["soc:isr-hapoel-be-er-sheva","HBS","d2122e,ffffff","p"],"Hapoel Beer Sheva":["soc:isr-hapoel-be-er-sheva","HBS","d2122e,ffffff","p"],"Albania":["soc:nt-albania","ALB","d8121e,111111","p"],"Andorra":["soc:nt-andorra","AND","d50032,1b3f8b","s"],"Armenia":["soc:nt-armenia","ARM","d90012,f2a800","p"],"Austria":["soc:nt-austria","AUT","d2122e,ffffff","p"],"Azerbaijan":["soc:nt-azerbaijan","AZE","0092bc,e4002b","s"],"Belarus":["soc:nt-belarus","BLR","8c1026,0a7d3b","s"],"Belgium":["soc:nt-belgium","BEL","e30613,fdda24","s"],"Bosnia & Herzegovina":["soc:nt-bosnia-herzegovina","BIH","002f6c,fecb00","s"],"Bulgaria":["soc:nt-bulgaria","BUL","f4f6f8,00966e","s"],"Croatia":["soc:nt-croatia","CRO","f4f6f8,e4002b","c"],"Cyprus":["soc:nt-cyprus","CYP","1b56a7,ffffff","p"],"Czech Republic":["soc:nt-czech-republic","CZE","d7141a,11457e","s"],"Denmark":["soc:nt-denmark","DEN","c60c30,ffffff","s"],"England":["soc:nt-england","ENG","f4f6f8,14286b","s"],"Estonia":["soc:nt-estonia","EST","0072ce,111111","s"],"Faroe Islands":["soc:nt-faroe-islands","FRO","f4f6f8,0065bd","s"],"Finland":["soc:nt-finland","FIN","f4f6f8,003580","s"],"France":["soc:nt-france","FRA","1f3b8f,ffffff","p"],"Georgia":["soc:nt-georgia","GEO","f4f6f8,e4002b","s"],"Germany":["soc:nt-germany","GER","f4f6f8,111111","s"],"Gibraltar":["soc:nt-gibraltar","GIB","d50032,ffffff","p"],"Greece":["soc:nt-greece","GRE","f4f6f8,0d5eaf","s"],"Hungary":["soc:nt-hungary","HUN","c8313e,0a7d3b","s"],"Iceland":["soc:nt-iceland","ISL","02529c,dc1e35","s"],"Israel":["soc:nt-israel","ISR","1b56a7,ffffff","p"],"Italy":["soc:nt-italy","ITA","1b5fb4,ffffff","p"],"Kazakhstan":["soc:nt-kazakhstan","KAZ","fec50c,0092bc","s"],"Kosovo":["soc:nt-kosovo","KOS","244aa5,d0a650","p"],"Latvia":["soc:nt-latvia","LVA","8c1d32,ffffff","p"],"Liechtenstein":["soc:nt-liechtenstein","LIE","1b3f8b,ce1126","s"],"Lithuania":["soc:nt-lithuania","LTU","fdb913,006a44","s"],"Luxembourg":["soc:nt-luxembourg","LUX","d8121e,00a1de","s"],"Malta":["soc:nt-malta","MLT","cf142b,ffffff","p"],"Moldova":["soc:nt-moldova","MDA","0046ae,ffd200","s"],"Montenegro":["soc:nt-montenegro","MNE","c40308,d4af37","s"],"Netherlands":["soc:nt-netherlands","NED","f36c21,ffffff","p"],"North Macedonia":["soc:nt-north-macedonia","MKD","d20000,ffe600","s"],"FYR Macedonia":["soc:nt-north-macedonia","MKD","d20000,ffe600","s"],"Northern Ireland":["soc:nt-northern-ireland","NIR","0a7d3b,ffffff","p"],"Norway":["soc:nt-norway","NOR","ba0c2f,00205b","s"],"Poland":["soc:nt-poland","POL","f4f6f8,dc143c","s"],"Portugal":["soc:nt-portugal","POR","c8102e,006847","s"],"Republic of Ireland":["soc:nt-republic-of-ireland","IRL","169b62,ffffff","p"],"Rep. Of Ireland":["soc:nt-republic-of-ireland","IRL","169b62,ffffff","p"],"Romania":["soc:nt-romania","ROU","fcd116,002b7f","s"],"San Marino":["soc:nt-san-marino","SMR","5eb6e4,ffffff","p"],"Scotland":["soc:nt-scotland","SCO","14286b,ffffff","p"],"Serbia":["soc:nt-serbia","SRB","c6363c,0c4076","s"],"Slovakia":["soc:nt-slovakia","SVK","0b4ea2,ffffff","p"],"Slovenia":["soc:nt-slovenia","SVN","f4f6f8,1b8fd2","s"],"Spain":["soc:nt-spain","ESP","c60b1e,ffc400","s"],"Sweden":["soc:nt-sweden","SWE","fecc02,006aa7","s"],"Switzerland":["soc:nt-switzerland","SUI","d52b1e,ffffff","p"],"Turkey":["soc:nt-turkey","TUR","e30a17,ffffff","p"],"Türkiye":["soc:nt-turkey","TUR","e30a17,ffffff","p"],"Ukraine":["soc:nt-ukraine","UKR","ffd500,005bbb","s"],"Wales":["soc:nt-wales","WAL","c8102e,00843d","s"],"USA":["soc:nt-usa","USA","f4f6f8,d2122e","b"],"Argentina":["soc:nt-argentina","ARG","7fc0ea,ffffff","v"],"Paraguay":["soc:nt-paraguay","PAR","d52b1e,ffffff","v"],"Mexico":["soc:nt-mexico","MEX","0f7a55,ffffff","s"],"Universitatea Craiova":["soc:rou-universitatea-craiova","CRA","f4f6f8,2f6fd8","v"],"Kauno Žalgiris":["soc:ltu-kauno-zalgiris","KZA","14945a,ffffff","p"],"DC United":["soc:usa-dc-united","DCU","111111,c8102e","s"],"Kairat Almaty":["soc:kaz-kairat-almaty","KAI","d9c400,111111","v"]}};
+
+/* AI Sports «Арена» — знаки команд и видов спорта. Общие для обоих контуров и для всех экранов.
+   Справочник — src/teams.js (собран из teams/*.txt): вид → точное имя источника → постоянный id, монограмма, цвета клуба, рисунок.
+   Имя сверяется только целиком (без учёта регистра и диакритики): похожее слово чужой знак не получает. Не нашли — нейтральная
+   монограмма с настоящим именем. Чужих эмблем и номеров игроков здесь нет: форма нарисована нами, на груди — буквы клуба.
+   Идентификаторы рынка, стороны и ставки этот файл не трогает. */
+(function(global){
+'use strict'
+/* сбои не прячутся: каждый обработчик пишет в консоль страницы, где и что случилось (без данных пользователя). soft — ожидаемые отказы браузера */
+global.ArenaFault=(where,e,soft)=>{const c=global.console;if(c)c[soft?'warn':'error']('AI Sports · '+where+': '+(e&&(soft?e.message:e.stack||e.message)||e))}
+/* момент времени для доказательства: без часов или без пояса — NaN, такое время ничего не доказывает */
+global.ArenaInstant=v=>{const s=String(v==null?'':v);return /^\d{4}-\d\d-\d\d[T ]\d\d:\d\d.*(?:Z|[+-]\d\d:?\d\d)$/i.test(s)?Date.parse(s.replace(' ','T')):NaN}
+const TEAMS=global.ArenaTeams||{},SPORT={tennis:'ten',soccer:'soc',basketball:'nba'}
+const KIT={nba:'tank',nhl:'sweater',khl:'sweater',soc:'shirt',nfl:'pads',mlb:'button'}
+const norm=s=>String(s==null?'':s).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim()
+const index=new Map();for(const s of Object.keys(TEAMS))for(const k of Object.keys(TEAMS[s]))index.set(s+'|'+norm(k),TEAMS[s][k])
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])
+
+function initials(name,person){
+  let s=String(name||'').replace(/[^\p{L}\p{N}\s./&-]/gu,' ').trim();if(!s)return '?'
+  const last=x=>{const w=x.trim().split(/\s+/).filter(Boolean);return w.length?w[w.length-1].charAt(0):''}
+  if(person&&/[/&]/.test(s))return s.split(/[/&]/).map(last).join('').slice(0,2).toUpperCase()||'?'
+  const w=s.split(/[\s./&-]+/).filter(Boolean);if(!w.length)return '?'
+  return (w.length===1?w[0].slice(0,2):w[0].charAt(0)+(person?w[w.length-1]:w[1]).charAt(0)).toUpperCase()}
+
+/* Омонимы: имя футбольного клуба действует только в своей стране. Лига известна — страна клуба обязана совпасть; чужая страна или
+   чемпионат, которого нет в перечне, — нейтральная монограмма, а не форма однофамильца. Лига неизвестна — точное имя (в ленте только
+   турниры из перечня Европы). Сборные и клубы не смешиваются. */
+const LANDS=[[/_epl$|_efl_|АПЛ|Чемпионшип/i,'eng'],[/_spain_|Ла Лига/i,'esp and'],[/_italy_|Серия [АAБB]/i,'ita'],[/_germany_|Бундеслига/i,'ger'],[/_france_|Лига [12]/i,'fra'],[/_netherlands_|Эредивизи/i,'ned'],
+  [/_belgium_/i,'bel'],[/_portugal_|Примейра/i,'por'],[/_turkey_|Суперлига/i,'tur'],[/_uefa_nations|_world_cup|_uefa_euro(?!pa)|Лига наций|Чемпионат мира/i,'nt'],[/_uefa_|Лига чемпионов|Лига Европы|Лига конференций/i,'*']]
+function home(league,id){
+  const l=String(league||'').trim();if(!l)return true
+  const r=LANDS.find(x=>x[0].test(l)),c=id.slice(4).split('-')[0];if(!r)return !/^soccer_/i.test(l)
+  return r[1]==='*'?c!=='nt':r[1].split(' ').includes(c)}
+
+/* имя источника → команда модели. name: строка или [ru,en,zh]; gen — родительный падеж для «Победа …»; league — ключ или название турнира */
+function team(sport,raw,league){
+  const k=SPORT[sport]||String(sport||''),name=String(raw==null?'':raw),t=index.get(k+'|'+norm(name))
+  if(!t||k==='soc'&&!home(league,t[0]))return {id:null,name,mono:initials(name,k==='ten'),kit:null}
+  const [id,mono,pal,pattern,ru,gen,en]=t
+  return {id,name:ru?[ru,en||name,en||name]:name,gen:gen||null,mono,kit:KIT[k]||null,colors:pal.split(','),pattern}}
+
+const rgb=h=>[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))
+/* расстояние с поправкой на восприятие: одинаковые на глаз тёмно-синие и чёрные считаются близкими (нужно только выбору цвета букв) */
+const distance=(x,y)=>{const a=rgb(x),b=rgb(y),r=(a[0]+b[0])/2,d=a.map((v,i)=>v-b[i]);return Math.sqrt((2+r/256)*d[0]*d[0]+4*d[1]*d[1]+(2+(255-r)/256)*d[2]*d[2])/3}
+const hex=c=>/^[0-9a-f]{6}$/i.test(String(c||''))
+/* Цвета пары — собственные цвета каждой команды. Соперник, порядок, тема и сторона ставки их не меняют (приёмка 23.12): похожие формы
+   различаются рисунком, контуром и буквами, комплект перестановкой цветов не придумывается. */
+const own=t=>t&&t.kit&&Array.isArray(t.colors)&&t.colors.length>1&&t.colors.every(hex)?t.colors.slice():null
+const colors=m=>[0,1].map(i=>own((m&&m.teams||[])[i]))
+
+const SHAPE={
+  sweater:'M35 6 18 13Q10 20 7 39L1 73 16 78 24 56 22 91Q50 97 78 91L76 56 84 78 99 73 93 39Q90 20 82 13L65 6Q50 17 35 6Z',
+  tank:'M36 5 26 8Q31 34 19 39L21 92Q50 97 79 92L81 39Q69 34 74 8L64 5Q50 23 36 5Z',
+  shirt:'M36 7 21 12Q14 17 3 36L19 47 26 39 25 92Q50 97 75 92L74 39 81 47 97 36Q86 17 79 12L64 7Q50 20 36 7Z',
+  pads:'M37 9 20 11Q5 15 2 42L20 50 25 43 23 92Q50 97 77 92L75 43 80 50 98 42Q95 15 80 11L63 9Q50 18 37 9Z',
+  button:'M36 7 21 12Q12 18 3 43L19 51 25 42 24 92Q50 96 76 92L75 42 81 51 97 43Q88 18 79 12L64 7 50 25Z'}
+const NECK={sweater:'M35 6Q50 17 65 6L58 17 50 23 42 17Z',tank:'M36 5Q50 23 64 5L60 5Q50 17 40 5Z',shirt:'M36 7Q50 20 64 7L59 7Q50 15 41 7Z',pads:'M37 9Q50 18 63 9L56 17 50 21 44 17Z',button:'M36 7 50 25 64 7 60 7 50 20 40 7Z'}
+const bars=(n,w,o,f)=>Array.from({length:n},(_,i)=>f(o+i*w*2,w)).join('')
+/* рисунок ткани — вторым цветом внутри контура */
+function weave(kit,p){
+  const sleeve={sweater:'M0 52 26 62 22 74-4 64ZM100 52 74 62 78 74 104 64Z',shirt:'M0 0H27V60H0ZM73 0H100V60H73Z',pads:'M0 33 27 40 25 47-2 40ZM100 33 73 40 75 47 102 40Z',button:'M0 34 26 41 24 47-2 40ZM100 34 74 41 76 47 102 40Z',tank:''}[kit]
+  const hem={sweater:'M0 73H100V82H0Z M0 86H100V89H0Z',tank:'M0 84H100V88H0Z',shirt:'',pads:'',button:''}[kit]
+  const side=kit==='tank'?'M14 36H28V100H14ZM72 36H86V100H72Z':''
+  if(p==='v')return bars(5,8,14,(x,w)=>'M'+x+' 0h'+w+'V100h-'+w+'Z')
+  if(p==='b')return kit==='sweater'?sleeve+hem+'M0 40H100V44H0Z':bars(4,9,24,(y,h)=>'M0 '+y+'H100v'+h+'H0Z')
+  if(p==='h')return 'M50 0H100V100H50Z'
+  if(p==='d')return 'M12 12 30 4 92 88 76 98Z'
+  if(p==='c')return Array.from({length:49},(_,i)=>i%2?'':'M'+(i%7*15)+' '+(Math.floor(i/7)*15)+'h15v15h-15Z').join('')
+  if(p==='p')return hem
+  if(p==='w')return 'M0 40H100V62H0Z'            // одна широкая полоса на груди
+  return sleeve+hem+side}
+
+/* хоккейный свитер по частям (teams/leagues.txt): 'Yb Abcb Hb Cb'. Слои кладутся снизу вверх; буква — номер цвета клуба */
+const slab=(y,h)=>'M-6 '+y+'L27 '+(y+12)+'V'+(y+12+h)+'L-6 '+(y+h)+'ZM106 '+y+'L73 '+(y+12)+'V'+(y+12+h)+'L106 '+(y+h)+'Z'
+function parts(spec,c){
+  const p={};for(const x of spec.split(' '))p[x[0]]=[...x.slice(1)].map(l=>c[l.charCodeAt(0)-97])
+  const f=(d,x)=>'<path d="'+d+'" fill="#'+x+'"/>',stack=(l,y,h,d)=>l.map((x,i)=>f(d(y+i*h/l.length,h/l.length+.3),x)).join('')
+  return (p.P?f('M34 34Q23 50 24 100H-4V58ZM66 34Q77 50 76 100H104V58Z',p.P[0])+f('M29 44Q20 56 21 100H-4V60ZM71 44Q80 56 79 100H104V60Z',p.P[1]):'')
+    +(p.U?f('M31 0 25 57-6 45V0ZM69 0 75 57 106 45V0Z',p.U[0]):'')
+    +(p.A?stack(p.A,p.A.length<2?50:p.A.length<4?47:45,p.A.length<2?11:p.A.length<4?17:22,slab):'')
+    +(p.B?stack(p.B,52,17,(y,h)=>'M23.5 '+y+'H76.5V'+(y+h)+'H23.5Z'):'')
+    +(p.H?stack(p.H,p.H.length<2?79:75,p.H.length<2?7:15,(y,h)=>'M20 '+y+'H80V'+(y+h)+'H20Z'):'')
+    +(p.Y?f('M0 0H100V30L74 27Q50 21 26 27L0 30Z',p.Y[0]):'')}
+
+const lum=h=>{const [r,g,b]=rgb(h);return (r*299+g*587+b*114)/1000}
+let uid=0
+const mono=(t,w,round)=>'<svg class="sign" data-shape="mono" width="'+w+'" height="'+w+'" viewBox="0 0 100 100" aria-hidden="true"><rect class="signbg" x="5" y="5" width="90" height="90" rx="'+(round?45:26)+'"/><text class="signtx" x="50" y="'+(t.length>2?62:64)+'" text-anchor="middle" font-family="Arial,sans-serif" font-size="'+(t.length>2?32:40)+'" font-weight="800">'+esc(t)+'</text></svg>'
+/* знак команды j матча m шириной w: одна и та же функция на главной, в играх, AI, ставках и карточках */
+function sign(m,j,w){
+  const t=(m&&m.teams||[])[j]||{},c=own(t),nm=Array.isArray(t.name)?t.name[0]:t.name
+  if(!c)return mono(t.mono||initials(nm,m&&m.sport==='ten'),w,m&&m.sport==='ten')
+  const kit=SHAPE[t.kit]?t.kit:'shirt',[a,b]=c,p=t.pattern||'s',spec=kit==='sweater'&&/^[A-Z]/.test(p),id='sg'+(uid++),shape=SHAPE[kit],large=w>=44
+  const busy=p==='h'||['v','b','d','c','w'].includes(p)&&kit!=='sweater',far=c.slice(1).filter(x=>Math.abs(lum(a)-lum(x))>78),best=far.find(x=>lum(x)>60)||far[0],ink=busy||!best?(lum(a)>150?'#14181d':'#ffffff'):'#'+best,edge=busy?(lum(a)>150?'#ffffff':'#14181d'):'#'+(best||lum(a)<=150?a:b)
+  const chest=large&&t.mono?'<text x="50" y="'+(/B/.test(p)?48:62)+'" text-anchor="middle" font-family="Arial,sans-serif" font-size="'+(t.mono.length>3?17:t.mono.length>2?21:26)+'" font-weight="900" letter-spacing="-.4" fill="'+ink+'" stroke="'+edge+'" stroke-width="'+(busy?5:2.6)+'" paint-order="stroke" stroke-linejoin="round">'+esc(t.mono)+'</text>':''
+  const seam=kit==='button'?'<path d="M50 25V94" stroke="#'+b+'" stroke-width="'+(large?2:4)+'"/>':'',neck=spec?(p.match(/C(.)/)||[])[1]:null,nc=neck?c[neck.charCodeAt(0)-97]:b
+  return '<svg class="sign'+(lum(a)<52?' dark':lum(a)>205?' pale':'')+'" data-shape="'+kit+'" data-colors="'+c.join(',')+'" width="'+w+'" height="'+w+'" viewBox="-2 0 104 100" aria-hidden="true"><defs><clipPath id="'+id+'"><path d="'+shape+'"/></clipPath>'+(large?'<linearGradient id="'+id+'g"><stop stop-opacity=".34"/><stop offset=".16" stop-color="#fff" stop-opacity=".16"/><stop offset=".3" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset=".74" stop-opacity=".2"/><stop offset=".87" stop-color="#fff" stop-opacity=".13"/><stop offset="1" stop-opacity=".36"/></linearGradient>':'')+'</defs><g clip-path="url(#'+id+')"><path d="'+shape+'" fill="#'+a+'"/>'+(spec?parts(p,c):'<path d="'+weave(kit,p)+'" fill="#'+b+'"/>')+'</g>'+seam+'<path d="'+NECK[kit]+'" fill="#'+(kit==='sweater'||kit==='pads'?'0a0d12':b)+'" stroke="#'+nc+'" stroke-width="'+(spec?3.4:2.4)+'" stroke-linejoin="round"/>'+(large?'<path d="'+shape+'" fill="url(#'+id+'g)"/>':'')+chest+'<path class="signedge" d="'+shape+'" fill="none" stroke-width="'+(large?1.6:4)+'" stroke-linejoin="round"/></svg>'}
+
+/* значки видов: одна толщина линии, свой рисунок и свой акцент (цвет — в arena.css, .sp-*) */
+const ring='<circle cx="12" cy="12" r="9.6"/>'
+const ART={
+  soc:ring+'<path class="fill" d="M12 7.7 16.1 10.7 14.5 15.5H9.5L7.9 10.7Z"/><path d="M12 7.7V3.2M16.1 10.7 20.8 9M14.5 15.5 17.5 19.5M9.5 15.5 6.5 19.5M7.9 10.7 3.2 9"/>',
+  nba:ring+'<path d="M12 2.4V21.6M2.4 12H21.6M5 5.4Q10.4 12 5 18.6M19 5.4Q13.6 12 19 18.6"/>',
+  nhl:'<path d="M5.2 2.6 13.4 16.2Q14.2 17.4 15.8 17.4H20.6M18.8 2.6 10.6 16.2Q9.8 17.4 8.2 17.4H3.4"/><ellipse class="fill" cx="12" cy="21" rx="3.4" ry="1.3"/>',
+  khl:'<rect x="1.9" y="4.4" width="20.2" height="15.2" rx="6.4"/><path d="M12 4.4V6.6M12 17.4V19.6"/><path class="fill" d="M12 7.2 13.5 10.4 17 10.8 14.4 13.1 15.1 16.6 12 14.9 8.9 16.6 9.6 13.1 7 10.8 10.5 10.4Z"/>',
+  ten:ring+'<path d="M5.4 5.2Q11.2 12 5.4 18.8M18.6 5.2Q12.8 12 18.6 18.8"/>',
+  nfl:'<path d="M3.2 20.8Q.8 12.2 6.4 6.6 12 1 20.8 3.2 23.2 11.8 17.6 17.4 12 23 3.2 20.8ZM8.8 15.2 15.2 8.8M9.3 11.9 12.1 14.7M11.9 9.3 14.7 12.1"/>',
+  mlb:ring+'<path class="seam" d="M6.2 4.6Q10.8 12 6.2 19.4M17.8 4.6Q13.2 12 17.8 19.4M7.3 8.2 9.6 7.4M7.3 15.8 9.6 16.6M16.7 8.2 14.4 7.4M16.7 15.8 14.4 16.6"/>'}
+const sport=(k,w)=>ART[k]?'<svg class="sp sp-'+k+'" width="'+w+'" height="'+w+'" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">'+ART[k]+'</svg>':null
+/* язык до первого сохранённого выбора: Telegram, затем телефон (MINI_APP.md «Язык»); один ответ для экрана и для блока счёта */
+const deviceLang=w=>{const u=w&&w.initDataUnsafe&&w.initDataUnsafe.user,c=String((u&&u.language_code)||(global.navigator&&global.navigator.language)||'ru').slice(0,2).toLowerCase();return c==='zh'?2:['ru','uk','be','kk','ky','uz','tg','hy','az','tk'].includes(c)?0:1}
+global.ArenaLook={team,sign,sport,colors,distance,deviceLang}
+})(typeof window!=='undefined'?window:globalThis);
+
+</script>
 <script>
 /* AI Sports «Арена» — ядро интерфейса.
    Одно глобальное имя: ArenaApp. Данных здесь нет: всё приходит от источника (см. MODEL.md).
@@ -445,8 +631,8 @@ soc:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 7l5 4-2 5H9l-2-5ZM12 7V3m5 8 4
 ten:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM3 8Q16 8 16 21M8 3Q8 16 21 16',
 nfl:'M3 21Q1 2 21 3q1 19-18 18ZM9 15l6-6m-6 2 4 4m-2-6 4 4',mlb:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM7 4Q14 12 7 20M17 4Q10 12 17 20',
 play:'M6 4l13 8-13 8Z',up:'M12 20V4M5 11l7-7 7 7',key:'M10 14a6 6 0 1 1-1.2-5L21 3v5l-3 2-2 3h-3Z'}
-paths.khl=paths.nhl
-const icon=(k,w=21)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+(paths[k]||paths.clock)+'"/></svg>'
+const LOOK=global.ArenaLook,fault=global.ArenaFault
+const icon=(k,w=21)=>LOOK.sport(k,w)||'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+(paths[k]||paths.clock)+'"/></svg>'
 const logo='<svg width="34" height="30" viewBox="0 0 38 32" aria-hidden="true" fill="currentColor"><path d="M0 28 14 4h7L7 28Zm11 0L25 4h6l7 24h-8l-4-14-8 14Z"/><path d="m22 28 4-7 2 7Z"/></svg>'
 const palettes=[['#006656','#5ee8c3'],['#315bc3','#95b8ff'],['#7041a4','#d7b4ff'],['#934608','#ffc080']]
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])
@@ -501,12 +687,12 @@ const source=opts.source,env=opts.env||{},store=env.storage||memory(),kind='aren
 const doc=root.ownerDocument,win=doc.defaultView
 root.innerHTML='<div class="stage"><div id="phone-arena" class="phone arena glass" role="region" aria-label="AI Sports"><div class="launch" hidden></div><div class="top"></div><div class="content" aria-live="polite"></div><nav class="nav" aria-label="AI Sports"></nav></div></div>'
 const phone=root.querySelector('#phone-arena'),splash=phone.querySelector('.launch'),top=phone.querySelector('.top'),body=phone.querySelector('.content'),nav=phone.querySelector('nav')
-const defaults={stack:['home'],focusId:null,af:0,asport:'',aq:'',whyId:null,alimit:30,hlimit:30,asp:0,since:0,how:false,strat:false,lang:0,day:null,league:0,filter:0,period:null,eye:false,look:2,color:1,seen:false,tier:0,view:0,tab:0}
+const defaults={stack:['home'],focusId:null,af:0,asport:'',aq:'',whyId:null,whyMore:null,alimit:30,hlimit:30,asp:0,since:0,how:false,strat:false,lang:0,day:null,league:0,filter:0,period:null,eye:false,look:2,color:1,seen:false,tier:0,view:0,tab:0}
 let s={...defaults,...(env.defaults||{})},draft={},accept=null,saving=false,msg='',M={},dead=false,account,mem={}
-try{const saved=JSON.parse(store.get('arena.prefs')||'null');if(saved&&typeof saved==='object'){if([0,1,2].includes(saved.lang))s.lang=saved.lang;if([0,1,2].includes(saved.look))s.look=saved.look;if(palettes[saved.color])s.color=saved.color}}catch(e){}
-const keep=()=>{try{store.set('arena.prefs',JSON.stringify({lang:s.lang,look:s.look,color:s.color}))}catch(e){}}
+try{const saved=JSON.parse(store.get('arena.prefs')||'null');if(saved&&typeof saved==='object'){if([0,1,2].includes(saved.lang))s.lang=saved.lang;if([0,1,2].includes(saved.look))s.look=saved.look;if(palettes[saved.color])s.color=saved.color}}catch(e){fault('ядро',e,1)}
+const keep=()=>{try{store.set('arena.prefs',JSON.stringify({lang:s.lang,look:s.look,color:s.color}))}catch(e){fault('ядро',e,1)}}
 const tr=(a,b,c)=>[a,b,c][s.lang]||a,L=x=>x==null?'':esc(Array.isArray(x)?(x[s.lang]??x[0]):typeof x==='function'?x(s.lang):x)
-const fmt=n=>Number(n).toFixed(2).replace('.',s.lang===0?',':'.'),money=n=>n==null?'—':fmt(n)+' $',signed=n=>n==null?'—':(n>=.005?'+':n<=-.005?'−':'')+money(Math.abs(n)),tone=n=>n>0?'pos':n<0?'neg':'',pct=x=>x==null||!isFinite(x)?'—':fmt(x)+' %',mask=n=>s.eye?'••••':money(n)
+const fmt=n=>Number(n).toFixed(2).replace('.',s.lang===0?',':'.'),money=n=>n==null?'—':fmt(n)+' $',signed=n=>n==null?'—':(n>=.005?'+':n<=-.005?'−':'')+money(Math.abs(n)),tone=n=>n>0?'pos':n<0?'neg':'',pct=x=>x==null||!isFinite(x)?'—':String(fmt(x)).replace('-','−')+' %',mask=n=>s.eye?'••••':money(n)
 const sport=k=>({nhl:tr('НХЛ','NHL','NHL'),nba:tr('НБА','NBA','NBA'),soc:tr('Футбол','Football','足球'),khl:tr('КХЛ','KHL','KHL'),ten:tr('Теннис','Tennis','网球'),nfl:tr('НФЛ','NFL','NFL'),mlb:'MLB'})[k]||esc(String(k||'').toUpperCase())
 const tabnames=()=>({home:tr('Главная','Home','首页'),games:tr('Игры','Games','赛程'),bets:tr('Ставки','Bets','投注'),ref:tr('Рефералы','Referrals','邀请'),profile:tr('Профиль','Profile','我的')})
 const names=()=>({...tabnames(),stats:tr('Статистика','Statistics','统计'),wallet:tr('Кошелёк','Wallet','钱包'),auto:tr('Автоставки','Auto bets','自动投注'),autolimits:tr('Мои ограничения','My limits','我的限额'),autoon:tr('Включение автоставок','Enable auto bets','开启自动投注'),prefs:tr('Оформление','Appearance','外观'),alerts:tr('Уведомления','Notifications','通知'),access:tr('Подписка','Plans','订阅'),link:tr('Приглашение','Invite','邀请链接'),help:tr('Справка','Help','帮助'),game:tr('Матч','Match','比赛'),bet:tr('Карточка ставки','Bet details','投注详情'),account:walletTitle(),pair:tr('Подключение','Connect','连接'),history:tr('История','History','历史'),archive:tr('Архив','Archive','归档'),dayrep:tr('Игровой день','Game day','比赛日'),advisor:tr('Разбор ставок','Bet insights','选择原因'),earn:tr('Начисления','Earnings','收益'),members:tr('Команда','Team','团队'),rule:tr('Стратегия','Strategy','策略')})
@@ -524,6 +710,7 @@ const gameDays=()=>days().filter(d=>d&&d.games!==false) /* день с games:fal
 const dayIndex=()=>{const i=s.day==null?gameDays().findIndex(d=>String(d.id)===String(M.todayId)):s.day;return i<0?0:i}
 const periodIndex=()=>s.period==null?(Number.isInteger(M.defaultPeriod)?M.defaultPeriod:0):s.period
 const periodBets=()=>{const p=periods()[periodIndex()];return p?list(p.betIds).map(bt).filter(Boolean):betsAll()}
+const dateOf=m=>m.dateId||m.dayId,when=m=>{const d=dateOf(m);return (d!=null&&String(d)===String(M.todayDate||M.todayId)?today():day(d))+(m.time?', '+esc(m.time):'')}
 const team=(m,j)=>list(m.teams)[j]||{},name=(m,j)=>L(team(m,j).name)||dash
 const sideName=(m,side)=>side==='draw'?tr('Ничья','Draw','平局'):side==null?dash:name(m,side)
 const isTotal=b=>((b&&b.market)||{}).kind==='total'
@@ -532,16 +719,16 @@ const pick=b=>{if(isTotal(b))return marketLabel(b);const m=mt(b.matchId);return 
 const other=b=>{if(isTotal(b))return marketLabel({...b,market:{...b.market,over:!b.market.over}});const m=mt(b.matchId);return m&&b.side!=='draw'&&b.side!=null?name(m,1-b.side):dash}
 /* Суммы: одно неизвестное слагаемое (null) делает итог неизвестным — показываем прочерк, а не ноль */
 const sum=(a,fn)=>{let x=0;for(const i of a){const v=fn(i);if(v==null||!isFinite(v))return null;x+=v}return x},profit=b=>settled(b)?b.pnl:0
-const live=b=>b.status==='open'||b.status==='partial',exposure=b=>b.status==='partial'&&b.fill&&b.fill.filled!=null?b.fill.filled:b.stake
+const live=b=>b.status==='open'||b.status==='partial',bought=b=>live(b)||settled(b),opWord=()=>tr('Операция','Operation','操作'),exposure=b=>b.status==='partial'&&b.fill&&b.fill.filled!=null?b.fill.filled:b.stake
 const net=a=>sum(a,profit),inGame=a=>sum(a,b=>live(b)?exposure(b):0),staked=a=>sum(a,b=>live(b)||settled(b)?exposure(b):0)
 const expenses=(a,extra)=>a.some(b=>b.cost==null)||extra===null?null:sum(a,b=>b.cost)+(extra||0)
 const minus=(x,y)=>x==null||y==null?null:x-y
 const flag=k=>!!(M.flags&&M.flags[k])
-const paper=()=>M.mode!=='personal'
+const paper=()=>M.mode!=='personal',watched=k=>list(M.observe).includes(k),watchTag=k=>watched(k)?'<span class="watch">'+tr('Наблюдение','Observation','观察中')+'</span>':''
 const staleTail=()=>M.stale?tr(' · не обновлено',' · not updated',' · 未更新'):''
-const bankLabel=()=>(paper()?tr('Виртуальный банк','Virtual balance','模拟余额'):tr('Личный счёт','Personal account','个人账户'))+staleTail()
-const statusWord=b=>({won:tr('Выигрыш','Won','赢'),lost:tr('Проигрыш','Lost','输'),refund:tr('Возврат','Refund','退款'),cancelled:tr('Отмена','Cancelled','取消'),signal:tr('Сигнал','Signal','信号'),reserved:tr('Резерв','Reserved','已预留'),sending:tr('Отправка','Sending','发送中'),reconciling:tr('Сверка','Reconciling','核对中'),held:tr('Удержание','On hold','暂扣')})[b.status]||(live(b)&&b.awaiting?L(b.awaiting):open())
-const statusLong=b=>({won:tr('Победа','Won','赢'),lost:tr('Проигрыш','Lost','输')})[b.status]||statusWord(b)
+const bankLabel=()=>(paper()?tr('Демо · виртуальные деньги','Demo · virtual money','演示 · 虚拟资金'):tr('Личный счёт','Personal account','个人账户'))+staleTail()
+const statusWord=b=>({won:tr('Выиграла','Won','赢'),lost:tr('Проиграла','Lost','输'),refund:tr('Возврат','Refund','退款'),cancelled:tr('Отменена','Cancelled','取消'),signal:tr('Сигнал','Signal','信号'),reserved:tr('Резерв','Reserved','已预留'),sending:tr('Отправка','Sending','发送中'),reconciling:tr('Сверка','Reconciling','核对中'),held:tr('Удержание','On hold','暂扣')})[b.status]||(live(b)&&b.awaiting?L(b.awaiting):open())
+const statusLong=statusWord
 const marketLabel=b=>{const k=b.market||{},v=k.line!=null?' '+(k.line>0&&k.kind!=='total'?'+':'')+String(k.line).replace('.',s.lang===0?',':'.'):''
 if(k.label)return L(k.label)
 if(k.kind==='1x2')return tr('Исход 1X2','1X2 result','胜平负')+tr(' · основное время',' · regulation',' · 常规时间')
@@ -552,28 +739,11 @@ if(k.kind==='double')return tr('Сторона или ничья','Double chance
 return tr('Победа','Winner','获胜')+(k.ot?tr(' с ОТ',' incl. OT','含加时'):k.regulation?tr(' · основное время',' · regulation',' · 常规时间'):'')}
 const binary=b=>{const k=(b.market||{}).kind;return !k||k==='win'}
 
-/* ---- формы ---- */
-const kitOf=(m,j)=>{const t=team(m,j);if(t.kit!==undefined)return t.kit;return m.sport==='nba'?'tank':['nhl','khl','soc','nfl','mlb'].includes(m.sport)?'sweater':null}
-const plain=(m,w)=>'<span class="kitless" style="width:'+w+'px;height:'+w+'px">'+icon(m.sport,Math.round(w*.62))+'</span>'
-function jersey(m,j,w=24){
-const t=team(m,j),kit=kitOf(m,j),c=list(t.colors).map(color)
-if(!kit||!c[0]||!c[1])return plain(m,w)
-const [base,stripe]=c,tank=kit==='tank',sleeve=tank?'M7 3 12 1 15 2Q20 14 25 2L28 1 33 3Q30 15 37 19L36 40Q20 43 4 40L3 19Q10 15 7 3Z':'M10 5 16 2Q20 8 24 2L30 5 40 15 34 23 30 19 31 40H9L10 19 6 23 0 15Z'
-return '<svg width="'+w+'" height="'+w+'" viewBox="-1 0 42 43" aria-hidden="true"><path fill="'+base+'" d="'+sleeve+'" stroke="#74859955" stroke-width="1.2"/><path d="M15 3Q20 13 25 3M10 36H30" stroke="'+stripe+'" stroke-width="2.6" fill="none"/>'+(tank?(t.number!=null?'<text x="20" y="29" fill="'+stripe+'" text-anchor="middle" font-size="15" font-weight="850" font-family="Arial">'+esc(t.number)+'</text>':''):'<path fill="'+stripe+'" d="M10 18h20v6H10zM2 15l6 5-2 3-6-5zm36 0-6 5 2 3 6-5Z"/>')+'<path d="M11 13 9 39h6zM28 13l1 26h-5Z" fill="#0002"/></svg>'
-}
-let uid=0
-const shield=(m,j)=>{
-const t=team(m,j),kit=kitOf(m,j),c=list(t.colors).map(color)
-if(!kit||!c[0]||!c[1])return plain(m,58)
-const [a,b]=c,sweater=kit!=='tank',u='jshirt'+kind+(uid++),id='url(#'+u+')',cr=t.crest||{}
-const mark=cr.kind==='bolt'?'<path d="M61 32 38 55h10l-8 19 23-25H52Z" fill="white"/>':cr.kind==='letter'?'<text font-family="Georgia" font-weight="900" font-size="28" x="50" y="62" text-anchor="middle" fill="'+b+'">'+esc(cr.text)+'</text>':''
-const bib=sweater?(mark?'<circle cx="50" cy="53" r="16" fill="'+a+'" stroke="'+b+'" stroke-width="3"/>'+mark:''):(t.number!=null?'<text x="50" y="64" text-anchor="middle" fill="'+b+'" font-family="Arial" font-size="34" font-weight="900">'+esc(t.number)+'</text>':'')
-const outline=sweater?'M35 6 18 13Q10 20 7 39L1 73 16 78 24 56 22 91Q50 97 78 91L76 56 84 78 99 73 93 39Q90 20 82 13L65 6Z':'M36 5 26 8Q31 34 19 39L21 92Q50 97 79 92L81 39Q69 34 74 8L64 5Q50 23 36 5Z'
-return '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="'+u+'"><stop stop-color="#000" stop-opacity=".32"/><stop offset=".13" stop-color="#fff" stop-opacity=".22"/><stop offset=".21" stop-color="#000" stop-opacity=".4"/><stop offset=".32" stop-color="#fff" stop-opacity=".13"/><stop offset=".58" stop-color="#000" stop-opacity=".1"/><stop offset=".75" stop-color="#000" stop-opacity=".35"/><stop offset=".87" stop-color="#fff" stop-opacity=".17"/><stop offset="1" stop-opacity=".36"/></linearGradient></defs><path d="'+outline+'" fill="'+a+'" stroke="#ffffff60"/>'+(sweater?'<path d="M17 14 36 6 50 17 64 6 83 14 89 26 73 21 50 31 27 21 11 26Z M5 48l16 7-3 9-16-6Zm74 7 16-7 3 10-16 6ZM23 76q27 5 54 0l1 8q-28 6-56 0Z" fill="'+b+'"/><path d="M4 62 18 68M82 68 96 62M23 88q27 5 54 0" fill="none" stroke="'+b+'" stroke-width="3"/>':'<path d="M26 9Q32 30 20 39M74 9Q68 30 80 39M37 6Q50 32 63 6M22 86Q50 91 78 86" stroke="'+b+'" stroke-width="3" fill="none"/>')+'<path d="M36 5Q50 9 64 5L57 16 50 21 43 16Z" fill="#040919" stroke="'+b+'" stroke-width="2"/><path d="M34 27 27 87 34 72Z M70 29 64 69 73 90Z" fill="#05091740"/>'+bib+'<path d="'+outline+'" fill="'+id+'"/></svg>'
-}
+/* ---- знаки команд ---- один рисунок (src/look.js) на всех экранах: форма двух клубных цветов или нейтральная монограмма */
+const jersey=(m,j,w=26)=>LOOK.sign(m,j,w),shield=(m,j)=>LOOK.sign(m,j,96)
 
 /* ---- кирпичи ---- */
-const button=(go,text,cl='',attr='')=>'<button type="button" class="cursor-interaction '+cl+'" data-go="'+esc(go)+'" '+attr+'>'+text+'</button>',arr='<span class="arr">'+icon('arr',15)+'</span>',sheet=(x,p=false)=>'<div class="sheet'+(p?' pad':'')+'">'+x+'</div>',sub=t=>'<small>'+t+'</small>',fine=t=>t?'<div class="fine">'+t+'</div>':'',sec=(t,a='')=>'<div class="heading"><h2>'+t+'</h2>'+a+'</div>',link=(go,t)=>button(go,t+icon('arr',14),'link'),main=(go,t)=>button(go,t,'main'),glyph=k=>'<span class="glyph">'+icon(k,19)+'</span>',item=(go,k,t,m='')=>button(go,glyph(k)+'<span class="flex"><strong>'+t+'</strong>'+(m?sub(m):'')+'</span>'+arr,'entry'),pairs=xs=>xs.map(([a,b])=>'<div class="datum"><span>'+a+'</span><b>'+b+'</b></div>').join(''),group=(k,a,cl='segment',cur=s[k])=>'<div class="'+cl+'">'+a.map((l,i)=>button('@'+k+'-'+i,l,'','aria-pressed="'+(cur===i)+'"')).join('')+'</div>',two=(a,b,c,d)=>'<div class="two"><div>'+sub(a)+'<b>'+b+'</b></div><div>'+sub(c)+'<b>'+d+'</b></div></div>',divider='<hr class="divider">',result=n=>n==null?dash:'<span class="'+tone(n)+'">'+signed(n)+'</span>',big=x=>'<div class="big">'+x+'</div>',note=t=>'<div class="notice">'+t+'</div>',info=(t,m)=>sheet('<h3>'+t+'</h3><p>'+m+'</p>',true),toggle=(key,t,m='')=>button('!'+key,'<span class="flex"><strong>'+t+'</strong>'+sub(m)+'</span><span class="switch"></span>','entry','role="switch" aria-checked="'+flag(key)+'"'),empty=()=>info(tr('Матчей нет','No games','没有比赛'),tr('Выберите другой день или вид спорта.','Choose another date or sport.','请选择其他日期或运动。'))
+const button=(go,text,cl='',attr='')=>'<button type="button" class="cursor-interaction '+cl+'" data-go="'+esc(go)+'" '+attr+'>'+text+'</button>',arr='<span class="arr">'+icon('arr',15)+'</span>',sheet=(x,p=false)=>'<div class="sheet'+(p?' pad':'')+'">'+x+'</div>',sub=t=>'<small>'+t+'</small>',fine=t=>t?'<div class="fine">'+t+'</div>':'',sec=(t,a='')=>'<div class="heading"><h2>'+t+'</h2>'+a+'</div>',link=(go,t)=>button(go,t+icon('arr',14),'link'),main=(go,t)=>button(go,t,'main'),glyph=k=>'<span class="glyph">'+icon(k,20)+'</span>',item=(go,k,t,m='')=>button(go,glyph(k)+'<span class="flex"><strong>'+t+'</strong>'+(m?sub(m):'')+'</span>'+arr,'entry'),pairs=xs=>xs.map(([a,b])=>'<div class="datum"><span>'+a+'</span><b>'+b+'</b></div>').join(''),group=(k,a,cl='segment',cur=s[k])=>'<div class="'+cl+'">'+a.map((l,i)=>button('@'+k+'-'+i,l,'','aria-pressed="'+(cur===i)+'"')).join('')+'</div>',two=(a,b,c,d)=>'<div class="two"><div>'+sub(a)+'<b>'+b+'</b></div><div>'+sub(c)+'<b>'+d+'</b></div></div>',divider='<hr class="divider">',result=n=>n==null?dash:'<span class="'+tone(n)+'">'+signed(n)+'</span>',big=x=>'<div class="big">'+x+'</div>',note=t=>'<div class="notice">'+t+'</div>',info=(t,m)=>sheet('<h3>'+t+'</h3><p>'+m+'</p>',true),toggle=(key,t,m='')=>button('!'+key,'<span class="flex"><strong>'+t+'</strong>'+sub(m)+'</span><span class="switch"></span>','entry','role="switch" aria-checked="'+flag(key)+'"'),empty=()=>info(tr('Матчей нет','No games','没有比赛'),tr('Выберите другой день или вид спорта.','Choose another date or sport.','请选择其他日期或运动。'))
 /* сфера Auto: клубок световых линий. Замкнутые нити лежат на сфере и мягко «дышат»; весь клубок поворачивается по двум осям,
    дальние половины нитей темнее ближних — так виден объём. При уменьшенном движении — один кадр и вдвое меньше нитей */
 const TANGLE={full:[46,72],lite:[20,60]}
@@ -604,47 +774,70 @@ for(let i=0;i<(lite?14:30);i++){const a=i*2.4+t*(.1+i%3*.05),q=R*(1.1+(i*29%17)/
 glow(ctx,0,0,R*.62,'#49c8ff9c');glow(ctx,0,0,R*.26,'#e9fdffd9')
 ctx.restore()}
 const analyst=(go,label)=>button(go,'<span class="orb">'+icon('ai',23)+'</span><span class="flex">'+sub('AI Sports · '+tr('Аналитик','Analyst','分析师'))+'<b>'+label+'</b></span><span class="arr">'+icon('out',18)+'</span>','ask')
-const title=m=>name(m,0)+' — '+name(m,1),tag=m=>sport(m.sport)+' · '+day(m.dayId)+' · '+esc(m.time||dash),modes=()=>[tr('Обзор','Overview','概览'),tr('Разбор','Analysis','分析'),tr('События','Timeline','事件')]
+const title=m=>name(m,0)+' — '+name(m,1),tag=m=>sport(m.sport)+' · '+when(m),modes=()=>[tr('Обзор','Overview','概览'),tr('Разбор','Analysis','分析'),tr('События','Timeline','事件')]
 const odd=x=>x==null?dash:fmt(x),scoreJoin=(m,sep)=>m.score?m.score.map(esc).join(sep):dash
-const scoreline=b=>{const m=mt(b.matchId);if(!m||!m.score)return dash;return b.side===0||b.side===1?esc(m.score[b.side])+'∶'+esc(m.score[1-b.side]):scoreJoin(m,'∶')}
+const scoreline=b=>{const m=mt(b.matchId);return m&&m.score?scoreJoin(m,'∶'):dash}   /* порядок команд матча; под выбранную сторону счёт не переворачивается */
 /* запасные фразы — только то, что подтверждено временем: начался ли матч и сделана ли ставка до начала */
 const nowMs=()=>env.now?env.now():Date.now()
 const started=m=>{if(m.final)return true;const t=Date.parse(m.startsAt||'');return isFinite(t)?t<=nowMs():null}
 const noTime=()=>tr('Время проверки не опубликовано.','The check time has not been published.','检查时间尚未公布。')
+const timing=(m,b)=>{const a=Date.parse(b.placedAt||''),t=Date.parse(m.startsAt||'');return (live(b)||settled(b))&&t>a?tr('Ставка сделана до начала матча.','The bet was placed before the game started.','投注于开赛前完成。'):noTime()}
 const reason=(m,b)=>{
 const own=b&&m.whyBetId!=null&&String(m.whyBetId)!==String(b.id)?b.why&&b.why.text:m.reason   /* причина другой ставки того же матча сюда не попадает */
 if(L(own))return L(own)
-if(b){const a=Date.parse(b.placedAt||''),t=Date.parse(m.startsAt||'');return (live(b)||settled(b))&&t>a?tr('Ставка сделана до начала матча.','The bet was placed before the game started.','投注于开赛前完成。'):noTime()}
+if(b)return timing(m,b)
 const on=started(m)
 return on?tr('Матч начался. Запись о проверке не опубликована.','The game has started. No check record has been published.','比赛已开始，检查记录尚未公布。'):on===false?tr('Решения пока нет.','No decision yet.','暂无决定。'):noTime()}
 const rules=k=>L(M.rules&&M.rules[k]&&M.rules[k].title)||tr('Проверка данных','Data check','数据检查')
 
+/* цена в списке: вход по ставке, цена биржи или ориентир букмекера — каждая со своим видом и подписью, одна вместо другой не ставится */
+const refLine=m=>m.line&&Array.isArray(m.line.odds)&&m.line.odds.some(x=>x!=null)?m.line:null
+function rowPrice(m,j,b){
+if(m.final)return ['score',m.score?esc(m.score[j]):dash]
+if(b&&b.side===j&&binaryLike(b)&&b.oddsNet!=null)return ['entry',odd(b.oddsNet)]
+const x=(m.exchange&&m.exchange.odds||m.odds||{})[j];if(!b&&x!=null)return ['exch',odd(x)]
+const l=refLine(m);return l&&l.odds[j]!=null?['ref',odd(l.odds[j])]:['none',dash]}
+const binaryLike=b=>{const k=(b.market||{}).kind||'win';return k==='win'||k==='1x2'}
+const leagueText=m=>{const l=L(m.league);return l&&!(s.lang!==0&&/^[А-ЯЁ]{2,4}$/.test(l))&&l.toLowerCase()!==String(sport(m.sport)).toLowerCase()?' · '+l:''}
+const stateWord=m=>m.final?tr('Завершён','Final','完场'):started(m)?tr('Идёт','Live','进行中'):started(m)===false?tr('Ожидается','Upcoming','未开赛'):tr('Время уточняется','Time not confirmed','时间待定')
 function match(m){
-const ended=!!m.final,b=betOf(m),side=b?b.side:null
-return button('game:'+m.id,'<span class="line1">'+icon(m.sport,16)+sport(m.sport)+' · '+(ended?tr('Завершён','Final','完场'):esc(m.time||dash))+(b?'<span class="clock picked">'+icon('bets',15)+statusWord(b)+'</span>':'<span class="clock">'+tr('Без ставки','No bet','未投注')+'</span>')+'</span>'+[0,1].map(j=>'<span class="team">'+jersey(m,j)+'<span class="flex">'+name(m,j)+'</span>'+(side===j?'<span class="picked">'+icon('check',15)+'</span>':'')+'<span class="quote '+(side===j?'chosen':'')+'">'+(ended?(m.score?esc(m.score[j]):dash):odd(m.odds&&m.odds[j]))+'</span></span>').join(''),'match')
+const ended=!!m.final,b=betOf(m),side=b?b.side:null,won=ended&&m.score?Number(m.score[0])-Number(m.score[1]):0
+return button('game:'+m.id,'<span class="line1">'+icon(m.sport,17)+'<b>'+(String(dateOf(m))!==String(m.dayId)?day(dateOf(m))+', ':'')+esc(m.time||dash)+'</b><span class="flex cutline">'+sport(m.sport)+leagueText(m)+'</span>'+(watched(m.sport)&&!b?watchTag(m.sport):'')+'<span class="clock'+(b?' picked':'')+'">'+(b?statusWord(b):stateWord(m))+'</span></span>'+[0,1].map(j=>{const [k,v]=rowPrice(m,j,b);return '<span class="team">'+jersey(m,j,28)+'<span class="flex'+(ended&&(j?won<0:won>0)?' winner':'')+'">'+name(m,j)+'</span>'+(side===j?'<span class="picked" title="'+tr('Наш выбор','Our pick','我们的选择')+'">'+icon('check',15)+'</span>':'')+'<span class="quote q-'+k+'">'+v+'</span></span>'}).join('')+(b&&(!binaryLike(b)||side==='draw')?'<span class="line2">'+tr('Наша ставка: ','Our bet: ','我们的投注：')+pickText(b)+' · '+odd(b.oddsNet)+'</span>':''),'match')
 }
+const betSign=(m,b,w)=>b.side===0||b.side===1?jersey(m,b.side,w):'<span class="glyph wide">'+icon(m.sport,Math.round(w*.66))+'</span>'
+/* простая фраза не прячет линию: рядом всегда название рынка с числом */
+const lineNote=b=>{const k=b.market||{};return k.kind==='total'&&k.line!=null&&!k.text?' · '+marketLabel(b):''}
 function ticket(b){
-const m=mt(b.matchId)||{teams:[]},done=settled(b),side=b.side===0||b.side===1?b.side:0
-return button('bet:'+b.id,jersey(m,side,30)+'<span class="flex"><strong>'+pick(b)+' · '+odd(b.oddsNet)+'</strong>'+sub(sport(m.sport)+' · '+(isTotal(b)||b.side==='draw'?title(m):tr('против ','vs ','对阵 ')+other(b)))+'</span><span class="right"><strong>'+(done?result(b.pnl):money(b.stake))+'</strong>'+sub(done?day(m.dayId)+' · '+scoreline(b):statusWord(b)+' · '+esc(m.time||dash))+'</span>'+arr,'entry')
+const m=mt(b.matchId)||{teams:[]},done=settled(b)
+return button('bet:'+b.id,betSign(m,b,34)+'<span class="flex"><strong>'+pickText(b)+'</strong>'+sub(title(m)+(done&&m.score?' · '+scoreline(b):'')+lineNote(b))+sub(sport(m.sport)+' · '+when(m)+' · '+tr('кф ','odds ','赔率 ')+odd(b.oddsNet))+'</span><span class="right"><strong>'+(done?result(b.pnl):money(b.stake))+'</strong><small class="'+(done?tone(b.pnl):'pending')+'">'+statusWord(b)+'</small></span>'+arr,'entry')
 }
+const chips=(k,a,cur)=>'<div class="chipwrap"><div class="chips" data-keep="'+k+'">'+a.map(([go,l,n,on])=>button(go,l+(n==null?'':'<i>'+n+'</i>'),'','aria-pressed="'+!!on+'"')).join('')+'</div></div>'
 function gamesPage(){
-const sports=list(M.sports),di=dayIndex(),d=gameDays()[di]
-const ids=matches().filter(m=>d&&String(m.dayId)===String(d.id)&&(!s.league||m.sport===sports[s.league-1])).sort((x,y)=>String(x.time||'').localeCompare(String(y.time||'')))
+const gd=gameDays(),di=dayIndex(),d=gd[di],sports=list(M.sports),ofDay=x=>x?matches().filter(m=>String(m.dayId)===String(x.id)):[]
+const all0=ofDay(d),cur=s.league?sports[s.league-1]:null
+const ids=all0.filter(m=>!cur||m.sport===cur).sort((x,y)=>String(x.startsAt||x.time||'').localeCompare(String(y.startsAt||y.time||'')))
 const use=(f,t)=>{const a=ids.filter(m=>(m.final?2:started(m)?1:0)===f);return a.length?sec(t+' · '+a.length)+sheet(a.map(match).join('')):''}
-const zone=L(M.tz&&M.tz.label)
-return group('day',gameDays().map(x=>L(x.tab||x.label)),'segment',di)+group('league',[all(),...sports.map(sport)],'tools')+sub((zone?tr(zone+' · ',zone+' · ',zone+'时间 · '):'')+tr('время начала · коэффициенты после комиссии','start time · net odds','开赛时间 · 扣费后赔率'))+(ids.length?use(0,tr('Предстоят','Upcoming','即将开始'))+use(1,tr('Начались','Started','已开始'))+use(2,tr('Завершены','Final','完场')):sec(tr('Расписание','Schedule','赛程'))+empty())
+const zone=L(M.tz&&M.tz.label),kinds=new Set(ids.filter(m=>!m.final).flatMap(m=>[0,1].map(j=>rowPrice(m,j,betOf(m))[0])))
+const legend=[kinds.has('entry')&&'<span class="quote q-entry">1</span>'+tr('наш вход','our entry','我们的入场赔率'),kinds.has('exch')&&'<span class="quote q-exch">1</span>'+tr('цена биржи','exchange price','交易所价格'),kinds.has('ref')&&'<span class="quote q-ref">1</span>'+tr('ориентир букмекера','bookmaker reference','博彩公司参考'),kinds.has('none')&&'<span class="quote q-none">—</span>'+tr('цена не опубликована','no price published','未公布价格')].filter(Boolean)
+return chips('day',gd.map((x,i)=>['@day-'+i,L(x.tab||x.label),ofDay(x).length,i===di]))+chips('league',[['@league-0',all(),all0.length,!s.league],...sports.map((k,i)=>['@league-'+(i+1),icon(k,17)+sport(k),all0.filter(m=>m.sport===k).length,s.league===i+1])])+(zone||legend.length?'<div class="legend">'+(zone?'<span>'+tr('Время: ','Time: ','时间：')+zone+'</span>'+(L(M.dayNote)?'<span>'+L(M.dayNote)+'</span>':''):'')+legend.map(x=>'<span>'+x+'</span>').join('')+'</div>':'')+(ids.length?use(1,tr('Идут сейчас','Live now','进行中'))+use(0,tr('Предстоят','Upcoming','即将开始'))+use(2,tr('Завершены','Final','完场')):empty())
 }
 const periodTabs=()=>periods().length>1?group('period',periods().map(p=>L(p.label)),'segment',periodIndex()):''
+/* личная история ещё не получена или не прочитана: «ставок нет» утверждать нельзя */
+const unread=()=>M.betsPending||null,noBet=()=>unread()?L(M.betsPending.short):tr('Ставки нет','No bet','未投注')
+const unreadCard=()=>info(L(M.betsPending.title),L(M.betsPending.text))
 const moneyNote=()=>L(M.notes&&M.notes.bets)||(paper()?tr('Показан виртуальный счёт. Расходы на модели учтены отдельно в статистике.','Paper account. See Statistics for model costs.','模拟账户。模型费用单独计入统计。'):tr('Показаны личные покупки. Прогнозы приложения учитываются отдельно.','Personal purchases. App picks are tracked separately.','此处为个人购买，应用预测另行统计。'))
 function bets(){
+if(unread())return periodTabs()+unreadCard()+fine(moneyNote())
 const a=periodBets().filter(b=>!s.filter||settled(b)===(s.filter===2))
 return periodTabs()+sheet('<div class="row spread"><div>'+sub(tr('Итог по расчётам','Settled profit','结算盈亏'))+big(a.some(settled)?result(net(a)):dash)+'</div>'+link('stats',names().stats)+'</div>'+two(tr('Поставлено','Staked','已投注'),money(staked(a)),paper()?open():tr('Вложено, в игре','Cost of open bets','未平仓成本'),money(inGame(a))),true)+group('filter',[all(),open(),finished()])+(a.length?sheet(a.map(ticket).join('')):info(tr('Ставок нет','No bets','暂无投注'),tr('За выбранный период записей нет.','Nothing in this period.','所选期间没有记录。')))+fine(moneyNote())
 }
 function stats(){
-const p=periods()[periodIndex()]||{},a=periodBets(),r=a.filter(settled),won=r.filter(b=>profit(b)>0).length,v=sum(r,b=>b.stake),fees=expenses(a,p.extraCost),cash=net(a),share=r.length?won/r.length*100:null
-return periodTabs()+sheet(sub(tr('После расходов на модели','After model costs','扣除模型费用后'))+big(result(minus(cash,fees)))+pairs([[tr('По ставкам','Settled bets','投注盈亏'),result(cash)],[tr('Запросы к моделям','Model calls','模型调用'),fees==null?dash:'−'+money(fees)],[tr('Оборот рассчитанных','Settled volume','结算金额'),money(v)],[tr('Доходность ставок','Betting ROI','投注收益率'),pct(v&&cash!=null?cash/v*100:null)],[tr('Выиграно','Won','获胜'),won+' / '+r.length+' · '+pct(share)]])+'<div class="bar19" aria-hidden="true"><span style="width:'+(share||0)+'%"></span><i></i></div><div class="row spread">'+sub(tr('Побед','Won','胜')+' · '+won)+sub(tr('Поражений','Lost','负')+' · '+r.filter(b=>b.status==='lost').length)+'</div>',true)+sec(tr('По видам спорта','By sport','各项目'))+sheet([...new Set(a.map(b=>(mt(b.matchId)||{}).sport))].map(k=>{
+if(unread())return periodTabs()+unreadCard()
+const p=periods()[periodIndex()]||{},a=periodBets(),r=a.filter(settled),won=r.filter(b=>b.status==='won').length,lost=r.filter(b=>b.status==='lost').length,decided=won+lost,v=sum(r,b=>b.stake),fees=expenses(a,p.extraCost),cash=net(a),share=decided&&!M.betsPartial?won/decided*100:null
+const checking=tr('ещё сверяются','still being checked','核对中'),asOf=L(M.asOf)
+return periodTabs()+sheet(sub(tr('Результат ставок','Bet result','投注盈亏'))+big(result(cash))+pairs([[tr('Расходы на модели','Model costs','模型费用'),fees==null?checking:'−'+money(fees)],...(fees==null?[]:[[tr('После расходов','After costs','扣费后'),result(minus(cash,fees))]]),[tr('Оборот рассчитанных','Settled volume','结算金额'),money(v)],[tr('Доходность ставок','Betting ROI','投注收益率'),pct(v&&cash!=null?cash/v*100:null)],[tr('Доля побед','Win rate','胜率'),pct(share)+' · '+won+tr(' из ',' of ',' / ')+decided],...(r.length>decided?[[tr('Возвраты, в долю не входят','Refunds, not in the rate','退款（不计入胜率）'),String(r.length-decided)]]:[])])+(share==null?'':'<div class="bar19" aria-hidden="true"><span style="width:'+share+'%"></span><i></i></div>')+'<div class="row spread">'+sub(tr('Побед','Won','胜')+' · '+won)+sub(tr('Поражений','Lost','负')+' · '+lost)+'</div>'+(M.betsPartial?fine(L(M.betsPartial)):'')+(asOf?fine(tr('Срез данных: ','Data as of: ','数据时间：')+asOf):''),true)+sec(tr('По видам спорта','By sport','各项目'))+sheet([...new Set(a.map(b=>(mt(b.matchId)||{}).sport))].map(k=>{
 const z=a.filter(b=>(mt(b.matchId)||{}).sport===k),count=z.filter(settled).length
-return button('rule:'+k,glyph(k)+'<span class="flex"><strong>'+sport(k)+'</strong>'+sub(finished()+' '+count+' / '+z.length)+'</span><strong>'+result(expenses(z)==null?net(z):minus(net(z),expenses(z)))+'</strong>'+arr,'entry')
+return button('rule:'+k,glyph(k)+'<span class="flex"><strong>'+sport(k)+'</strong>'+sub(tr('побед ','won ','获胜 ')+z.filter(b=>b.status==='won').length+tr(' из ',' of ',' / ')+z.filter(b=>b.status==='won'||b.status==='lost').length+(count<z.length?' · '+tr('в игре ','open ','进行中 ')+(z.length-count):''))+(watched(k)?watchTag(k):'')+'</span><strong>'+result(net(z))+'</strong>'+arr,'entry')
 }).join(''))+fine(L(M.notes&&M.notes.stats)||tr('Включены запросы по открытым ставкам. Расходы оплачены отдельно и не уменьшают виртуальный банк.','Open bet requests included. Model fees are paid separately.','包括未结算投注的调用。费用单独支付。'))+(M.history?sheet(item('history','clock',tr('История и банк по дням','History and bank by day','历史与每日余额'),tr('График, анализ ставок, выигранные игры, архив','Chart, bet analysis, games won, archive','图表、投注分析、获胜场次、归档'))):'')
 }
 /* вид спорта за выбранный период; у тенниса — отдельный срез «С 10.11» и сверка с прежним показом: ранние ставки считаются один раз */
@@ -653,7 +846,7 @@ const betDay=b=>String((mt(b.matchId)||{}).dayId||'')
 function rule(k){
 const whole=periodBets().filter(b=>(mt(b.matchId)||{}).sport===k),from=(M.since||{})[k],early=from?whole.filter(b=>from>betDay(b)):[],late=from?whole.filter(b=>betDay(b)>=from):whole,cut=!!from&&s.since===1,a=cut?late:whole
 const line=x=>x.length+' · '+result(net(x)),since=from?tr('С '+dm(from),'Since '+dm(from),dm(from)+'起'):''
-return info(sport(k),rules(k))+(list(M.observe).includes(k)?fine(tr('Вид остаётся в наблюдении.','This sport stays under observation.','该项目仍处于观察阶段。')):'')+(from?group('since',[tr('Все ставки периода','All bets of the period','期间全部投注'),since],'segment',cut?1:0):'')+sheet(pairs([[finished(),a.filter(settled).length+' / '+a.length],[tr('По ставкам','Bets','投注'),result(net(a))],[tr('Запросы','Calls','调用'),money(expenses(a))],[tr('Чистый итог','Net','净额'),result(minus(net(a),expenses(a)))]]),true)+(early.length?sec(tr('Сверка с прежним показом','Check against the earlier view','与旧版对照'))+sheet(pairs([[tr('Все ставки периода','All bets of the period','期间全部投注'),line(whole)],[since,line(late)],[tr('Раньше '+dm(from),'Before '+dm(from),dm(from)+'之前'),line(early)]]),true)+fine(tr('Прежняя страница показывала срез '+since.toLowerCase()+'. Ранние ставки входят в банк и посчитаны один раз.','The earlier page showed only bets since '+dm(from)+'. Earlier bets belong to the bank and are counted once.','旧版页面仅显示'+since+'的投注。更早的投注计入余额，且只计算一次。')):'')+(a.length?sec(names().bets)+sheet(a.map(ticket).join('')):'')+(cut&&early.length?sec(tr('Не вошли в этот срез','Not in this view','未计入此视图')+' · '+early.length)+sheet(early.map(ticket).join('')):'')
+return info(sport(k),rules(k))+(list(M.observe).includes(k)?fine(tr('Вид остаётся в наблюдении.','This sport stays under observation.','该项目仍处于观察阶段。')):'')+(from?group('since',[tr('Все ставки периода','All bets of the period','期间全部投注'),since],'segment',cut?1:0):'')+sheet(pairs([[finished(),a.filter(settled).length+' / '+a.length],[tr('По ставкам','Bets','投注'),result(net(a))],...(expenses(a)==null?[[tr('Расходы на модели','Model costs','模型费用'),tr('ещё сверяются','still being checked','核对中')]]:[[tr('Расходы на модели','Model costs','模型费用'),money(expenses(a))],[tr('После расходов','After costs','扣费后'),result(minus(net(a),expenses(a)))]])]),true)+(early.length?sec(tr('Сверка с прежним показом','Check against the earlier view','与旧版对照'))+sheet(pairs([[tr('Все ставки периода','All bets of the period','期间全部投注'),line(whole)],[since,line(late)],[tr('Раньше '+dm(from),'Before '+dm(from),dm(from)+'之前'),line(early)]]),true)+fine(tr('Прежняя страница показывала срез '+since.toLowerCase()+'. Ранние ставки входят в банк и посчитаны один раз.','The earlier page showed only bets since '+dm(from)+'. Earlier bets belong to the bank and are counted once.','旧版页面仅显示'+since+'的投注。更早的投注计入余额，且只计算一次。')):'')+(a.length?sec(names().bets)+sheet(a.map(ticket).join('')):'')+(cut&&early.length?sec(tr('Не вошли в этот срез','Not in this view','未计入此视图')+' · '+early.length)+sheet(early.map(ticket).join('')):'')
 }
 /* история: банк по дням, анализ ставок, выигранные игры, дни периода общего банка; архив — отдельная страница и отдельный счёт */
 const more=(shown,total)=>total>shown?button('histmore',tr('Показать ещё','Show more','显示更多')+' · '+(total-shown),'action2'):''
@@ -687,32 +880,38 @@ if(!binary(b))return sheet(pairs([[tr('Коэффициент','Net odds','净�
 return sheet(pairs([[tr('Коэффициент','Net odds','净赔率'),odd(b.oddsNet)],[tr('Порог окупаемости','Break-even','保本胜率'),pct(avg)]])+(p&&gap!=null?pairs([[e.kind==='line'?tr('Оценка линии','Market estimate','市场预测'):e.kind==='players'?tr('Оценка по игрокам','Player estimate','球员估计'):tr('Оценка модели','Model estimate','模型估计'),pct(p)]])+'<div class="meter19"><span style="width:'+p+'%"></span><i style="left:'+avg+'%"></i></div><div class="row spread">'+sub(tr('Разница с порогом','Gap to break-even','与保本阈值的差距'))+'<strong class="'+(gap<0?'neg':'pos')+'">'+(gap<0?'−':'+')+fmt(Math.abs(gap))+tr(' п. п.',' pp',' 个百分点')+'</strong></div>':''),true)
 }
 const missing=()=>info(tr('Запись не найдена','Record not found','未找到记录'),tr('Данные обновились. Вернитесь назад и откройте запись заново.','The data changed. Go back and open it again.','数据已更新，请返回后重新打开。'))
+/* три разные цены: наш вход, биржа, букмекер. Нет цены — пишем, у кого и почему */
+function prices(m,b){
+const X=m.exchange||(m.odds&&(m.odds[0]!=null||m.odds[1]!=null)&&!b?{odds:m.odds}:null),R=refLine(m),src=x=>x&&(L(x.source)||x.at)?fine([L(x.source),x.at?tr('на ','as of ','截至 ')+esc(x.at):''].filter(Boolean).join(' · ')):''
+const table=o=>pairs([[name(m,0),odd(o[0])],...(o.draw!=null?[[tr('Ничья','Draw','平局'),odd(o.draw)]]:[]),[name(m,1),odd(o[1])]])
+return (b?sheet('<h3>'+tr('Наш вход','Our entry','我们的入场')+'</h3>'+pairs([[pickText(b),odd(b.oddsNet)]])+fine(tr('Коэффициент нашей ставки, комиссия уже учтена.','Odds of our bet, fee already included.','我们的投注赔率，已含手续费。')),true):'')+
+sheet('<h3>'+tr('Цена биржи','Exchange price','交易所价格')+'</h3>'+(X?table(X.odds)+src(X):'<p>'+(L(m.exchangeNote)||tr('Биржевая цена в этой ленте не публикуется.','The exchange price is not published in this feed.','此数据源不发布交易所价格。'))+'</p>'),true)+
+sheet('<h3>'+tr('Ориентир букмекера','Bookmaker reference','博彩公司参考')+'</h3>'+(R?table(R.odds)+src(R)+fine(tr('Только для сравнения: по этой цене мы не ставим.','For comparison only: we do not bet at this price.','仅供比较：我们不以此价格投注。')):'<p>'+(m.final?tr('После матча линия букмекера не хранится.','The bookmaker line is not kept after the game.','赛后不保留博彩公司盘口。'):tr('Источник расписания не передал линию для этого матча.','The schedule source gave no line for this game.','赛程来源未提供该场盘口。'))+'</p>'),true)+fine(L(m.oddsNote))}
 function game(id){
 const m=mt(id);if(!m)return missing()
 const ended=!!m.final,b=betOf(m),purchased=!!b
-const side=j=>'<div>'+jersey(m,j,43)+'<b>'+name(m,j)+'</b></div>'
-const head=sheet('<center>'+sub(tag(m))+'</center><div class="vs">'+side(0)+'<div class="heroNum">'+(ended?scoreJoin(m,' ∶ '):esc(m.time||dash))+'</div>'+side(1)+'</div>'+(purchased?main('bet:'+b.id,(paper()?tr('Моя ставка · ','My bet · ','我的投注 · '):tr('Моя покупка · ','My purchase · ','我的购买 · '))+pick(b)+' · '+odd(b.oddsNet)):'<center>'+sub(tr('Ставки нет','No bet','未投注'))+'</center>'),true)
-const o=m.odds||{},table=[[name(m,0),odd(o[0])],[name(m,1),odd(o[1])]]
-if(o.draw!==undefined)table.splice(1,0,[tr('Ничья','Draw','平局'),odd(o.draw)])
+const side=j=>'<div>'+jersey(m,j,58)+'<b>'+name(m,j)+'</b></div>'
+const head=sheet('<center>'+sub(tag(m))+'</center><div class="vs">'+side(0)+'<div class="heroNum">'+(ended?scoreJoin(m,' ∶ '):esc(m.time||dash))+'</div>'+side(1)+'</div>'+(purchased?main('bet:'+b.id,(paper()?tr('Моя ставка · ','My bet · ','我的投注 · '):(bought(b)?tr('Моя покупка','My purchase','我的购买'):opWord())+' · ')+pickText(b)+' · '+odd(b.oddsNet)):'<center>'+(watched(m.sport)?watchTag(m.sport)+' ':'')+sub(noBet())+'</center>'),true)
 const wb=m.whyBetId!=null?bt(m.whyBetId):null,q=wb&&placed(wb)?wb:null
 const parts={nba:tr('По четвертям','Quarters','每节'),nhl:tr('По периодам','Periods','每节'),khl:tr('По периодам','Periods','每节'),ten:tr('По сетам','Sets','每盘'),soc:tr('Голы по минутам','Goals','进球时间')}
 const rows=list(m.timeline&&m.timeline.rows).map(([x,y])=>[esc(x),esc(y)])
 return head+group('view',modes())+(
-s.view===0?sheet('<h3>'+tr('До матча · после комиссии','Pre-match · net odds','赛前净赔率')+'</h3>'+pairs(table),true)+fine(L(m.oddsNote)):
-s.view===1?info(purchased?rules(m.sport):tr('Почему нет ставки','Why no bet','未投注原因'),reason(m,b))+(purchased?pricePanel(b):''):
+s.view===0?prices(m,b):
+s.view===1?info(purchased?rules(m.sport):unread()?L(M.betsPending.title):tr('Почему нет ставки','Why no bet','未投注原因'),!purchased&&unread()?L(M.betsPending.text):reason(m,b))+(purchased?pricePanel(b):''):
 ended?sheet((rows.length?'<h3>'+(parts[m.sport]||tr('Ход игры','Timeline','赛况'))+'</h3>'+pairs(rows)+divider:'')+pairs([[tr('Итог','Final','赛果'),scoreJoin(m,'∶')]]),true)+(rows.length?'':fine(tr('Протокол событий от источника не получен.','No play-by-play from the source.','数据源未提供赛况。'))):
-sheet(pairs([[tr('Матч в расписании','Scheduled','赛程'),day(m.dayId)],[tr('Прогноз','Prediction','预测'),purchased?pick(b):dash],[tr('Ставка','Bet','投注'),purchased?money(b.stake):dash],[tr('Начало','Start','开赛'),esc(m.time||dash)]]),true))+
+sheet(pairs([[tr('Матч в расписании','Scheduled','赛程'),day(dateOf(m))],[tr('Прогноз','Prediction','预测'),purchased?pickText(b):dash],[tr('Ставка','Bet','投注'),purchased?money(b.stake):dash],[tr('Начало','Start','开赛'),esc(m.time||dash)]]),true))+
 (q?analyst('why:'+q.id,whyQuestion(q)):'')
 }
 function bet(id){
 const b=bt(id);if(!b)return missing()
 const m=mt(b.matchId)||{teams:[]},done=settled(b),win=b.status==='won',side=b.side===0||b.side===1?b.side:0
-const back=b.returned!==undefined?b.returned:done?(win?b.stake*b.oddsNet:b.status==='lost'?0:b.stake):b.stake!=null&&b.oddsNet!=null?b.stake*b.oddsNet:null
+const back=gotBack(b),may=b.stake!=null&&b.oddsNet!=null?b.stake*b.oddsNet:null,fee=b.fee!=null?money(b.fee):paper()?tr('включена, отдельно не записана','included, not recorded separately','已包含，未单独记录'):tr('уточняется','being checked','核对中')
 const f=b.fill,extra=[]
 if(b.decidedAt)extra.push([tr('Время решения','Decided at','决策时间'),L(b.decidedAt)])
 if(b.source)extra.push([tr('Источник выбора','Pick source','选择来源'),L(b.source)])
 if(f){extra.push([tr('Исполнено','Filled','已成交'),money(f.filled)],[tr('Остаток','Remaining','剩余'),money(f.remaining)],[tr('Резерв','Reserved','预留'),money(f.reserved)]);if(f.avgPrice!=null)extra.push([tr('Средняя цена','Average price','均价'),odd(f.avgPrice)]);if(f.fees!=null)extra.push([tr('Комиссии','Fees','手续费'),money(f.fees)])}
-return sheet('<div class="row">'+jersey(m,side,36)+'<div class="flex"><h3>'+pick(b)+'</h3>'+sub(tag(m))+'</div><b>'+(done?statusLong(b):statusWord(b))+'</b></div>'+divider+sub(done?tr('Результат','Profit / loss','结果'):tr('Сумма ставки','Stake','投注额'))+big(done?result(b.pnl):money(b.stake))+pairs([[tr('Рынок','Market','市场'),marketLabel(b)],[tr('Поставлено','Stake','投注额'),money(b.stake)],[tr('До комиссии','Gross odds','原始赔率'),odd(b.oddsGross)],[tr('После комиссии','Net odds','净赔率'),odd(b.oddsNet)],[done?tr('Зачислено','Returned','返还'):tr('Если выиграет, с телом ставки','Total return if won','获胜总返还'),money(back)],[tr('На анализ','Model cost','分析费用'),money(b.cost)],...extra]),true)+(b.hold?note(tr('Удержание: ','On hold: ','暂扣：')+L(b.hold.reason)):'')+sheet('<h3>'+rules(m.sport)+'</h3><p>'+reason(m,b)+'</p>'+(placed(b)?link('why:'+b.id,tr('Почему выбрали','Why this pick','选择原因')):''),true)+(m.id!=null?sheet(item('game:'+m.id,m.sport,title(m),m.final?scoreJoin(m,' ∶ '):esc(m.time||dash))):'')+fine(L(b.note)||(paper()?tr('Бумажная ставка. Денег с биржи не списано.','Simulated only. No exchange debit.','模拟投注，未扣款。'):''))
+const credited=done?(paper()?null:b.credited===false?tr('Ожидается выплата','Payout pending','等待派彩'):win?tr('Зачислено','Credited','已入账'):null):null
+return sheet('<div class="row">'+betSign(m,b,52)+'<div class="flex"><h3>'+pickText(b)+'</h3>'+sub(tag(m))+'</div><b class="wbstate '+(done?tone(b.pnl):'pending')+'">'+statusWord(b)+'</b></div>'+divider+sub(done?tr('Результат','Profit / loss','结果'):tr('Сумма ставки','Stake','投注额'))+big(done?result(b.pnl):money(b.stake))+pairs([[tr('Поставлено всего','Total staked','投注总额'),money(b.stake)],[tr('В том числе комиссия','Fee included','其中手续费'),fee],...(done?[[tr('Получено','Received','收回'),money(back)],...(b.status==='lost'?[]:[[tr('Из них возврат ставки','Of which stake returned','其中退还本金'),money(b.stake)]]),[tr('Результат','Result','盈亏'),result(b.pnl)]]:[[tr('Получим, если выиграет','Received if it wins','获胜可收回'),money(may)]]),...(credited?[[tr('Деньги','Money','资金'),credited]]:[]),[tr('Коэффициент нашего входа','Our entry odds','入场赔率'),odd(b.oddsNet)],...(b.oddsGross!=null?[[tr('До комиссии','Before fee','扣费前'),odd(b.oddsGross)]]:[]),[tr('Рынок','Market','市场'),marketLabel(b)],[tr('Расходы на анализ','Analysis cost','分析费用'),b.cost==null?tr('ещё сверяются','still being checked','核对中'):money(b.cost)],...extra]),true)+(b.hold?note(tr('Удержание: ','On hold: ','暂扣：')+L(b.hold.reason)):'')+(placed(b)?sheet(item('why:'+b.id,'ai',whyQuestion(b),b.why&&L(b.why.text)?tr('Причина записана до матча','Reason recorded before the game','赛前已记录原因'):tr('Что известно о причине','What is known about the reason','关于原因的已知信息'))):'')+(m.id!=null?sheet(item('game:'+m.id,m.sport,title(m),m.final?scoreJoin(m,' ∶ '):esc(m.time||dash))):'')+fine((placed(b)?timing(m,b)+' ':'')+(L(b.note)||(paper()?tr('Виртуальная ставка. Денег с биржи не списано.','Simulated only. No exchange debit.','模拟投注，未扣款。'):'')))
 }
 const openName=()=>L((M.bank||{}).openLabel)||open()
 const openBets=()=>betsAll().filter(live).sort((x,y)=>{const a=mt(x.matchId)||{},b=mt(y.matchId)||{};return String(a.startsAt||a.time||'').localeCompare(String(b.startsAt||b.time||''))})
@@ -742,7 +941,7 @@ const R=M.referrals||{}
 return sheet(sub(tr('К выплате','Ready for payout','待支付'))+big(money(R.payable))+pairs([[tr('Начислено','Credits','累计收益'),money(R.total)],[tr('Выплачено','Paid out','已支付'),money(R.paidOut)],[tr('Оборот команды','Team turnover','团队总额'),money(R.turnover)]]),true)+sec(tr('Платежи','Payments','付款'))+sheet(list(R.payments).map(x=>'<div class="entry"><span class="flex"><strong>'+L(x.name)+'</strong>'+sub(esc(x.plan)+' · '+x.price+' $ × '+x.rate+' %')+'</span><b>'+money(x.amount)+'</b></div>').join(''))
 }
 function alerts(){
-return sheet(list(M.notifications).map(n=>{const b=bt(n.betId);if(!b)return '';const m=mt(b.matchId)||{};return item('bet:'+b.id,m.sport,pick(b)+' · '+(n.kind==='settled'?signed(b.pnl):money(b.stake)),(n.kind==='settled'?finished():open())+' · '+esc(n.time||dash))}).join('')||'<div class="entry"><span class="flex">'+sub(tr('Новых событий нет','No new events','暂无新事件'))+'</span></div>')+(M.alertsEditable===false?'':sec(tr('Настройки','Settings','设置'))+sheet(toggle('alerts',tr('Новые ставки','New bets','新投注'))+toggle('settle',tr('Результаты','Results','结果'))+toggle('fail',tr('Ошибки и задержки','Errors and delays','错误与延迟'))))+fine(L(M.notes&&M.notes.alerts))
+return sheet(list(M.notifications).map(n=>{const b=bt(n.betId);if(!b)return '';const m=mt(b.matchId)||{};return item('bet:'+b.id,m.sport,pickText(b)+' · '+(n.kind==='settled'?signed(b.pnl):money(b.stake)),(n.kind==='settled'?finished():open())+' · '+esc(n.time||dash))}).join('')||'<div class="entry"><span class="flex">'+sub(tr('Новых событий нет','No new events','暂无新事件'))+'</span></div>')+(M.alertsEditable===false?'':sec(tr('Настройки','Settings','设置'))+sheet(toggle('alerts',tr('Новые ставки','New bets','新投注'))+toggle('settle',tr('Результаты','Results','结果'))+toggle('fail',tr('Ошибки и задержки','Errors and delays','错误与延迟'))))+fine(L(M.notes&&M.notes.alerts))
 }
 function help(){
 return info(tr('Что входит в банк?','What is included?','余额说明'),tr('Свободная сумма и открытые ставки. Результат учитываем после расчёта. Оплата моделей показана отдельно.','Available balance plus open stakes. Results count at settlement. Model costs are separate.','可用余额加未结算投注额。模型费用另计。'))+info(tr('Что означает галочка?','What is the check mark?','勾号是什么？'),tr('Это выбор алгоритма до игры. В карточке можно посмотреть причину, цену и итог.','It marks the pre-game pick. Open the match for the reasoning and price.','代表赛前选择，详情可查看原因和赔率。'))+sheet(item('account','wallet',walletTitle(),tr('Защита счёта','Security','安全'))+item('stats','stats',names().stats))
@@ -757,8 +956,10 @@ const walletTitle=()=>tr('Криптокошелёк','Crypto wallet','加密钱
 const W=()=>M.wallet||{}
 const connector=()=>button('account',icon('wallet',20)+'<strong>'+(W().linked?L(W().label):connectTitle())+'</strong>'+icon(W().linked?'check':'arr',17),'connector')
 function recap(){
-const p=periods()[0]||{},a=p.betIds?list(p.betIds).map(bt).filter(Boolean):[],v=minus(net(a),expenses(a,p.extraCost))
-return button('daily',glyph('stats')+'<span class="flex"><b>'+tr('Итоги дня','Today’s results','今日结果')+'</b>'+sub(tr('После расходов на ИИ','After AI costs','扣除 AI 费用后'))+'</span><b class="fvalue '+(v==null?'':tone(v)||'pos')+'">'+(s.eye?'••••':signed(v))+'</b>'+arr,'recap')
+const of=id=>betsAll().filter(b=>betDay(b)===String(id)&&settled(b)),last=betsAll().filter(settled).map(betDay).sort().pop()
+let id=M.todayId,a=of(id);if(!a.length&&last){id=last;a=of(id)}   /* сегодня расчётов нет — последний игровой день, с его датой */
+const x=expenses(a),v=net(a),n=a.length,w=a.filter(b=>b.status==='won').length
+return button('daily',glyph('stats')+'<span class="flex"><b>'+(String(id)===String(M.todayId)?tr('Итог дня','Today’s result','今日结果'):tr('Итог дня · ','Day result · ','当日结果 · ')+day(id))+'</b>'+sub(n?tr('Выиграно ','Won ','获胜 ')+w+tr(' из ',' of ',' / ')+n+' · '+(x==null?tr('расходы ещё сверяются','costs still being checked','费用核对中'):tr('без расходов на модели','before model costs','未扣模型费用')):unread()?L(M.betsPending.title):tr('Рассчитанных ставок пока нет','No settled bets yet','暂无已结算投注'))+'</span><b class="fvalue '+(n&&v!=null?tone(v):'')+'">'+(n?s.eye?'••••':signed(v):dash)+'</b>'+arr,'recap')
 }
 function stadium(alt){
 const id='lite'+kind
@@ -776,13 +977,16 @@ return h?tr(h+' ч '+r+' мин',h+'h '+r+'m',h+' 小时 '+r+' 分钟'):r+' '+tr
 function arenaHome(){
 const B=M.bank||{},f=focusList(),n=f.length,i=focusIndex(f),m=f[i],b=m&&betOf(m),left=m?startsIn(m):'',nx=M.nextId!=null&&mt(M.nextId),zone=L(M.tz&&M.tz.label)
 const club=j=>'<div class="crest">'+shield(m,j)+'<b>'+name(m,j)+'</b></div>'
-uid=0
-return '<div class="shell">'+button('wallet','<span class="flex">'+sub(bankLabel())+'<b>'+mask(B.total)+'</b></span><span class="right">'+sub(openName()+' · '+betsAll().filter(live).length)+'<b class="minor">'+mask(B.open)+'</b></span>'+arr,'ledger row')+connector()+'</div>'+(M.auto?sheet(item('auto','auto',names().auto,L(M.auto.status))):'')+
+const nOpen=betsAll().filter(live).length
+/* почему ставки нет: точная причина источника; у завершённого матча ожидания проверки не бывает */
+const why0=m&&!b?(unread()?L(M.betsPending.title):m.final?tr('Матч завершён, ставки не было','Finished, no bet was placed','比赛已结束，未投注'):L(m.checkStatus)||(watched(m.sport)?tr('Наблюдение: ставки по виду не делаются','Observation only: no bets on this sport','仅观察：该项目不投注'):started(m)?tr('Матч идёт, ставки нет','Live, no bet','进行中，未投注'):tr('Решение ещё не принято','No decision yet','尚未决定'))):''
+return '<div class="bankcard">'+button('wallet','<span class="flex">'+sub(bankLabel())+'<b class="banksum">'+mask(B.total)+'</b></span>'+arr,'bankhead')+'<div class="bankcols"><span>'+sub(tr('Доступно','Available','可用'))+'<b>'+mask(B.free)+'</b></span><span>'+sub(openName()+(unread()?'':' · '+nOpen))+'<b>'+mask(B.open)+'</b></span></div></div>'+
+(paper()?'':'<div class="shell gapcard">'+connector()+'</div>')+(M.auto?'<div class="sheet gapcard autorow">'+item('auto','auto',names().auto,L(M.auto.status))+'</div>':'')+
 sec(tr('В центре внимания','In focus','焦点赛事'),n>1?'<div class="paging">'+button('!feature',icon('back',17),'','data-dir="-1" aria-label="'+tr('Предыдущая игра','Previous game','上一场')+'"')+sub((i+1)+' / '+n)+button('!feature',icon('arr',17),'','data-dir="1" aria-label="'+tr('Следующая игра','Next game','下一场')+'"')+'</div>':'')+
-(m?'<div class="spot tilt19">'+stadium(i%2===0)+'<div class="kick">'+icon(m.sport,18)+' '+sport(m.sport)+' · '+(String(m.dayId)===String(M.todayId)?today():day(m.dayId))+'<span class="flex"></span>'+(left?tr('До игры','Starts in','距开赛')+' '+left:'')+'</div>'+
-button('game:'+m.id,club(0)+'<div class="faceoff"><strong>'+esc(m.time||dash)+'</strong>'+zone+'</div>'+club(1),'clash')+
-(b?button('bet:'+b.id,icon('bets',19)+'<span class="flex">'+sub(paper()?tr('Бумажная ставка','Paper bet','模拟投注'):tr('Моя покупка','My purchase','我的购买'))+'<b>'+pick(b)+' · '+mask(b.stake)+'</b></span><span class="price">'+odd(b.oddsNet)+'</span>'+arr,'ticketbar'):'<div class="ticketbar statusbar">'+icon('clock',19)+'<span class="flex">'+sub(tr('Статус проверки','Check status','检查状态'))+'<b>'+(L(m.checkStatus)||(started(m)?tr('Матч начался','Game started','比赛已开始'):tr('Выбора пока нет','No pick yet','暂无选择')))+'</b></span></div>')+'</div>':info(tr('Игр в центре внимания нет','Nothing in focus','暂无焦点赛事'),tr('Ближайшие матчи появятся здесь, когда источник отдаст расписание.','Upcoming games appear here once the schedule is available.','赛程可用后，最近的比赛会显示在这里。')))+
-(nx?sec(tr('Дальше по расписанию','Up next','即将开始'),link('#games',tr('Все игры','All games','全部比赛')))+sheet(button('game:'+nx.id,jersey(nx,0,29)+'<span class="flex"><strong>'+title(nx)+'</strong>'+sub(sport(nx.sport)+' · '+(betOf(nx)?statusWord(betOf(nx)):tr('Без ставки','No bet','未投注')))+'</span><b>'+esc(nx.time||dash)+'</b>'+arr,'entry')):'')+'<div class="walletstrip">'+recap()+'</div>'
+(m?'<div class="spot tilt19">'+stadium(i%2===0)+'<div class="kick">'+icon(m.sport,19)+' <span class="cutline">'+sport(m.sport)+leagueText(m)+' · '+(String(dateOf(m))===String(M.todayDate||M.todayId)?today():day(dateOf(m)))+'</span><span class="flex"></span>'+(m.final?stateWord(m):left?tr('До игры','Starts in','距开赛')+' '+left:stateWord(m))+'</div>'+
+button('game:'+m.id,club(0)+'<div class="faceoff"><strong>'+(m.final&&m.score?scoreJoin(m,'∶'):esc(m.time||dash))+'</strong>'+(zone&&!m.final?'<span class="tz">'+zone+'</span>':'')+'</div>'+club(1),'clash')+
+(b?button('bet:'+b.id,icon('bets',19)+'<span class="flex">'+sub(paper()?tr('Наша ставка','Our bet','我们的投注'):bought(b)?tr('Моя покупка','My purchase','我的购买'):opWord())+'<b>'+pickText(b)+' · '+mask(b.stake)+'</b></span><span class="price">'+odd(b.oddsNet)+'</span>'+arr,'ticketbar'):button('game:'+m.id,icon('clock',19)+'<span class="flex">'+(watched(m.sport)?watchTag(m.sport):sub(noBet()))+'<b>'+why0.replace(/^(Наблюдение|Observation|仅观察)[:：] ?/,'').replace(/^./,c=>c.toUpperCase())+'</b></span>'+arr,'ticketbar'))+'</div>':info(tr('Игр в центре внимания нет','Nothing in focus','暂无焦点赛事'),tr('Ближайшие матчи появятся здесь, когда источник отдаст расписание.','Upcoming games appear here once the schedule is available.','赛程可用后，最近的比赛会显示在这里。')))+
+(nx?sec(tr('Следующая игра','Next game','下一场比赛'),link('#games',tr('Все игры','All games','全部比赛')))+sheet(match(nx)):'')+'<div class="walletstrip">'+recap()+'</div>'
 }
 function walletIcon(k){
 const art={metamask:'<path fill="#e2761b" d="M2 2l10 5h8L30 2l-2 12 2 9-7 6-7-2-7 2-7-6 2-9Z"/><path fill="#80390d" d="m2 2 8 11L4 14Zm28 0L20 13l8 1ZM12 7l4 8 4-8Z"/><path fill="#f5b577" d="m4 14 8 3 4 8-7-3zm24 0-8 3-4 8 7-3Z"/><path fill="#29272b" d="M8 15l5 2v2Zm16 0-5 2v2zm-11 8h6l-3 4Z"/>',
@@ -808,7 +1012,8 @@ return sec(tr('Подтверждение','Confirm','确认'))+sheet('<div clas
 const PLACED=['open','partial','won','lost','refund','cancelled']
 const placed=b=>!!b&&PLACED.includes(b.status)
 const person=m=>m.individual===true||(m.individual==null&&m.sport==='ten')
-const who=(m,j)=>{const n=name(m,j);return person(m)||s.lang!==0?n:'«'+n+'»'}
+const who=(m,j)=>{const n=name(m,j);return person(m)||s.lang!==0||team(m,j).gen?n:'«'+n+'»'}   /* русское имя клуба — без кавычек, иностранное — в кавычках */
+const whose=(m,j)=>{const g=team(m,j).gen;return g?esc(g):person(m)?name(m,j):'«'+name(m,j)+'»'}
 const plural=(n,f)=>{const a=Math.abs(n)%100,c=a%10;return a>10&&a<20?f[2]:c===1?f[0]:c>=2&&c<=4?f[1]:f[2]}
 const units={soc:[['гол','гола','голов'],'goals','球'],nhl:[['шайба','шайбы','шайб'],'goals','球'],khl:[['шайба','шайбы','шайб'],'goals','球'],nba:[['очко','очка','очков'],'points','分'],nfl:[['очко','очка','очков'],'points','分'],mlb:[['ран','рана','ранов'],'runs','分'],ten:[['гейм','гейма','геймов'],'games','局']}
 const lineText=v=>String(v).replace('.',s.lang===0?',':'.')
@@ -828,7 +1033,7 @@ if(side!==0&&side!==1)return dash
 const w=who(m,side)
 if(kind==='double')return tr(w+' выиграет или сыграет вничью',w+' to win or draw',w+' 胜或平')
 if(kind==='handicap'||kind==='asian'){const l=k.line==null?'':' '+(k.line>0?'+':k.line<0?'−':'')+lineText(Math.abs(k.line));return tr(w+' с форой'+l,w+l+' handicap',w+' 让分'+l)}
-const base=person(m)?tr('Победит '+w,w+' to win',w+' 获胜'):tr('Победит команда '+w,w+' to win',w+' 获胜')
+const base=tr('Победа '+whose(m,side),w+' to win',w+' 获胜')
 return kind==='1x2'?base+tr(' в основное время',' in regulation time','（常规时间）'):base}
 /* Противоречие источников: итог по счёту не совпадает со статусом ставки — спорный вывод не показываем. */
 function conflict(b){
@@ -844,41 +1049,51 @@ function aiBets(){
 const a=betsAll().filter(placed).map((b,i)=>({b,i}))
 a.sort((x,y)=>{const p=aSettled(x.b)-aSettled(y.b);if(p)return p;const tx=whenKey(x.b),ty=whenKey(y.b);if(tx!=null&&ty!=null&&tx!==ty)return ty-tx;return x.i-y.i})
 return a.map(x=>x.b)}
-const aiStatus=b=>conflict(b)?['pending',tr('Уточняем результат','Checking result','核对结果中')]:b.status==='partial'?['pending',tr('В игре · частично','Open · partial','进行中 · 部分成交')]:!settled(b)?['pending',statusWord(b)]:b.status==='won'?['pos',tr('Выигрыш','Won','胜')]:b.status==='lost'?['neg',tr('Проигрыш','Lost','负')]:['',statusWord(b)]
-const whyMissing=b=>({not_run:tr('Разбор для этой ставки не запускался.','No review was run for this bet.','此投注未进行分析。'),rule_skip:tr('Ставку выбрало правило цены без отдельного разбора.','A price rule picked this bet without a separate review.','此投注由赔率规则选出，无单独分析。'),timeout:tr('Разбор не успел завершиться до матча.','The review timed out before the match.','分析在赛前超时。'),provider_pause:tr('Разбор не получен: поставщик модели был на паузе.','No review: the model provider was paused.','未获得分析：模型服务暂停。'),not_ready:tr('Разбор ещё не готов.','The review is not ready yet.','分析尚未完成。'),conflict:tr('Сведения о причине расходятся с покупкой, поэтому не показаны.','The saved reason does not match this bet, so it is not shown.','保存的原因与此投注不符，因此不显示。'),not_published:tr('Причина не опубликована.','The reason has not been published.','原因尚未公布。'),no_data:tr('Данных для разбора нет.','No data for a review.','没有可分析的数据。'),error:tr('Причину сейчас не удалось загрузить. Остальные данные доступны.','Could not load the reason right now. Everything else is available.','暂时无法加载原因，其他数据可用。')})[b.whyMissing]||tr('Причина этой ставки не сохранилась.','The reason for this bet was not saved.','此投注的原因未保存。')
-const whyQuestion=b=>{const m=mt(b.matchId)||{teams:[]},n=b.side===0||b.side===1?name(m,b.side):pickText(b);return person(m)?tr('Почему выбрали '+n+'?','Why '+n+'?','为什么选'+n+'？'):tr('Почему выбрали «'+n+'»?','Why '+n+'?','为什么选'+n+'？')}
+const aiStatus=b=>conflict(b)?['pending',tr('Уточняем результат','Checking result','核对结果中')]:b.status==='partial'?['pending',tr('В игре · частично','Open · partial','进行中 · 部分成交')]:!settled(b)?['pending',statusWord(b)]:b.status==='won'?['pos',statusWord(b)]:b.status==='lost'?['neg',statusWord(b)]:['',statusWord(b)]
+/* четыре разные ситуации не смешиваются: не загрузилось / нет доступа / запись не подходит к ставке / решения с текстом не было */
+const whyMissing=b=>({not_run:tr('Разбор для этой ставки не запускался.','No review was run for this bet.','此投注未进行分析。'),rule_skip:tr('Ставку выбрало правило цены без отдельного разбора.','A price rule picked this bet without a separate review.','此投注由赔率规则选出，无单独分析。'),timeout:tr('Разбор не успел завершиться до матча.','The review timed out before the match.','分析在赛前超时。'),provider_pause:tr('Разбор не получен: поставщик модели был на паузе.','No review: the model provider was paused.','未获得分析：模型服务暂停。'),not_ready:tr('Разбор ещё не готов.','The review is not ready yet.','分析尚未完成。'),conflict:tr('Сведения о причине расходятся с покупкой, поэтому не показаны.','The saved reason does not match this bet, so it is not shown.','保存的原因与此投注不符，因此不显示。'),not_published:tr('Объяснения ещё не опубликованы. Они появятся здесь без обновления приложения.','Explanations have not been published yet. They will appear here without an app update.','说明尚未发布，发布后会自动显示。'),forbidden:tr('Сервер не разрешил прочитать объяснения. Ставка и результат показаны верно.','The server refused access to explanations. The bet and result are shown correctly.','服务器拒绝读取说明，投注与结果显示正确。'),not_saved:tr('Объяснение не сохранилось. В записи о ставке нет решения, принятого до матча, и мы его не придумываем.','The explanation was not saved. There is no pre-match decision in the record, and we do not invent one.','说明未保存。记录中没有赛前决定，我们不会编造。'),late:tr('Запись готова позже, чем открыта ставка, поэтому причиной ставки её не называем.','The record was ready only after the bet was opened, so it is not given as the reason.','记录在下注之后才完成，因此不作为选择原因。'),time_unknown:tr('Время записи не подтверждено. Поэтому мы не выдаём её за причину ставки.','The time of the record is not confirmed, so it is not given as the reason.','记录时间未确认，因此不作为选择原因。'),time_conflict:tr('Время записи противоречит времени ставки или матча, поэтому запись не показана.','The time of the record contradicts the bet or the game time, so it is not shown.','记录时间与投注或比赛时间矛盾，因此不显示。'),no_data:tr('Данных для разбора нет.','No data for a review.','没有可分析的数据。'),error:tr('Объяснение сейчас не загрузилось. Повторим автоматически.','The explanation did not load. We will retry automatically.','暂时无法加载说明，将自动重试。')})[b.whyMissing]||tr('Объяснение не сохранилось.','The explanation was not saved.','说明未保存。')
+const whyQuestion=b=>{const m=mt(b.matchId)||{teams:[]},n=b.side===0||b.side===1?name(m,b.side):pickText(b);return person(m)||team(m,b.side).gen?tr('Почему выбрали '+n+'?','Why '+n+'?','为什么选'+n+'？'):tr('Почему выбрали «'+n+'»?','Why '+n+'?','为什么选'+n+'？')}
 const ordered=m=>name(m,0)+' '+esc(m.score[0])+'∶'+esc(m.score[1])+' '+name(m,1)
+/* чем закончилось — словами и деньгами; полученное и результат раздельно */
+const gotBack=b=>b.returned!=null?b.returned:!settled(b)?null:b.status==='won'?(b.stake!=null&&b.pnl!=null?b.stake+b.pnl:null):b.status==='lost'?0:b.stake
+function outcome(b,m){
+if(conflict(b))return tr('Источники расходятся в итоге. Уточняем результат.','Sources disagree on the result. We are checking it.','数据源结果不一致，正在核对。')
+if(!settled(b))return b.awaiting?L(b.awaiting)+'.':started(m)?tr('Матч идёт. Результат появится после расчёта.','The game is on. The result appears after settlement.','比赛进行中，结算后显示结果。'):tr('Матч ещё не начался.','The game has not started yet.','比赛尚未开始。')
+const sc=m.final&&Array.isArray(m.score)?ordered(m)+'. ':'',back=gotBack(b)
+return sc+(b.status==='won'?tr('Ставка выиграла: поставили '+money(b.stake)+', получили '+money(back)+', результат '+signed(b.pnl)+'.','The bet won: staked '+money(b.stake)+', received '+money(back)+', result '+signed(b.pnl)+'.','投注获胜：投入 '+money(b.stake)+'，收回 '+money(back)+'，盈亏 '+signed(b.pnl)+'。'):b.status==='lost'?tr('Ставка проиграла: результат '+signed(b.pnl)+'.','The bet lost: result '+signed(b.pnl)+'.','投注失败：盈亏 '+signed(b.pnl)+'。'):tr('Ставку вернули: '+money(back)+'.','The stake was returned: '+money(back)+'.','本金已退还：'+money(back)+'。'))}
+/* полная запись аналитика: по-русски — когда на экране сокращение, на других языках — оригинал с пометкой */
+function fullNote(b,y){
+const f=y.full;if(!f||(!s.lang&&!f.short))return ''
+const open=String(s.whyMore)===String(b.id)
+return '<p>'+button('whymore:'+b.id,open?tr('Свернуть','Show less','收起'):tr('Подробнее','Full text in Russian','俄文全文'),'link','aria-expanded="'+open+'"')+'</p>'+(open?'<div class="whyfull" lang="ru"><p>'+esc(f.text)+'</p>'+(f.risk?'<p>'+esc(f.risk)+'</p>':'')+'</div>'+(f.average?'<p class="whysrc">'+tr('Средние показатели игрока не прибавляются команде сами собой: это мнение автора, а не расчёт.','A player’s averages are not simply added to the team: this is the author’s opinion, not a calculation.','球员场均数据不会直接加到球队上：这是作者观点，不是计算结果。')+'</p>':'')+(f.partial&&!s.lang?'<p class="whysrc">Часть чисел полной записи в исходных данных не найдена.</p>':''):'')}
 function whyCard(b){
-const m=mt(b.matchId)||{teams:[]},active=String(s.whyId)===String(b.id),final=aSettled(b)&&m.final&&Array.isArray(m.score),[cls,label]=aiStatus(b),y=b.why||null,k=b.market||{}
-const when=(m.dayId!=null&&String(m.dayId)===String(M.todayId)?today():day(m.dayId))+(m.time?' '+esc(m.time):'')
-const lg=m.league?' · '+L(m.league):''
-const head='<span class="wbmeta">'+icon(m.sport,16)+sport(m.sport)+lg+' · '+when+'<span class="flex"></span><span class="'+cls+'">'+label+'</span></span>'
-const side=b.side===0||b.side===1?b.side:0
-const extraLine=k.kind==='total'?(k.line!=null?' · '+tr('линия ','line ','盘口 ')+lineText(k.line):''):' · '+marketLabel(b)
-const line='<span class="wbpick">'+jersey(m,side,34)+'<span class="flex"><strong>'+pickText(b)+'</strong>'+sub(title(m)+extraLine)+'</span><b>'+odd(b.oddsNet)+'</b>'+arr+'</span>'
+const m=mt(b.matchId)||{teams:[]},active=String(s.whyId)===String(b.id),[cls,label]=aiStatus(b),y=b.why||null,k=b.market||{},done=aSettled(b)
+const head='<span class="wbmeta">'+icon(m.sport,17)+'<span class="cutline">'+sport(m.sport)+leagueText(m)+'</span> · '+when(m)+'<span class="flex"></span><span class="wbstate '+cls+'">'+label+'</span></span>'
+const line='<span class="wbpick">'+betSign(m,b,46)+'<span class="flex"><strong>'+pickText(b)+'</strong>'+sub(title(m)+lineNote(b))+'</span><span class="right"><b>'+odd(b.oddsNet)+'</b><small>'+tr('коэф.','odds','赔率')+'</small></span>'+arr+'</span><span class="wbmoney"><span>'+tr('Ставка ','Stake ','投注 ')+'<b>'+money(b.stake)+'</b></span>'+(done?'<span>'+tr('Результат ','Result ','盈亏 ')+result(b.pnl)+'</span>':'')+'</span>'
 let extra=''
 if(active){
-const asian=k.kind==='asian'&&Number.isInteger(Number(k.line))&&Number(k.line)>0&&(b.side===0||b.side===1)
-extra='<div id="why'+esc(b.id)+'" class="wbcopy"><h3>'+tr('Почему выбрали','Why this pick','选择原因')+'</h3><p>'+(y&&y.text?L(y.text):whyMissing(b))+'</p>'+(y&&y.risk?'<h3>'+tr('Главный риск','Main risk','主要风险')+'</h3><p>'+L(y.risk)+'</p>':'')+
+const asian=k.kind==='asian'&&Number.isInteger(Number(k.line))&&Number(k.line)>0&&(b.side===0||b.side===1),has=!!(y&&L(y.text))
+extra='<div id="why'+esc(b.id)+'" class="wbcopy'+(has?'':' nowhy')+'"><h3>'+tr('Почему выбрали','Why this pick','选择原因')+'</h3><p>'+(has?L(y.text):whyMissing(b))+'</p>'+(has&&L(y.source)?'<p class="whysrc">'+L(y.source)+'</p>':'')+(has?'<h3>'+tr('Что могло помешать','What could go wrong','可能的风险')+'</h3><p>'+(y.risk&&L(y.risk)||tr('Риск отдельно не указан.','No separate risk was recorded.','未单独记录风险。'))+'</p>':'')+(has?fullNote(b,y):'')+
 (asian?'<p>'+tr('Если '+who(m,b.side)+' проиграет ровно на '+k.line+', ставка вернётся.','If '+name(m,b.side)+' lose by exactly '+k.line+', the stake is returned.','若'+name(m,b.side)+'恰好输 '+k.line+' 球，退还本金。')+'</p>':'')+
 (b.status==='partial'?'<p>'+tr('Исполнена часть ставки. Суммы — в карточке.','Only part of the bet was filled. See the bet card for amounts.','投注部分成交，金额见详情。')+'</p>':'')+
-(conflict(b)?'<div class="wbscore">'+tr('Источники расходятся в итоге. Уточняем результат.','Sources disagree on the result. We are checking it.','数据源结果不一致，正在核对。')+'</div>':final?'<div class="wbscore">'+tr('Итог матча: ','Final score: ','最终比分：')+ordered(m)+'</div>':'')+
+'<h3>'+tr('Чем закончилось','How it ended','结果')+'</h3><p class="wbscore">'+outcome(b,m)+'</p>'+
 link('bet:'+b.id,tr('Открыть ставку','View bet','查看投注'))+'</div>'}
 return '<article class="wbcard'+(active?' chosen':'')+'">'+button('why:'+b.id,head+line,'wbrow','aria-expanded="'+active+'"'+(active?' aria-controls="why'+esc(b.id)+'"':''))+extra+'</article>'}
 const PAGE=30
 const whyVisible=b=>(!s.af||aSettled(b)===(s.af===2))&&(!s.asport||(mt(b.matchId)||{}).sport===s.asport)&&!String(s.aq||'').trim()
 function assistantView(){
 const every=aiBets()
+if(!every.length&&unread())return unreadCard()+fine(modeLine())
 if(!every.length)return info(tr('Ставок пока нет','No bets yet','暂无投注'),tr('Когда на этом счёте появится поставленная ставка, здесь будет причина выбора.','When a bet is placed on this account, the reason will appear here.','此账户有投注后，这里会显示选择原因。'))+fine(modeLine())
 const sports=[...new Set(every.map(b=>(mt(b.matchId)||{}).sport).filter(Boolean))]
 if(s.asport&&!sports.includes(s.asport))s.asport=''
 const q=String(s.aq||'').trim().toLowerCase()
 const a=every.filter(b=>{const m=mt(b.matchId)||{teams:[]};return (!s.af||aSettled(b)===(s.af===2))&&(!s.asport||m.sport===s.asport)&&(!q||list(m.teams).some(t=>[].concat(t.name).some(x=>String(x||'').toLowerCase().includes(q))))})
 const shown=a.slice(0,s.alimit||PAGE)
-const toolbar='<div class="wbtools">'+sub(tr('Нажмите на ставку, чтобы узнать причину.','Tap a bet to see why.','点按投注，查看原因。'))+'<select aria-label="'+tr('Вид спорта','Sport','运动项目')+'">'+['',...sports].map(v=>'<option value="'+esc(v)+'" '+(v===s.asport?'selected':'')+'>'+(v?sport(v):tr('Все виды','All sports','所有运动'))+'</option>').join('')+'</select></div>'
-const search=every.length>PAGE?'<div class="askbox wbsearch"><input type="search" aria-label="'+tr('Команда или игрок','Team or player','球队或球员')+'" placeholder="'+tr('Команда или игрок','Team or player','球队或球员')+'" maxlength="60" autocomplete="off" value="'+esc(s.aq||'')+'"></div>':''
-return '<div class="whybets">'+toolbar+search+group('af',[all(),open(),finished()])+(a.length?shown.map(whyCard).join('')+(a.length>shown.length?button('whymore',tr('Показать ещё','Show more','显示更多')+' · '+(a.length-shown.length),'action2'):''):info(tr('Таких ставок пока нет','No matching bets','暂无此类投注'),tr('Попробуйте другой фильтр.','Try another filter.','请选择其他筛选条件。'))+main('clearwhy',tr('Показать все ставки','Show all bets','显示全部投注')))+fine(modeLine())+'</div>'}
-const modeLine=()=>paper()?tr('Бумажный банк: ставки виртуального счёта, без денег на бирже.','Paper bank: virtual account bets, no exchange money.','模拟账户：虚拟投注，不涉及交易所资金。'):tr('Личный счёт: только подтверждённая исполненная часть покупок.','Personal account: confirmed filled purchases only.','个人账户：仅显示已确认成交的部分。')
+const toolbar=chips('asport',[['!asport:',all(),every.length,!s.asport],...sports.map(v=>['!asport:'+v,icon(v,17)+sport(v),every.filter(b=>(mt(b.matchId)||{}).sport===v).length,v===s.asport])])
+const search='<div class="askbox wbsearch"><input type="search" aria-label="'+tr('Команда или игрок','Team or player','球队或球员')+'" placeholder="'+tr('Команда или игрок','Team or player','球队或球员')+'" maxlength="60" autocomplete="off" value="'+esc(s.aq||'')+'"></div>'
+return '<div class="whybets">'+search+toolbar+group('af',[all(),open(),finished()])+(a.length?shown.map(whyCard).join('')+(a.length>shown.length?button('whymore',tr('Показать ещё','Show more','显示更多')+' · '+(a.length-shown.length),'action2'):''):info(tr('Таких ставок пока нет','No matching bets','暂无此类投注'),tr('Попробуйте другой фильтр.','Try another filter.','请选择其他筛选条件。'))+main('clearwhy',tr('Показать все ставки','Show all bets','显示全部投注')))+fine(modeLine())+'</div>'}
+const modeLine=()=>paper()?tr('Демо-счёт: виртуальные ставки, без денег на бирже.','Demo account: virtual bets, no exchange money.','模拟账户：虚拟投注，不涉及交易所资金。'):tr('Личный счёт: только подтверждённая исполненная часть покупок.','Personal account: confirmed filled purchases only.','个人账户：仅显示已确认成交的部分。')
 function dock(p){
 const label=tabnames(),onAI=p==='advisor'
 const n=k=>button('#'+k,icon(k,22)+'<span>'+label[k]+'</span>','',!onAI&&s.stack[0]===k?'aria-current="page"':'')
@@ -895,7 +1110,7 @@ function stopOrb(){if(orbAnim)win.cancelAnimationFrame(orbAnim);orbAnim=0}
 function startOrb(){
 stopOrb()
 const c=body.querySelector('.orb19 canvas');if(!c)return
-let ctx=null;try{ctx=c.getContext('2d')}catch(e){}if(!ctx)return
+let ctx=null;try{ctx=c.getContext('2d')}catch(e){fault('ядро',e,1)}if(!ctx)return
 if(!orbEpoch)orbEpoch=win.performance.now()
 const k=c.width/352
 const draw=ms=>{orbAnim=0
@@ -921,7 +1136,7 @@ splash.innerHTML=button('skip',tr('Пропустить','Skip','跳过')+icon('
 const status=splash.querySelector('[role=status]')
 const caption=t=>t<1.45?tr('Собираем матчи','Loading matches','读取赛程'):t<3.1?tr('Сравниваем коэффициенты','Comparing odds','比较赔率'):M.ready===false?tr('Загружаем данные','Loading data','加载数据'):tr('AI Sports · анализ готов','AI Sports · ready','AI Sports · 已就绪')
 let ctx=null
-try{ctx=splash.querySelector('canvas').getContext('2d')}catch(e){}
+try{ctx=splash.querySelector('canvas').getContext('2d')}catch(e){fault('ядро',e,1)}
 alive=true;spinStart=win.performance.now();pausedAt=0
 if(!ctx){status.textContent=caption(0);endTimer=win.setTimeout(()=>{if(alive)hideLaunch()},4700);return}
 ctx.scale(2,2)
@@ -1014,8 +1229,9 @@ const edit=Lm&&(Lm.stakeEditable||Lm.openEditable)
 const pctTxt=Lm&&Lm.stake!=null?rate(fmtp(Lm.stake)):dash,openTxt=Lm?(Lm.open==null?dash:Lm.open)+' <small>'+tr('из ','of ','/ ')+(Lm.maxOpen==null?dash:Lm.maxOpen)+'</small>':dash
 const cells='<span class="cell19">'+sub(tr('Мой процент','My percentage','我的比例'))+'<b class="pct19">'+pctTxt+'</b></span>'+(edit?arr:'')+'<span class="cell19 bl19">'+sub(tr('Открытые ставки','Open bets','未平仓投注'))+'<b>'+openTxt+'</b></span>'
 const lim=sec(names().autolimits,edit?button('autolimits',icon('settings',17)+tr('Изменить','Edit','修改'),'link'):'')+'<div class="sheet lim19">'+(edit?button('autolimits',cells,'cols19','aria-label="'+names().autolimits+'"'):'<div class="cols19">'+cells+'</div>')+'<div class="per19">'+sub(tr('На одну ставку','Per bet','每注'))+'<b>'+(Lm?capText(Lm.cap,Lm):dash)+'</b></div></div>'+fine(L(Lm?Lm.openNote:A.limitsNote))
+const limBox=Lm?lim:sec(names().autolimits)+sheet('<p>'+(L(A.limitsNote)||tr('Лимиты появятся после подключения счёта.','Limits appear once an account is connected.','连接账户后显示限额。'))+'</p>',true)
 const how=button('autohow',glyph('help')+'<span class="flex"><strong>'+tr('Как выбираются ставки','How bets are chosen','如何选择投注')+'</strong></span>'+arr,'entry','aria-expanded="'+s.how+'"')
-return (A.note?note(L(A.note)):'')+hero+wrow+lim+sheet(how+(s.how?fine(L(A.how)):'')+item('advisor','ai',tr('Мои ставки и объяснения','My bets and reasons','我的投注与原因'),tr('Почему AI Sports выбрал этот исход','Why AI Sports picked this outcome','AI Sports 为何选择此结果')))+(A.action&&A.state!=='NOT_READY'?main(A.action.go,L(A.action.label)):'')+'<p class="risk19">'+L(A.risk)+'</p>'
+return (A.note?note(L(A.note)):'')+hero+wrow+limBox+sheet(how+(s.how?fine(L(A.how)):'')+item('advisor','ai',tr('Мои ставки и объяснения','My bets and reasons','我的投注与原因'),tr('Почему AI Sports выбрал этот исход','Why AI Sports picked this outcome','AI Sports 为何选择此结果')))+(A.action&&A.state!=='NOT_READY'?main(A.action.go,L(A.action.label)):'')+'<p class="risk19">'+L(A.risk)+'</p>'
 }
 function autolimits(){
 const A=M.auto,Lm=A&&A.limits;if(!Lm)return missing()
@@ -1084,14 +1300,17 @@ const head=p==='home'?button('launch',logo+'AI Sports','brand','aria-label="AI S
 const night=button('theme',icon(isDark()?'sun':'moon',20),'round','aria-label="'+tr('Сменить тему','Switch theme','切换主题')+'"')
 const unread=M.unread==null?list(M.notifications).length>0:M.unread>0
 top.innerHTML=head+(M.badge?'<span class="demo">'+L(M.badge)+(p!=='home'&&s.stack.length===1?staleTail():'')+'</span>':'')+'<div class="flex"></div>'+(s.stack.length===1?(p==='home'?button('launch',icon('play',14)+'<span class="replaytxt">'+tr('Заставка','Intro','片头')+'</span>','heroSwitch','aria-label="'+tr('Повторить заставку','Play intro','重播片头')+'"'):'')+night+button('alerts',icon('bell',21),'round'+(s.seen===newsSig()||!unread?'':' mark'),'aria-label="'+dict.alerts+'"'):p==='alerts'?night:button('close',icon('close',19),'round','aria-label="'+tr('Закрыть','Close','关闭')+'"'))
+const keep={};body.querySelectorAll('[data-keep]').forEach(n=>{keep[n.dataset.keep]=n.scrollLeft})
 body.innerHTML=(msg?note(msg):'')+(M.ready===false?loading():(pages[p]||missing)(p==='pair'?Number(k):k))
 if(saving)body.querySelectorAll('[data-go="autosave"],[data-go="autoaccept"],[data-go="autocancel"],[data-go="autodiscard"],.quick19 button,#'+kind+'c19pct,#'+kind+'c19stake,#'+kind+'c19open').forEach(n=>{n.disabled=true})
-if(keepF){const f=keepF.find?body.querySelector(keepF.find):keepF.id?body.querySelector('#'+keepF.id):null;if(f&&!f.disabled){f.focus({preventScroll:true});if(keepF.a!=null)try{f.setSelectionRange(keepF.a,keepF.b)}catch(e){}}}
-body.querySelectorAll('[data-arena-slot]').forEach(n=>{let el=null;try{el=source.slot?source.slot(n.getAttribute('data-arena-slot')):null}catch(e){}if(el&&el.nodeType===1)n.replaceWith(el);else n.remove()})
+if(keepF){const f=keepF.find?body.querySelector(keepF.find):keepF.id?body.querySelector('#'+keepF.id):null;if(f&&!f.disabled){f.focus({preventScroll:true});if(keepF.a!=null)try{f.setSelectionRange(keepF.a,keepF.b)}catch(e){fault('ядро',e,1)}}}
+body.querySelectorAll('[data-arena-slot]').forEach(n=>{let el=null;try{el=source.slot?source.slot(n.getAttribute('data-arena-slot')):null}catch(e){fault('ядро',e,1)}if(el&&el.nodeType===1)n.replaceWith(el);else n.remove()})
+body.querySelectorAll('[data-keep]').forEach(n=>{const k=n.dataset.keep;if(keep[k]!=null)n.scrollLeft=keep[k]
+const c=n.querySelector('[aria-pressed=true]');if(c&&c.offsetWidth){const l=c.offsetLeft-n.offsetLeft;if(l<n.scrollLeft+18)n.scrollLeft=Math.max(0,l-40);else if(l+c.offsetWidth>n.scrollLeft+n.clientWidth-30)n.scrollLeft=l+c.offsetWidth-n.clientWidth+46}})
 nav.innerHTML=dock(p)
 if(!kbTimer)phone.classList.toggle('kb19',!!(typing(doc.activeElement)&&phone.contains(doc.activeElement)))
 startOrb()
-if(env.onNavigate)try{env.onNavigate(s.stack.length-1,cur)}catch(e){}
+if(env.onNavigate)try{env.onNavigate(s.stack.length-1,cur)}catch(e){fault('ядро',e,1)}
 }
 const done=(res,fn)=>{if(thenable(res))res.then(r=>{if(!dead)fn(r||{})},()=>{if(!dead)fn({ok:false,message:[ 'Не удалось выполнить. Повторите позже.','Could not complete. Try again later.','操作失败，请稍后重试。']})});else fn(res||{})}
 const act=(n,payload)=>source&&source.act?source.act(n,payload):{ok:false}
@@ -1141,7 +1360,7 @@ if(last==='autolimits'&&goPage()!=='autolimits'){draft={};accept=null}
 render()
 const now=s.stack,shrank=now.length<before.length&&now.every((x,i)=>x===before[i])
 if(shrank){const r=mem[(now.length-1)+'|'+goPage()];if(r){body.scrollTop=r.b;if(r.w!==win.scrollY)win.scrollTo(0,r.w)}}
-else if(goPage()!==last)body.scrollTop=0
+else if(goPage()!==last)body.scrollTop=action.charAt(0)==='#'&&now.length===1&&mem['0|'+goPage()]?mem['0|'+goPage()].b:0   /* вкладка нижнего меню открывается там, где её оставили */
 if(reveal){const c=body.querySelector('.wbcard.chosen');if(c&&c.scrollIntoView)c.scrollIntoView({block:'nearest'})}
 if(action==='!feature'&&!reduce()){const c=body.querySelector('.clash');if(c&&c.animate)c.animate([{transform:'perspective(600px) rotateY(-9deg) scale(.91)',opacity:.5},{transform:'perspective(600px) rotateY(0) scale(1)',opacity:1}],{duration:370,easing:'ease-out'})}
 if(goPage()!==last&&!reduce()){body.classList.remove('shift19');void body.offsetWidth;body.classList.add('shift19')}
@@ -1151,6 +1370,7 @@ if(goPage()!==last)dest=top.querySelector('button')||body.querySelector('button'
 const f=dest||phone.querySelectorAll('button')[oldIndex];if(f)f.focus({preventScroll:true})
 }
 }
+if(a.startsWith('whymore:')){const id=a.slice(8),old=body.scrollTop;s.whyMore=String(s.whyMore)===id?null:id;render();body.scrollTop=old;const el=Array.from(body.querySelectorAll('[data-go]')).find(t=>t.dataset.go===a);if(el)el.focus({preventScroll:true});return}
 if(a.startsWith('why:')){
 const id=a.slice(4)
 if(last==='advisor'){const old=body.scrollTop;s.whyId=String(s.whyId)===id?null:id;render();body.scrollTop=old
@@ -1164,6 +1384,7 @@ const index=s.stack.indexOf('advisor')
 if(index>=0)s.stack=s.stack.slice(0,index+1);else s.stack.push('advisor')
 reveal=true;finish();return}
 if(a==='histmore'){const old=body.scrollTop;s.hlimit+=PAGE;render();body.scrollTop=old;return}
+if(a.startsWith('!asport:')){s.asport=a.slice(8);s.whyId=null;s.alimit=PAGE;render();body.scrollTop=0;return}
 if(a==='clearwhy'){s.af=0;s.asport='';s.aq='';s.whyId=null;s.alimit=PAGE;render();return}
 if(a==='whymore'){const old=body.scrollTop;s.alimit=(s.alimit||PAGE)+PAGE;render();body.scrollTop=old;return}
 if(a.startsWith('confirm:')){const at='pair:'+a.split(':')[1];done(act('wallet.confirm',{method:Number(a.split(':')[1])}),r=>{if(r.ok===false){msg=L(r.message);render();return}if(s.stack.length>1&&s.stack[s.stack.length-1]===at)s.stack=s.stack.slice(0,-1);if(r.message)msg=L(r.message);finish()});return}
@@ -1176,7 +1397,7 @@ if(a==='autoenable'){const C=(M.auto||{}).consent||{};done(act('auto.enable',{sc
 /* подтверждение привязано к счёту, версии правила и показанным значениям (limitSig): изменилось что-то — нужно новое */
 const limitsSend=payload=>{if(saving)return;saving=true;const who=M.accountId
 done(act('auto.limits',{...payload,version:((M.auto||{}).limits||{}).version}),r=>{saving=false;if(M.accountId===who)limitsDone(r,payload)});if(saving)render()}
-const limitsDone=(r,payload)=>{if(r.needAccept){const ch={...payload};delete ch.accept;try{M=source.snapshot()||M}catch(e){}accept={rows:r.needAccept,ch,sig:limitSig()};msg=L(r.message);render();showFoot(true);return}
+const limitsDone=(r,payload)=>{if(r.needAccept){const ch={...payload};delete ch.accept;try{M=source.snapshot()||M}catch(e){fault('ядро',e,1)}accept={rows:r.needAccept,ch,sig:limitSig()};msg=L(r.message);render();showFoot(true);return}
 msg=L(r.message);if(r.ok!==false){draft={};accept=null;if(goPage()==='autolimits')s.stack=s.stack.slice(0,-1)}finish()}
 if(a.startsWith('autoq:')){const q=Number(a.slice(6)),old=body.scrollTop;if(!isFinite(q)||saving)return;draft.text=fmtp(q);draft.last=q;accept=null;render();body.scrollTop=old;const f=Array.from(body.querySelectorAll('[data-go]')).find(t=>t.dataset.go===a);if(f&&keepFocus)f.focus({preventScroll:true});return}
 if(a==='autodiscard'){if(saving)return;draft={};accept=null;if(goPage()==='autolimits')s.stack=s.stack.slice(0,-1);finish();return}
@@ -1224,7 +1445,7 @@ if(s.stack.length>16)s.stack=[s.stack[0],...s.stack.slice(-15)]
 finish()
 }
 function onChange(e){
-if(e.target.matches&&e.target.matches('.wbtools select')){s.asport=e.target.value;s.whyId=null;s.alimit=PAGE;render();body.scrollTop=0}
+
 }
 function onClick(e){
 const b=e.target.closest('button[data-go]');if(!b||!phone.contains(b))return
@@ -1282,7 +1503,7 @@ doc.addEventListener('visibilitychange',onVisibility)
 const settledData=()=>M.ready!==false||!!M.loadError
 const refreshed=()=>{if(dead)return
 if(alive&&autoRun){render();if(settledData())hideLaunch();return}
-if(goPage()==='autolimits'&&!saving&&doc.activeElement&&body.contains(doc.activeElement)&&doc.activeElement.matches('input')){let m=null;try{m=source.snapshot()}catch(e){}
+if(goPage()==='autolimits'&&!saving&&doc.activeElement&&body.contains(doc.activeElement)&&doc.activeElement.matches('input')){let m=null;try{m=source.snapshot()}catch(e){fault('ядро',e,1)}
 if(m&&m.ready!==false&&m.accountId===account){if(m.auto&&m.auto.limits&&m.auto.limits.reading)return
 const before=limitView();M=m;if(limitView()===before)return}}
 render()}
@@ -1571,12 +1792,13 @@ global.ArenaApp={mount,version:'arena-core-1'}
 const SB='https://gqlfnhlrpteqfdfyhavl.supabase.co/rest/v1'
 const KEY='sb_publishable_J1keRlMi77VotTCnuqGJQg_inumrH9o'
 const T=(ru,en,zh)=>[ru,en,zh===undefined?en:zh]
+const fault=global.ArenaFault
 const SPORT={tennis:'ten',soccer:'soc',basketball:'nba'}
 const arenaSport=s=>SPORT[s]||String(s||'')
 const SPORTS=['nba','nhl','soc','ten','khl','nfl','mlb']
 const PRO=49,AUTO=499,REF_L1=.20,REF_L2=.05
-/* русские имена клубов КХЛ — та же таблица, что KHL_RU старой витрины (v118, слово владельца) */
-const KHL_RU={"Tractor Chelyabinsk":"Трактор","Shanghai":"Шанхай Дрэгонс","Dinamo Minsk":"Динамо Минск","Avangard Omsk":"Авангард","Niznekamsk":"Нефтехимик","Salavat Ufa":"Салават Юлаев","CSKA Moscow":"ЦСКА","Novosibirsk":"Сибирь","Cherepovets":"Северсталь","Lada":"Лада","Sochi":"Сочи","Spartak Moscow":"Спартак","Dynamo Moscow":"Динамо Москва","SKA St. Petersburg":"СКА","Bars Kazan":"Ак Барс","Yekaterinburg":"Автомобилист","Vladivostok":"Адмирал","Khabarovsk":"Амур","Magnitogorsk":"Металлург","Lokomotiv Yaroslavl":"Локомотив","Nizhny Novgorod":"Торпедо","Barys Astana":"Барыс"}
+/* имена и знаки команд — общий справочник src/teams.js через ArenaLook (для КХЛ те же имена, что в прежней витрине) */
+const LOOK=global.ArenaLook
 const MON=[['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'],['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']]
 
 const TENNIS_SINCE='2026-11-10'   // прежняя витрина считала теннис с этой даты; здесь это отдельный срез, а не исключение из банка
@@ -1595,10 +1817,11 @@ const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i)
 function clock(timeZone){
   let f=null,o=null
   try{f=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone})}catch(e){f=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'UTC'});timeZone='UTC'}
-  try{o=new Intl.DateTimeFormat('en-US',{timeZone,timeZoneName:'shortOffset'})}catch(e){}
+  try{o=new Intl.DateTimeFormat('en-US',{timeZone,timeZoneName:'shortOffset'})}catch(e){fault('источник',e,1)}
   const time=v=>{const t=ms(v);return Number.isFinite(t)?f.format(t).replace(/^24:/,'00:'):null}
   const offset=t=>{if(!o)return timeZone;const p=o.formatToParts(t).find(x=>x.type==='timeZoneName');return p?p.value.replace('GMT','UTC').replace(/^UTC$/,'UTC+0'):timeZone}
-  return {time,offset,zone:timeZone}
+  const day=v=>{const t=ms(v);if(!Number.isFinite(t))return null;try{return new Intl.DateTimeFormat('en-CA',{timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).format(t)}catch(e){return new Date(t).toISOString().slice(0,10)}}
+  return {time,offset,day,zone:timeZone}
 }
 /* лента принимается только бумажная: mode PAPER_ONLY, real_stake 0, real_money_usd 0 (как старая витрина + MINI_APP §9) */
 function guardFeed(feed){
@@ -1654,7 +1877,6 @@ function splitMatch(sport,match){
   for(const sep of seps){const i=s.indexOf(sep);if(i>0)return {names:[s.slice(0,i),s.slice(i+sep.length)],sep}}
   return {names:[s,''],sep:null}
 }
-const teamText=(sport,n)=>sport==='khl'&&KHL_RU[n]?[KHL_RU[n],n,n]:n
 function sideIndex(sport,side,kind,sep){
   if(kind==='total')return null
   if(side==='draw')return 'draw'
@@ -1688,27 +1910,55 @@ function liveNote(b,now){
   if(b.outcome==null&&Number.isFinite(st)&&now-st>6*3600e3)return T('Расчёта нет больше 6 часов после начала — возможен перенос или остановка.','Not settled 6+ hours after start — possibly postponed or suspended.','开赛 6 小时后仍未结算，可能延期或中断。')
   return null
 }
-const PAPER_NOTE=T('Бумажная ставка. Денег с биржи не списано.','Paper bet. No exchange debit.','模拟投注，未扣款。')
-function reasonFor(b,item,side,market){
+const PAPER_NOTE=T('Виртуальная ставка. Денег с биржи не списано.','Virtual bet. No money was charged on the exchange.','模拟投注，未扣款。')
+/* когда запись была готова — экран проверяет сам и пометке построителя не верит на слово. Начало прохода (decided_ts) готовностью не считается:
+   спор идёт внутри прохода. Запись — причина ставки, только если готова не позже открытия и всё это строго до начала матча. */
+function timeProblem(b,item){
+  const at=global.ArenaInstant,ready=at(item.ready_ts),pass=at(item.decided_ts),open=at(b.opened_ts),start=at(b.commence),own=item.opened_ts==null?open:at(item.opened_ts)
+  if([ready,pass,open].some(x=>x>=start)||pass>open||own!==open&&Number.isFinite(open))return 'time_conflict'
+  if(ready>open)return 'late'
+  return [ready,pass,open,start].every(Number.isFinite)&&/^BEFORE_(OPEN|DECISION)$/.test(String(item.source_time))?null:'time_unknown'
+}
+const TIME_CODE={OPINION_AFTER_OPEN:'late',OPINION_TIME_NOT_CONFIRMED:'time_unknown',OPINION_TIME_CONTRADICTORY:'time_conflict',RECORD_AFTER_START:'time_conflict'}
+function reasonFor(b,item,side,market,ck){
   if(!item)return {whyMissing:'not_published'}   // записи в опубликованном файле нет: причину не придумываем
-  // защита: запись причины обязана описывать ту же ставку (вид, рынок, сторона, линия, рынок и токен биржи, решающий, начало) и быть сделана до начала
+  // защита: запись причины обязана описывать ту же ставку (вид, рынок, сторона, линия, рынок и токен биржи, решающий, начало)
   const same=(!item.sport||item.sport===b.sport)&&(!item.market||item.market===b.kind)&&(!item.side||item.side===b.side)&&(item.line==null||b.line==null||Number(item.line)===Number(b.line))
     &&(item.market_id==null||String(item.market_id)===String(b.market_id))&&(item.token_id==null||String(item.token_id)===String(b.token_id))
     &&(item.decider==null||item.decider===b.open_decider)&&(item.commence==null||ms(item.commence)===ms(b.commence))
-    &&!(item.decided_ts&&b.commence&&ms(item.decided_ts)>ms(b.commence))
   if(!same||item.status==='CONFLICT')return {whyMissing:'conflict'}
   if(item.status==='OK'&&item.reason&&(item.reason.ru||item.reason.en)){
+    const late=timeProblem(b,item);if(late)return {whyMissing:late}
     const R=x=>x?[x.ru||x.en||'',x.en||'The reason is recorded in Russian only.',x.zh||x.en||'选择原因仅有俄文记录。']:null
     const why={text:R(item.reason)}
-    if(item.risk&&(item.risk.ru||item.risk.en)){const k=item.risk;why.risk=[k.ru||k.en||'',k.en||'Main risk is recorded in Russian only.',k.zh||'主要风险仅有俄文记录。']}
+    /* «мнение, не сверялось» — это пометка, а не часть довода: выносим её отдельной строкой и уточняем итогом сверки чисел */
+    const lead=/^(?:Спор аналитиков выбрал [^.]+\. )?Мнение (?:аналитик(?:а|ов) )?до матча, факты отдельно не сверялись: /
+    if(typeof why.text[0]==='string')why.text[0]=why.text[0].replace(lead,'').replace(/^./,c=>c.toUpperCase())
+    const at=ck?stamp(item.ready_ts,ck):null,E=item.evidence,add=i=>at?[' Записано ',' Recorded ',' 记录于 '][i]+at[i]+'.':''
+    const rec=item.verified==='record',onlyRu=rec&&/[А-Яа-яЁё]/.test(why.text[0])&&!!item.reason.en&&item.reason.en!==item.reason.ru
+    /* числа найдены — это про числа, а не про вывод: так и пишем */
+    let kind=rec?(item.lead?T('Мнение до матча. Числа этого довода есть в данных до игры, сам вывод не проверялся.','Opinion before the game. The conclusion itself was not checked.','赛前观点，结论本身未经核实。')
+      :E==='NUMBERS_FOUND'?T('Мнение до матча. Такие числа есть в данных до игры, сам вывод не проверялся.','Opinion before the game. The conclusion itself was not checked.','赛前观点，结论本身未经核实。')
+      :E==='NUMBERS_PARTIAL'?T('Мнение до матча. Часть чисел в исходных данных не найдена: это расчёт автора или неточность.','Opinion before the game. Some numbers were not found in the source data: the author’s own estimate or an inaccuracy.','赛前观点，部分数字未在原始数据中找到：可能是作者估算或不准确。')
+      :T('Мнение до матча, числа не сверены.','Opinion before the game, numbers not checked.','赛前观点，数字未核对。'))
+      :item.verified==='facts'?T('Факты сверены с данными до матча.','Facts checked against pre-game data.','事实已与赛前数据核对。'):item.verified==='rule'?T('Выбор по формуле, без отдельного мнения.','Chosen by formula, without a separate opinion.','按公式选择，无单独观点。'):null
+    if(kind&&onlyRu)kind=[kind[0],'Short version. '+kind[1],'简短版本。'+kind[2]]
+    const past=item.note==='PAST_SEASON'?T(' Показатели команд — за прошлый сезон.',' Team figures are from last season.','球队数据来自上赛季。'):['','','']
+    if(kind)why.source=kind.map((x,i)=>x+past[i]+add(i))
+    if(item.risk&&(item.risk.ru||item.risk.en)){const k=item.risk;why.risk=item.note==='PLAYER_AVERAGE'&&!item.risk_lead?T('Риск описан в полной записи.','The risk is described in the full record.','风险见完整记录。'):[item.risk_lead||k.ru||k.en||'',k.en||'Main risk is recorded in Russian only.',k.zh||'主要风险仅有俄文记录。']}
+    /* полная запись — по желанию: в русском, когда показано сокращение; в английском и китайском — всегда, когда запись сделана по-русски */
+    const risk=item.risk&&item.risk.ru||'',short=item.note==='PLAYER_AVERAGE'||!!(item.lead&&item.lead!==why.text[0])||!!(item.risk_lead&&item.risk_lead!==risk)
+    if(rec&&(short||onlyRu))why.full={short,ru:onlyRu,text:why.text[0],risk:item.risk&&!item.risk.en?risk:'',partial:E==='NUMBERS_PARTIAL',average:item.note==='PLAYER_AVERAGE'}
+    if(item.lead)why.text[0]=item.lead
     return {why}
   }
-  if(item.status==='NO_REASON')return {whyMissing:/PRICE_RULE|DECIDER_WITHOUT/.test(String(item.code||''))||item.basis==='PRICE_RULE'?'rule_skip':/NOT_COMPLETE|NO_VERDICT/.test(String(item.code||''))?'not_run':'no_data'}
-  return {whyMissing:'no_data'}   // NO_LINK и неизвестное — причины нет
+  if(item.status==='NO_REASON')return {whyMissing:TIME_CODE[item.code]?TIME_CODE[item.code]:/PRICE_RULE|DECIDER_WITHOUT/.test(String(item.code||''))||item.basis==='PRICE_RULE'?'rule_skip':/NOT_COMPLETE|NO_VERDICT/.test(String(item.code||''))?'not_run':'no_data'}
+  return {whyMissing:item.status==='NO_LINK'?'not_saved':'no_data'}   // NO_LINK — решения до матча в записи нет: «объяснение не сохранилось»
 }
 function skipText(s){
   const r=String(s.reason||'')
-  if(/NO_EDGE/.test(r))return T('Пропуск: по цене нет преимущества.','Skipped: no price edge.','跳过：赔率无优势。')
+  if(/BETS_OFF|OBSERV/.test(r))return T('Наблюдение: ставки на этот вид выключены.','Observation: bets on this sport are off.','仅观察：该项目投注已关闭。')
+  if(/NO_EDGE|EV_BELOW/.test(r))return T('Пропуск: по цене нет преимущества.','Skipped: no price edge.','跳过：赔率无优势。')
   if(/DATA|BLOCK|BRIDGE/.test(r)||/DATA_BLOCKED|BRIDGE_UNRESOLVED/.test(String(s.status||'')))return T('Пропуск: не хватило данных.','Skipped: not enough data.','跳过：数据不足。')
   return T('Пропуск: ставки нет.','Skipped: no bet.','跳过：未投注。')
 }
@@ -1750,6 +2000,7 @@ function bankChart(doc,H){
   box.append(svg,cap);(global.queueMicrotask||(f=>f()))(()=>put(pts.length-1));return box
 }
 
+const stamp=(t,ck)=>{const v=ms(t);if(!Number.isFinite(v))return null;const d=dayLabel(ck.day(t)),h=ck.time(t);return d.map(x=>x+', '+h)}
 function buildModel(input,ctx){
   const F=input.feed,now=ctx.now,ck=clock(ctx.timeZone),todayId=sessionOf(now)
   const bk=F.bank||{},items=(input.reasons&&(input.reasons.items||input.reasons))||null
@@ -1767,12 +2018,12 @@ function buildModel(input,ctx){
     else for(const k of ['ht','ft','et','pen'])if(p[k])rows.push([{ht:T('Перерыв','Half-time','半场'),ft:T('Основное время','Full time','全场'),et:T('Доп. время','Extra time','加时'),pen:T('Пенальти','Penalties','点球')}[k],String(p[k]).replace('-','∶')])
     return rows.length?{rows}:null
   }
-  function ensureMatch(fs,match,dayId,startsAt){
+  function ensureMatch(fs,match,dayId,startsAt,league){
     const sport=arenaSport(fs),key=sport+'|'+dayId+'|'+match
-    let m=matchByKey.get(key);if(m)return m
+    let m=matchByKey.get(key);if(m){if(league&&!m._lg){m._lg=league;m.teams=m._names.map(n=>LOOK.team(sport,n,league))}return m}
     const sp=splitMatch(fs,match);if(!sp.sep)diag.matchSplitFailed++
     let id='m'+hash(key);while(matchIds.has(id))id+='x';matchIds.add(id)
-    m={id,sport,dayId,time:ck.time(startsAt),startsAt:iso(startsAt),teams:sp.names.map(n=>({name:teamText(fs,n),kit:null})),individual:sport==='ten',odds:{},final:false,score:null,_sep:sp.sep,_fs:fs,_match:match}
+    m={id,sport,dayId,dateId:ck.day(startsAt),time:ck.time(startsAt),startsAt:iso(startsAt),teams:sp.names.map(n=>LOOK.team(sport,n,league)),_names:sp.names,_lg:league||null,individual:sport==='ten',odds:{},final:false,score:null,_sep:sp.sep,_fs:fs,_match:match}
     const st=statOf(fs,match,dayId)
     if(st){const f=String(st.final_score||'').match(/^(\d+)\s*-\s*(\d+)/);if(f){m.final=true;m.score=[Number(f[1]),Number(f[2])]};m.timeline=timeline(sport,st,sp.sep)}
     matchByKey.set(key,m);matches.push(m);return m
@@ -1781,41 +2032,43 @@ function buildModel(input,ctx){
     if(!b||b.entry_id==null||b.entry_id===''){diag.noId++;continue}
     const id=String(b.entry_id);if(byId.has(id)){diag.dupId++;continue};byId.add(id)
     const dayId=b.session_date||sessionOf(b.commence)
-    const m=ensureMatch(b.sport,b.match,dayId,b.commence)
+    const m=ensureMatch(b.sport,b.match,dayId,b.commence,b.league)
     const market=marketOf(b,m.sport),side=sideIndex(m.sport,b.side,b.kind,m._sep)
     let status=b.outcome==null?'open':STATUS[b.outcome]
     if(!status){status='reconciling';diag.unknownOutcome++}
     const settled=SETTLED.includes(status)
     const x={id,matchId:m.id,side,market,status,stake:num(b.stake_usd_paper),oddsNet:num(b.odds),oddsGross:num(b.gross_odds),
-      pnl:settled?num(b.pnl_usd_paper):null,cost:null,placedAt:iso(b.opened_ts),_day:dayId,_sport:b.sport,_opened:ms(b.opened_ts)}
+      pnl:settled?num(b.pnl_usd_paper):null,cost:null,fee:num(b.commission_usd),placedAt:iso(b.opened_ts),_day:dayId,_sport:b.sport,_opened:ms(b.opened_ts)}
     if(market.kind==='win'&&num(b.p_final)!=null)x.estimate={pct:Math.round(num(b.p_final)*1000)/10,kind:'model'}
-    const R=reasonFor(b,items&&items[id],side,market);if(R.why){x.why=R.why;diag.whyOk++}else x.whyMissing=R.whyMissing
+    const R=reasonFor(b,items&&items[id],side,market,ck);if(R.why){x.why=R.why;diag.whyOk++}else x.whyMissing=R.whyMissing
     const ln=liveNote(b,now);x.note=ln?[0,1,2].map(i=>ln[i]+' · '+PAPER_NOTE[i]):PAPER_NOTE
     if(b.outcome==='WIN'||b.outcome==='LOSS'||b.outcome==='PUSH')m.final=true
-    if((side===0||side===1)&&['ml','ml_ot','1x2'].includes(b.kind)&&m.odds[side]==null&&x.oddsNet!=null)m.odds[side]=x.oddsNet
     if(m.whyBetId==null){m.whyBetId=id;if(x.why)m.reason=x.why.text}
-    if(!m.oddsNote)m.oddsNote=T('Коэффициент ставки — после комиссии. Цены второй стороны в ленте нет.','Bet odds are net of commission. The other side’s price is not in the feed.','投注赔率为扣费后。数据中没有另一方的赔率。')
     bets.push(x)
   }
+  /* названия лиг — перечень soccer_schedule.LEAGUES; значок вида рисует ядро, поэтому из имени он убран. Незнакомое русское имя в EN/中文 не показывается */
+  const LEAGUE={'АПЛ':['Premier League','英超'],'Серия А':['Serie A','意甲'],'Ла Лига':['La Liga','西甲'],'Лига 1':['Ligue 1','法甲'],'Бундеслига':['Bundesliga','德甲'],'Лига чемпионов':['Champions League','欧冠'],
+    'Лига чемпионов · квал.':['Champions League · qualifying','欧冠资格赛'],'Лига Европы':['Europa League','欧联杯'],'Лига наций':['Nations League','欧国联']}
+  const leagueName=x=>{const n=String(x).replace(/^[^\p{L}\p{N}<]+/u,'').trim(),t=LEAGUE[n];return t?T(n,t[0],t[1]):/[А-Яа-яЁё]/.test(n)?T(n,'',''):n}
   /* расписание: только дополняет матчи; его коэффициенты — линия букмекера ДО комиссии биржи, поэтому в odds не идут */
   const skipIdx=new Map();for(const s of (F.skips||[]))if(s&&s.match)skipIdx.set(arenaSport(s.sport)+'|'+(s.session_date||'')+'|'+s.match,s)
   for(const r of (input.schedule||[])){
     if(!r||!r.match||!r.commence)continue
     const fs=r.sport==='basketball'?'nba':r.sport
-    const m=ensureMatch(fs,r.match,sessionOf(r.commence),r.commence)
-    if(r.league&&!m.league)m.league=String(r.league)
+    const m=ensureMatch(fs,r.match,sessionOf(r.commence),r.commence,r.league)
+    if(r.league&&!m.league)m.league=leagueName(r.league)
     m._scheduled=true
     const sp=m._sep===' @ '?[r.odds_away,r.odds_home]:[r.odds_home,r.odds_away]
-    if(num(sp[0])!=null&&num(sp[1])!=null){const o=[num(sp[0]).toFixed(2),num(sp[1]).toFixed(2)],u=ck.time(r.updated_at)
-      m.oddsNote=T('Линия расписания (букмекер, до комиссии биржи): П1 '+o[0]+' · П2 '+o[1]+(u?' · обновлено '+u:''),'Schedule line (bookmaker, before exchange fee): 1 '+o[0]+' · 2 '+o[1]+(u?' · updated '+u:''),'赛程盘口（博彩公司，未扣交易所费用）：主 '+o[0]+' · 客 '+o[1]+(u?' · 更新 '+u:''))}
+    if(num(sp[0])!=null&&num(sp[1])!=null)m.line={odds:[num(sp[0]),num(sp[1])],at:ck.time(r.updated_at),source:T('Линия букмекера из расписания, до комиссии биржи','Bookmaker line from the schedule, before exchange fee','赛程中的博彩公司盘口，未扣交易所费用')}
     const sk=skipIdx.get(m.sport+'|'+m.dayId+'|'+r.match)
     if(sk&&m.whyBetId==null){m.checkStatus=skipText(sk);m.reason=skipText(sk)}
   }
   /* дни: все игровые дни записей — для подписей; вкладки «Игр» — три последних до сегодня и будущие дни расписания */
-  const dset=new Set([todayId]);for(const m of matches)if(m.dayId)dset.add(m.dayId)
+  const dset=new Set([todayId]),dates=new Set([ck.day(now)]);for(const m of matches){if(m.dayId)dset.add(m.dayId);if(m.dateId)dates.add(m.dateId)}
+  const playDays=new Set(dset);for(const d of dates)if(d)dset.add(d)   // календарные даты — только подписи
   for(const d of (F.history||[]))if(d&&/^\d{4}-\d\d-\d\d$/.test(d.date||''))dset.add(d.date)   // подписи дней истории и архива; вкладок «Игр» они не добавляют
   const shown=new Set([addDays(todayId,-2),addDays(todayId,-1),todayId]);for(const m of matches)if(m._scheduled&&m.dayId>=todayId)shown.add(m.dayId)
-  const days=[...dset].sort().map(id=>{const d={id,label:dayLabel(id)};if(id===todayId){const l=dayLabel(id);d.tab=[ 'Сегодня, '+l[0],'Today, '+l[1],'今天, '+l[2]]}else if(id===addDays(todayId,-1))d.tab=T('Вчера','Yesterday','昨天');if(!shown.has(id))d.games=false;return d})
+  const days=[...dset].sort().map(id=>{const d={id,label:dayLabel(id)};if(id===todayId){const l=dayLabel(id);d.tab=[ 'Сегодня, '+l[0],'Today, '+l[1],'今天, '+l[2]]}else if(id===addDays(todayId,-1))d.tab=T('Вчера','Yesterday','昨天');if(!shown.has(id)||!playDays.has(id)&&id!==todayId)d.games=false;return d})
   /* периоды: [0] — сегодня (итог дня); при пустом сегодня — последний день со ставками (как «Ставки» старой витрины) */
   const order=[...bets].sort((a,b)=>(b._opened||0)-(a._opened||0)||String(b.id).localeCompare(String(a.id)))
   const ids=f=>order.filter(f).map(b=>b.id)
@@ -1865,12 +2118,12 @@ function buildModel(input,ctx){
     const nm=[tgUser.first_name,tgUser.last_name].filter(Boolean).join(' ')||(tgUser.username?'@'+tgUser.username:'id '+tgUser.id)
     const today=new Date(now).toISOString().slice(0,10),paid=!!P.is_paid||(P.paid_until&&String(P.paid_until).slice(0,10)>=today)
     const who=tgUser.username?'@'+tgUser.username:'id '+tgUser.id
-    const pay=paid&&P.paid_until?' · '+'Тариф активен: '+String(P.paid_from||'').slice(0,10)+' → '+String(P.paid_until).slice(0,10):''
-    user={initial:String(nm).trim().charAt(0).toUpperCase()||'?',name:nm,subtitle:[who+pay,who+(paid&&P.paid_until?' · Plan active: '+String(P.paid_from||'').slice(0,10)+' → '+String(P.paid_until).slice(0,10):''),who]}
+    const until=paid&&P.paid_until&&dayLabel(String(P.paid_until).slice(0,10)),pay=until?' · Тариф активен до '+(Array.isArray(until)?until[0]:until)+' '+String(P.paid_until).slice(0,4):''
+    user={initial:String(nm).trim().charAt(0).toUpperCase()||'?',name:nm,subtitle:[who+pay,who+(until?' · Plan active until '+(Array.isArray(until)?until[1]:until)+', '+String(P.paid_until).slice(0,4):''),who]}
     const l1=Array.isArray(P.l1)?P.l1:[],l2=Array.isArray(P.l2)?P.l2:[],p1=l1.filter(r=>r&&r.is_paid).length,p2=l2.filter(r=>r&&r.is_paid).length
     const mem=(r,rate)=>({name:r&&r.name?String(r.name):T('Пользователь','User','用户'),plan:r&&r.is_paid?{name:'Pro',price:PRO}:null,earned:r&&r.is_paid?r2(PRO*rate):0})
     const url=P.ref_code?'https://t.me/sportzhubot?start=ref_'+String(P.ref_code):null
-    let qr=null;if(url&&typeof ctx.qrMatrix==='function'){try{const mx=ctx.qrMatrix(url);qr={size:mx.length,bits:mx.map(r=>r.map(v=>v?'1':'0').join('')).join('')}}catch(e){}}
+    let qr=null;if(url&&typeof ctx.qrMatrix==='function'){try{const mx=ctx.qrMatrix(url);qr={size:mx.length,bits:mx.map(r=>r.map(v=>v?'1':'0').join('')).join('')}}catch(e){fault('источник',e,1)}}
     referrals={total:r2(p1*PRO*REF_L1+p2*PRO*REF_L2),invited:l1.length+l2.length,paid:p1+p2,payable:null,paidOut:null,turnover:(p1+p2)*PRO,
       levels:[{rate:20,earned:r2(p1*PRO*REF_L1),turnover:p1*PRO,members:l1.slice(0,50).map(r=>mem(r,REF_L1))},{rate:5,earned:r2(p2*PRO*REF_L2),turnover:p2*PRO,members:l2.slice(0,50).map(r=>mem(r,REF_L2))}],
       payments:[],link:{url,qr,note:T('Ссылка открывает бота @sportzhubot. Выплат пока нет: оплата подписки не запущена.','The link opens @sportzhubot. No payouts yet: subscriptions are not live.','链接打开 @sportzhubot。订阅付款尚未开通，暂无支付。')},
@@ -1884,27 +2137,27 @@ function buildModel(input,ctx){
   const rules={};if(ruleTxt)for(const s of SPORTS)rules[s]={title:ruleTxt}
   const clean=o=>{const c={...o};for(const k of Object.keys(c))if(k.charAt(0)==='_')delete c[k];return c}
   return {model:{
-    accountId:'sandbox-paper:'+(tgUser&&tgUser.id!=null?tgUser.id:'guest'),mode:'paper',badge:T('Бумага','Paper','模拟'),stale:!!input.feedError,ready:true,
-    tz:{label:ck.offset(now),iana:ck.zone},todayId,days,sports:SPORTS,matches:matches.map(clean),bets:bets.map(clean),
+    accountId:'sandbox-paper:'+(tgUser&&tgUser.id!=null?tgUser.id:'guest'),mode:'paper',badge:T('Демо','Demo','演示'),stale:!!input.feedError,ready:true,
+    tz:{label:ck.offset(now),iana:ck.zone},asOf:stamp(F.generated_ts,ck),todayDate:ck.day(now),dayNote:(()=>{const h=ck.time(todayId+'T06:00:00Z');return T('игровой день с '+h+' до '+h,'game day runs '+h+' to '+h,'比赛日 '+h+' 至次日 '+h)})(),todayId,days,sports:SPORTS,matches:matches.map(clean),bets:bets.map(clean),
     periods:periods.map(p=>({label:p.label,betIds:p.betIds,extraCost:p.extraCost})),defaultPeriod:def,focus,nextId:next?next.id:null,
     bank:{total,free,open,history},history:histModel,since:{ten:TENNIS_SINCE},observe:OBSERVE,rules,flags:{},unread:0,notifications:[],alertsEditable:false,user,
     plans:[{name:'Pro',price:PRO,text:T('Полный доступ: все ставки и статистика в реальном времени · Бот присылает каждую ставку: на кого и по какому коэффициенту · Ставите сами на своей бирже','Full access: every bet and live statistics · A bot sends each bet: who and at what odds · You place bets yourself on your exchange','完整权限：全部投注与实时统计 · 机器人推送每一笔投注：选谁、赔率多少 · 您在自己的交易所自行下注')},
       {name:'Auto',price:AUTO,text:T('Всё из Pro · Полный автомат: приложение само ставит через твой счёт Polymarket (API-ключ) · Деньги всегда на твоём счету — вывести их бот не может','Everything in Pro · Fully automatic: the app places bets through your Polymarket account (API key) · Funds always stay in your account — the bot cannot withdraw','包含 Pro 全部内容 · 全自动：应用通过你的 Polymarket 账户（API 密钥）自动下注 · 资金始终在你的账户——机器人无法提取')}],
-    wallet:{linked:false,connectNote:T('В песочнице кошелёк не подключается','No wallet connection in the sandbox','沙盒中不连接钱包'),
-      methods:[{name:'Polymarket',icon:'polymarket',sub:'',available:false,reason:T('песочница: ставки бумажные','sandbox: paper bets only','沙盒：仅模拟投注')}],
-      safeNote:T('Бумажный общий банк. Реальных денег и подключений нет.','Shared paper bank. No real money or connections.','共享模拟余额，无真实资金或连接。')},
+    wallet:{linked:false,connectNote:T('В демо кошелёк не подключается','No wallet connection in demo','演示中不连接钱包'),
+      methods:[{name:'Polymarket',icon:'polymarket',sub:'',available:false,reason:T('демо: ставки виртуальные','demo: virtual bets only','演示：仅模拟投注')}],
+      safeNote:T('Демо-счёт: настоящих денег и подключений нет.','Demo account: no real money or connections.','共享模拟余额，无真实资金或连接。')},
     /* Auto в песочнице — только показ: подключить, включить и купить нельзя, лимитов и счёта нет */
     auto:{state:'OFF',on:false,live:false,canEnable:false,canStop:false,title:T('Только в официальном приложении','Official app only','仅限正式版应用'),headline:T('Выключены','Off','已关闭'),
-      text:T('В песочнице автоставок нет: ставки здесь бумажные.','No auto bets in the sandbox: bets here are on paper.','沙盒中没有自动投注：此处均为模拟投注。'),status:T('В песочнице выключены','Off in the sandbox','沙盒中已关闭'),summary:T('В песочнице выключены','Off in the sandbox','沙盒中已关闭'),
-      blocked:T('В песочнице автоставки не включаются. Ничего не отправлено.','Auto bets cannot be enabled in the sandbox. Nothing was sent.','沙盒中无法开启自动投注，未发送任何内容。'),wallet:null,limits:null,
-      limitsNote:T('Лимиты задаются только в официальном приложении.','Limits are set only in the official app.','限额仅可在正式版应用中设置。'),how:ruleTxt||T('Условия стратегии не получены.','Strategy terms not received.','未获取策略条件。'),
-      risk:T('Ставки связаны с риском потери денег. В песочнице деньги не списываются.','Betting carries a risk of losing money. No money is charged in the sandbox.','投注存在亏损风险。沙盒中不会扣款。')},
+      text:T('В демо автоставок нет: ставки здесь виртуальные.','No auto bets in demo: bets here are virtual.','演示中没有自动投注：此处均为模拟投注。'),status:T('В демо выключены','Off in demo','演示中已关闭'),summary:T('В демо выключены','Off in demo','演示中已关闭'),
+      blocked:T('В демо автоставки не включаются. Ничего не отправлено.','Auto bets cannot be enabled in demo. Nothing was sent.','演示中无法开启自动投注，未发送任何内容。'),wallet:null,limits:null,
+      limitsNote:T('Процент на ставку и число одновременных ставок задаёт сам пользователь в официальном приложении, когда подключит свой счёт. В демо счёта нет, поэтому и чисел здесь нет.','In the official app you set the percentage per bet and the number of open bets after connecting your account. The demo has no account, so there are no numbers here.','在正式版中连接账户后，由您自行设置单注比例和未平仓数量。演示版没有账户，因此不显示数字。'),how:ruleTxt||T('Условия стратегии не получены.','Strategy terms not received.','未获取策略条件。'),
+      risk:T('Ставки связаны с риском потери денег. В демо деньги не списываются.','Betting carries a risk of losing money. No money is charged in demo.','投注存在亏损风险。演示中不会扣款。')},
     referrals,previewBetIds:order.slice(0,2).map(b=>b.id),
-    notes:{bets:T('Бумажный общий банк песочницы: суммы виртуальные, реальных денег нет.','Shared sandbox paper bank: virtual amounts, no real money.','沙盒共享模拟余额：虚拟金额，无真实资金。'),
-      stats:T('Расходы на модели в ленте не ведутся по ставкам и периодам, поэтому итог после расходов не показан («—»). Результат по ставкам — без расходов.','Model costs are not tracked per bet or period in the feed, so the after-cost result is not shown (“—”). Bet result excludes costs.','数据未按投注或期间记录模型费用，因此不显示扣费后结果（“—”）。投注盈亏不含费用。'),
-      alerts:T('В песочнице уведомлений нет: витрина их не отправляет и не хранит.','No notifications in the sandbox: the app neither sends nor stores them.','沙盒中没有通知：应用不发送也不保存。'),
+    notes:{bets:T('Демо-счёт: суммы виртуальные, настоящих денег нет.','Demo account: virtual amounts, no real money.','演示共享模拟余额：虚拟金额，无真实资金。'),
+      stats:T('Расходы на модели ещё не разнесены по ставкам, поэтому показан результат ставок без них.','Model costs are not yet split by bet, so the bet result is shown without them.','模型费用尚未按投注拆分，因此显示的盈亏不含费用。'),
+      alerts:T('В демо уведомлений нет.','No notifications in demo.','演示中没有通知：应用不发送也不保存。'),
       plans:T('Оплата ещё не запущена — бот напишет первым, когда включится. Пока всё видно бесплатно.','Payments aren’t live yet — the bot will message you first when they are. Everything is free to watch for now.','支付尚未开通——开通时机器人会第一时间通知你。目前全部内容免费开放。'),
-      profile:T('Песочница · бумажный общий банк, реальных денег нет. Аналитика, не совет. 18+','Sandbox · shared paper bank, no real money. Analytics, not advice. 18+','沙盒 · 共享模拟余额，无真实资金。仅供分析，非投注建议。18+')}
+      profile:T('Демо · виртуальные деньги. Аналитика, не совет. 18+','Demo · virtual money. Analytics, not advice. 18+','演示 · 共享模拟余额，无真实资金。仅供分析，非投注建议。18+')}
   },diag}
 }
 
@@ -1912,7 +2165,7 @@ function buildModel(input,ctx){
 function create(o={}){
   const fetchJson=o.fetchJson||supabaseFetch
   const now=o.now||(()=>Date.now())
-  let timeZone=o.timeZone;if(!timeZone){try{timeZone=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}};timeZone=timeZone||'UTC'
+  let timeZone=o.timeZone;if(!timeZone){try{timeZone=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){fault('источник',e,1)}};timeZone=timeZone||'UTC'
   const tg=o.tg||null,tgUser=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user||null,initData=tg&&tg.initData||''
   const retries=o.retries==null?2:o.retries,delays=o.retryDelays||[700,2000]
   const sleep=o.sleep||(t=>new Promise(r=>setTimeout(r,t)))
@@ -1927,7 +2180,7 @@ function create(o={}){
       try{return await fetchJson(name,p)}catch(e){if(i>=retries||!retryable(e))throw e;await sleep(delays[Math.min(i,delays.length-1)])}
     }
   }
-  const notify=()=>{cache=null;subs.forEach(f=>{try{f()}catch(e){}})}
+  const notify=()=>{cache=null;subs.forEach(f=>{try{f()}catch(e){fault('отрисовка',e)}})}
   async function reload(){
     const my=++seq,t=now(),today=sessionOf(t)
     const until=(()=>{const d=new Date(t);d.setUTCMinutes(0,0,0);if(d.getUTCHours()>=6)d.setUTCDate(d.getUTCDate()+1);d.setUTCHours(6);return d.toISOString()})()
@@ -1957,7 +2210,8 @@ function create(o={}){
   async function readReasons(){
     if(!(reasonsSpec&&reasonsSpec.name)||!st.feed||reaBusy)return
     const key=(st.feed.bets||[]).map(b=>b&&b.entry_id).join()
-    if(key===reaKey&&st.reasons&&now()-reaAt<600000)return
+    const it=st.reasons&&(st.reasons.items||st.reasons),lack=it&&(st.feed.bets||[]).some(b=>b&&!it[b.entry_id])   // причина новой ставки могла выйти позже ленты
+    if(key===reaKey&&it&&now()-reaAt<(lack?60000:600000))return
     reaBusy=true
     try{const doc=await read(reasonsSpec.name,{})
       if(doc&&(doc.schema!=='WHY_FEED_1'||doc.contour!=='sandbox'||!doc.items||typeof doc.items!=='object'))throw Object.assign(new Error('reasons shape'),{code:'bad_shape'})   // чужой контур или формат не показываем
@@ -1969,27 +2223,29 @@ function create(o={}){
   function snapshot(){
     if(cache)return cache
     const acc='sandbox-paper:'+(tgUser&&tgUser.id!=null?tgUser.id:'guest')
-    if(!st.feed){cache={accountId:acc,mode:'paper',badge:T('Бумага','Paper','模拟'),ready:false,loadError:st.loaded?errorText(st.feedError):null};return cache}
+    if(!st.feed){cache={accountId:acc,mode:'paper',badge:T('Демо','Demo','演示'),ready:false,loadError:st.loaded?errorText(st.feedError):null};return cache}
     const reasons=reasonsSpec?st.reasons:null
     try{
       const r=buildModel({feed:st.feed,feedError:st.feedError,schedule:st.schedule,stats:st.stats,profile:st.profile,profileError:st.profileError,reasons},{now:now(),timeZone,tgUser,qrMatrix:o.qrMatrix})
       cache=r.model;cache.__diag=r.diag
-      if(reasonsSpec&&!reasons)for(const b of cache.bets)if(!b.why)b.whyMissing=st.reasonsError&&![401,403,404].includes(st.reasonsError.status)?'error':'not_published'   // файла нет или доступ закрыт — «не опубликована»; сбой связи — «не удалось загрузить»
+      if(reasonsSpec&&!reasons)for(const b of cache.bets)if(!b.why)b.whyMissing=st.reasonsError&&![401,403,404].includes(st.reasonsError.status)?'error':st.reasonsError&&[401,403].includes(st.reasonsError.status)?'forbidden':'not_published'   // файла нет или доступ закрыт — «не опубликована»; сбой связи — «не удалось загрузить»
     }catch(e){cache={accountId:acc,mode:'paper',ready:false,loadError:T('Не удалось разобрать ленту.','Could not parse the feed.','无法解析数据。')}}
     return cache
   }
   function act(name){
     calls.push(name)
     if(name==='alerts.seen')return {ok:true}
-    return {ok:false,message:T('В песочнице это действие недоступно: настройки и подключения не сохраняются.','Not available in the sandbox: settings and connections are not saved.','沙盒中不可用：设置和连接不会保存。')}
+    return {ok:false,message:T('В демо это действие недоступно: настройки и подключения не сохраняются.','Not available in demo: settings and connections are not saved.','演示中不可用：设置和连接不会保存。')}
   }
   /* график вставляется ядром на место data-arena-slot экрана «История» */
   function slot(name){const H=name==='bank-days'&&snapshot().history;return H&&H.chart&&global.document?bankChart(global.document,H):null}
   function startAutoRefresh(every=60000){
-    let t=0,stop=false
-    const tick=()=>{if(stop)return;if(!global.document||global.document.visibilityState!=='hidden')reload();t=setTimeout(tick,every)}
-    t=setTimeout(tick,every)
-    return ()=>{stop=true;clearTimeout(t)}
+    let t=0,stop=false,last=now();const d=global.document
+    const go=()=>{last=now();clearTimeout(t);t=setTimeout(tick,every);reload()}
+    const tick=()=>{if(stop)return;if(!d||d.visibilityState!=='hidden')go();else t=setTimeout(tick,every)}
+    const back=()=>{if(!stop&&d.visibilityState!=='hidden'&&now()-last>15000)go()}   // вернулись в приложение — не ждём таймера
+    t=setTimeout(tick,every);if(d)d.addEventListener('visibilitychange',back)
+    return ()=>{stop=true;clearTimeout(t);if(d)d.removeEventListener('visibilitychange',back)}
   }
   return {snapshot,subscribe(f){subs.add(f);return ()=>subs.delete(f)},act,slot,reload,startAutoRefresh,requests,calls,state:()=>st}
 }
@@ -2031,25 +2287,25 @@ global.ArenaSandboxSource={create,supabaseFetch,buildModel,sessionOf,guardFeed,e
     fetch(versionFile + '?t=' + Date.now(), { cache: 'no-store' })
       .then(r => (r.ok ? r.json() : null))
       .then(v => {
-        if (!v || !v.build || v.build === build) { try { sessionStorage.removeItem(flag) } catch (e) {} return }
+        if (!v || !v.build || v.build === build) { try { sessionStorage.removeItem(flag) } catch(e){global.ArenaFault('запуск',e,1)} return }
         let seen = null
-        try { seen = sessionStorage.getItem(flag) } catch (e) {}
+        try { seen = sessionStorage.getItem(flag) } catch(e){global.ArenaFault('запуск',e,1)}
         if (seen) return
         const leave = () => {
           if (busy && busy()) { setTimeout(leave, 1000); return }
-          try { sessionStorage.setItem(flag, '1') } catch (e) {}
+          try { sessionStorage.setItem(flag, '1') } catch(e){global.ArenaFault('запуск',e,1)}
           location.replace(location.pathname + '?r=' + Date.now() + location.hash)
         }
         leave()
       })
-      .catch(() => {})
+      .catch(e => global.ArenaFault('запуск',e,1))
   }
 
   function start(opts) {
     const w = tg()
     const root = document.getElementById('arenaApp')
     if (w) {
-      try { w.ready(); w.expand() } catch (e) {}
+      try { w.ready(); w.expand() } catch(e){global.ArenaFault('запуск',e,1)}
       // клавиатура: Telegram не меняет viewportStableHeight, поэтому на время ввода высота берётся по видимой области
       const vv = global.visualViewport
       const typing = () => { const a = document.activeElement; return !!(a && root.contains(a) && a.matches('input:not([type=range]),textarea,select')) }
@@ -2061,22 +2317,22 @@ global.ArenaSandboxSource={create,supabaseFetch,buildModel,sessionOf,guardFeed,e
       setVh()
       if (vv) vv.addEventListener('resize', setVh)
       root.addEventListener('focusin', setVh); root.addEventListener('focusout', () => setTimeout(setVh, 0))
-      try { w.onEvent('viewportChanged', setVh) } catch (e) {}
+      try { w.onEvent('viewportChanged', setVh) } catch(e){global.ArenaFault('запуск',e,1)}
     }
     // реферальный параметр запуска — как в старых витринах (v120 и v187: localStorage senya_ref), без изменений смысла
     try {
       const ref = ((w && w.initDataUnsafe && w.initDataUnsafe.start_param) || '').match(/^ref_(\w+)/)
       if (ref) global.localStorage.setItem('senya_ref', ref[1])
-    } catch (e) {}
+    } catch(e){global.ArenaFault('запуск',e,1)}
     const storage = scopedStorage(userKey(opts.contour))
     const launchedKey = 'arena.launched.' + opts.contour
     let launched = false
-    try { launched = sessionStorage.getItem(launchedKey) === '1'; sessionStorage.setItem(launchedKey, '1') } catch (e) {}
+    try { launched = sessionStorage.getItem(launchedKey) === '1'; sessionStorage.setItem(launchedKey, '1') } catch(e){global.ArenaFault('запуск',e,1)}
 
     const source = opts.makeSource({ telegram: w, storage })
     let api = null
-    const onBack = () => { if (api && !api.back() && w) { try { w.BackButton.hide() } catch (e) {} } }
-    if (w && w.BackButton) { try { w.BackButton.onClick(onBack) } catch (e) {} }
+    const onBack = () => { if (api && !api.back() && w) { try { w.BackButton.hide() } catch(e){global.ArenaFault('запуск',e,1)} } }
+    if (w && w.BackButton) { try { w.BackButton.onClick(onBack) } catch(e){global.ArenaFault('запуск',e,1)} }
 
     api = global.ArenaApp.mount(root, {
       source,
@@ -2088,14 +2344,14 @@ global.ArenaSandboxSource={create,supabaseFetch,buildModel,sessionOf,guardFeed,e
           if (!url) return
           const link = 'https://t.me/share/url?url=' + encodeURIComponent(url)
           if (w && w.openTelegramLink) w.openTelegramLink(link)
-          else if (navigator.share) navigator.share({ url }).catch(() => {})
+          else if (navigator.share) navigator.share({ url }).catch(e => global.ArenaFault('запуск',e,1))
         },
         onNavigate: depth => {
           if (!w || !w.BackButton) return
-          try { depth > 0 ? w.BackButton.show() : w.BackButton.hide() } catch (e) {}
+          try { depth > 0 ? w.BackButton.show() : w.BackButton.hide() } catch(e){global.ArenaFault('запуск',e,1)}
         },
         // тёмная тема и синий акцент — по умолчанию ядра; язык — из Telegram до первого сохранённого выбора
-        defaults: { lang: (() => { const c = String((w && w.initDataUnsafe && w.initDataUnsafe.user && w.initDataUnsafe.user.language_code) || navigator.language || 'ru').slice(0, 2); return c === 'zh' ? 2 : ['ru', 'uk', 'be', 'kk', 'ky', 'uz', 'tg', 'hy', 'az', 'tk'].includes(c) ? 0 : 1 })() }  // как MINI_APP.md «Язык»
+        defaults: { lang: global.ArenaLook.deviceLang(w) }
       }
     })
     checkBuild(opts.build, opts.versionFile, source.busy)
@@ -2107,14 +2363,14 @@ global.ArenaSandboxSource={create,supabaseFetch,buildModel,sessionOf,guardFeed,e
 
 </script>
 <script>
-const BUILD = "arena-8";
-const BUILD_DATE = "22.12.2026";
+const BUILD = "arena-11";
+const BUILD_DATE = "23.12.2026";
 /* AI Sports «Арена» — точка входа продуктовой страницы ПЕСОЧНИЦЫ (@sportzhubot). Встраивается tools/build_arena.py.
    Источник — ArenaSandboxSource с чтением по умолчанию (supabaseFetch: те же GET и rpc/get_profile_v2, что у старой
    витрины). Тестового режима нет: ни URL-параметр, ни localStorage не подменяют источник. */
 (function (global) {
   'use strict'
-  const BUILD = 'arena-8', BUILD_DATE = '22.12.2026', VERSION_FILE = 'version.json'
+  const BUILD = 'arena-11', BUILD_DATE = '23.12.2026', VERSION_FILE = 'version.json'
   let source = null
   global.ArenaBoot.start({
     contour: 'sandbox', build: BUILD, versionFile: VERSION_FILE,
